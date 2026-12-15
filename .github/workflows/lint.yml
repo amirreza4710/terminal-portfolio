@@ -1,0 +1,55 @@
+name: Lint
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  LEFTHOOK_VERSION: "2.3.3"
+  BIOME_VERSION: "2.6.11"
+  RUMDL_VERSION: "0.4.2"
+
+jobs:
+  lint:
+    name: Pre-commit Guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install pinned native binaries
+        run: |
+          set -euo pipefail
+          BIN_DIR="$HOME/.local/bin"
+          mkdir -p "$BIN_DIR"
+
+          curl -fsSL \
+            "https://github.com/evilmartians/lefthook/releases/download/v${LEFTHOOK_VERSION}/lefthook_${LEFTHOOK_VERSION}_Linux_x86_64" \
+            -o "${BIN_DIR}/lefthook"
+          chmod +x "${BIN_DIR}/lefthook"
+
+          curl -fsSL \
+            "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%40${BIOME_VERSION}/biome-linux-x64" \
+            -o "${BIN_DIR}/biome"
+          chmod +x "${BIN_DIR}/biome"
+
+          curl -fsSL \
+            "https://github.com/rvben/rumdl/releases/download/v${RUMDL_VERSION}/rumdl-v${RUMDL_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "$BIN_DIR"
+          chmod +x "${BIN_DIR}/rumdl"
+
+          echo "$BIN_DIR" >> "$GITHUB_PATH"
+
+      - name: Verify tool versions
+        run: |
+          lefthook version
+          biome --version
+          rumdl --version
+
+      - name: Run Lefthook pre-commit checks on all files
+        run: lefthook run pre-commit --all-files
