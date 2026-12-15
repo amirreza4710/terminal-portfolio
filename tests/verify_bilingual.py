@@ -50,10 +50,17 @@ def verify_entry_point(browser, base_url: str, entry: str, screenshot_dir: Path 
     page.goto(f"{base_url}/{entry}", wait_until="domcontentloaded")
     page.locator('[data-boot-role="hint"]').wait_for(state="visible", timeout=10000)
 
-    # 2. Verify single tilde in prompt (EN)
+    # 2. Verify single tilde in prompt, #ctaBtn, and #lastUpdated (EN)
     en_prompt = page.locator("#promptText").inner_text()
     assert en_prompt.count("~") == 1, f"[{entry}] Expected 1 '~' in EN prompt, got: {en_prompt!r}"
     assert "amirreza@vibe-coder" in en_prompt, f"[{entry}] Unexpected EN prompt: {en_prompt!r}"
+
+    en_cta = page.locator("#ctaBtn").evaluate(
+        """el => ({ text: el.innerText.trim(), title: el.getAttribute('title') })"""
+    )
+    assert "Free Consultation" in en_cta["text"], en_cta
+    assert en_cta["title"] == "Free Consultation", en_cta
+    assert page.locator("#lastUpdated").inner_text().strip() == "Updated: Sep 2026"
 
     # 3. Verify EN boot lines
     boot_en = page.evaluate(
@@ -78,7 +85,18 @@ def verify_entry_point(browser, base_url: str, entry: str, screenshot_dir: Path 
     echo_line = page.locator(".output-line", has_text="Hello world.").last
     echo_line.wait_for(state="visible")
 
-    # 5. Run `social` in EN
+    # 5. Run `skills`, `social`, and `projects` in EN
+    run_terminal_cmd(page, "skills")
+    page.locator("#terminalOutput .skills-grid").last.wait_for(state="visible")
+    en_skill_tooltips = page.evaluate(
+        """() => Array.from(document.querySelectorAll('#terminalOutput .skill-bar-track')).map(el => el.getAttribute('data-tooltip'))"""
+    )
+    assert len(en_skill_tooltips) == 13, en_skill_tooltips
+    assert all(
+        any(tier in tip for tier in ("Expert", "Advanced", "Proficient"))
+        for tip in en_skill_tooltips
+    ), en_skill_tooltips
+
     run_terminal_cmd(page, "social")
     en_grid = page.locator("#terminalOutput .help-grid").last
     en_grid.wait_for(state="visible")
@@ -99,14 +117,34 @@ def verify_entry_point(browser, base_url: str, entry: str, screenshot_dir: Path 
     assert [i["label"] for i in en_social["items"]] == ["Email", "Telegram", "GitHub"], en_social
     assert all(i["linkDir"] == "ltr" for i in en_social["items"]), en_social
 
+    run_terminal_cmd(page, "projects")
+    page.locator("#terminalOutput .projects-container").last.wait_for(state="visible")
+    en_projects = page.evaluate(
+        """() => Array.from(document.querySelectorAll('#terminalOutput .project-card')).map(card => {
+            const cs = getComputedStyle(card);
+            return {
+                status: card.querySelector('.status-badge')?.textContent,
+                borderLeft: cs.borderLeftWidth,
+                borderRight: cs.borderRightWidth,
+            };
+        })"""
+    )
+    assert len(en_projects) == 4, en_projects
+    assert [p["status"] for p in en_projects] == ["Active", "MVP", "Active", "Archived"], en_projects
+    assert all(
+        float(p["borderLeft"].removesuffix("px")) >= 3 and p["borderRight"] == "1px"
+        for p in en_projects
+    ), en_projects
+
     # Verify command history prompt also has single tilde
     hist_prompt = page.locator(".cmd-history-line").last.locator(".prompt-part").first.inner_text()
     assert hist_prompt.count("~") == 1, f"[{entry}] Expected 1 '~' in history prompt, got: {hist_prompt!r}"
 
     if screenshot_dir and entry == "index.html":
-        page.screenshot(path=str(screenshot_dir / "en-social.png"))
+        page.wait_for_timeout(700)
+        page.screenshot(path=str(screenshot_dir / "en-projects.png"))
 
-    # 6. Switch to Persian via #langFa
+    # 6. Switch to Persian via #langFa (reactive rerender in place)
     page.locator("#langFa").click()
 
     doc_state_fa = page.evaluate(
@@ -118,11 +156,22 @@ def verify_entry_point(browser, base_url: str, entry: str, screenshot_dir: Path 
     )
     assert doc_state_fa == {"docDir": "rtl", "docLang": "fa", "bodyLang": "fa"}, doc_state_fa
 
+    fa_cta = page.locator("#ctaBtn").evaluate(
+        """el => ({ text: el.innerText.trim(), title: el.getAttribute('title') })"""
+    )
+    assert "مشاوره رایگان" in fa_cta["text"], fa_cta
+    assert fa_cta["title"] == "مشاوره رایگان", fa_cta
+    assert page.locator("#lastUpdated").inner_text().strip() == "به‌روزرسانی: شهریور ۱۴۰۵"
+
     fa_prompt = page.locator("#promptText").inner_text()
     assert fa_prompt.count("~") == 1, f"[{entry}] Expected 1 '~' in FA prompt, got: {fa_prompt!r}"
     assert "امیررضا@وایب‌کدر" in fa_prompt, f"[{entry}] Unexpected FA prompt: {fa_prompt!r}"
 
-    # 7. Verify boot lines re-localized to Persian with RTL alignment and no English suffix
+    # 7. Verify boot lines re-localized to Persian with Jalali date, RTL alignment, and no English suffix
+    jalali_months = (
+        "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+        "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند",
+    )
     boot_fa = page.evaluate(
         """() => Array.from(document.querySelectorAll('[data-boot-role]')).map(el => ({
             role: el.dataset.bootRole,
@@ -134,7 +183,9 @@ def verify_entry_point(browser, base_url: str, entry: str, screenshot_dir: Path 
     )
     roles_fa = {item["role"]: item for item in boot_fa}
     assert roles_fa["login"]["text"].startswith("آخرین ورود:"), roles_fa["login"]
+    assert "از 127.0.0.1" in roles_fa["login"]["text"], roles_fa["login"]
     assert "from 127.0.0.1" not in roles_fa["login"]["text"], roles_fa["login"]
+    assert any(m in roles_fa["login"]["text"] for m in jalali_months), roles_fa["login"]
     assert "خوش آمدید" in roles_fa["welcome"]["text"], roles_fa["welcome"]
     assert "برای دیدن دستورات" in roles_fa["hint"]["text"], roles_fa["hint"]
     for item in boot_fa:
@@ -146,7 +197,40 @@ def verify_entry_point(browser, base_url: str, entry: str, screenshot_dir: Path 
     )
     assert echo_dir == {"dir": "ltr", "styleDir": "ltr", "align": "left"}, echo_dir
 
-    # 9. Run `social` in Persian
+    # 8b. Verify earlier `projects` and `skills` re-rendered in place in Persian RTL
+    fa_projects = page.evaluate(
+        """() => Array.from(document.querySelectorAll('#terminalOutput .project-card')).map(card => {
+            const cs = getComputedStyle(card);
+            return {
+                status: card.querySelector('.status-badge')?.textContent,
+                borderLeft: cs.borderLeftWidth,
+                borderRight: cs.borderRightWidth,
+                noAnim: card.classList.contains('no-anim'),
+            };
+        })"""
+    )
+    assert len(fa_projects) == 4, fa_projects
+    assert [p["status"] for p in fa_projects] == ["فعال", "نسخه اولیه", "فعال", "بایگانی‌شده"], fa_projects
+    assert all(
+        float(p["borderRight"].removesuffix("px")) >= 3 and p["borderLeft"] == "1px"
+        for p in fa_projects
+    ), fa_projects
+    assert all(p["noAnim"] for p in fa_projects), fa_projects
+
+    fa_skill_tooltips = page.evaluate(
+        """() => Array.from(document.querySelectorAll('#terminalOutput .skill-bar-track')).map(el => el.getAttribute('data-tooltip'))"""
+    )
+    assert len(fa_skill_tooltips) == 13, fa_skill_tooltips
+    assert all(
+        any(tier in tip for tier in ("متخصص", "پیشرفته", "مسلط"))
+        and not any(en_tier in tip for en_tier in ("Expert", "Advanced", "Proficient"))
+        for tip in fa_skill_tooltips
+    ), fa_skill_tooltips
+
+    if screenshot_dir and entry == "index.html":
+        page.screenshot(path=str(screenshot_dir / "fa-projects-rtl.png"))
+
+    # 9. Verify `social` re-rendered in Persian AND run `social` freshly in Persian
     run_terminal_cmd(page, "social")
     fa_grid = page.locator("#terminalOutput .help-grid").last
     fa_grid.wait_for(state="visible")
@@ -181,6 +265,13 @@ def verify_entry_point(browser, base_url: str, entry: str, screenshot_dir: Path 
         })"""
     )
     assert doc_state_en_back == {"docDir": "ltr", "docLang": "en", "bodyLang": "en"}, doc_state_en_back
+    assert page.locator("#lastUpdated").inner_text().strip() == "Updated: Sep 2026"
+    assert page.locator("#ctaBtn").get_attribute("title") == "Free Consultation"
+
+    en_projects_back = page.evaluate(
+        """() => Array.from(document.querySelectorAll('#terminalOutput .project-card .status-badge')).map(el => el.textContent)"""
+    )
+    assert en_projects_back == ["Active", "MVP", "Active", "Archived"], en_projects_back
 
     boot_en_back = page.evaluate(
         """() => Array.from(document.querySelectorAll('[data-boot-role]')).map(el => ({
@@ -217,6 +308,9 @@ def verify_entry_point(browser, base_url: str, entry: str, screenshot_dir: Path 
         }))"""
     )
     assert len(early_boot) == 3, early_boot
+    early_roles = {item["role"]: item for item in early_boot}
+    assert "از 127.0.0.1" in early_roles["login"]["text"], early_roles["login"]
+    assert any(m in early_roles["login"]["text"] for m in jalali_months), early_roles["login"]
     for item in early_boot:
         assert item["dir"] == "rtl" and item["styleDir"] == "rtl" and item["align"] == "right", item
         assert "Last login" not in item["text"] and "from 127.0.0.1" not in item["text"], item
