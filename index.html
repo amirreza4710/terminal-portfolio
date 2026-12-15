@@ -881,8 +881,8 @@
             .prompt-sym {
                 display: inline-block;
                 color: var(--prompt-sym);
-                margin-left: 4px;
-                margin-right: 6px;
+                margin-inline-start: 4px;
+                margin-inline-end: 6px;
                 text-shadow: 0 0 10px var(--prompt-sym);
                 will-change: opacity;
             }
@@ -910,7 +910,7 @@
 
             .tap-to-type {
                 position: absolute;
-                right: 18px;
+                inset-inline-end: 18px;
                 bottom: 52px;
                 background: var(--tap-pill-bg);
                 color: var(--tap-pill-fg);
@@ -1307,9 +1307,12 @@
             .skill-bar-fill.animated {
                 transform: scaleX(1);
             }
+            .skill-bar-fill.no-anim {
+                transition: none;
+            }
             .skill-pct {
                 position: absolute;
-                right: 8px;
+                inset-inline-end: 8px;
                 top: 50%;
                 transform: translateY(-50%);
                 color: var(--fg-dim);
@@ -1358,6 +1361,11 @@
                 transform: translateY(var(--card-hover-lift));
                 box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
                 background: var(--tab-active);
+            }
+            .project-card.no-anim {
+                animation: none;
+                opacity: 1;
+                transform: none;
             }
             @keyframes cardRiseIn {
                 to {
@@ -1657,7 +1665,7 @@
                     padding: 2px 7px;
                 }
                 .tap-to-type {
-                    right: 10px;
+                    inset-inline-end: 10px;
                     bottom: 44px;
                     font-size: 10px;
                     padding: 5px 11px;
@@ -1982,7 +1990,7 @@
             .last-updated {
                 position: absolute;
                 bottom: 6px;
-                right: 14px;
+                inset-inline-end: 14px;
                 font-size: 10.5px;
                 font-weight: 500;
                 color: var(--fg-dim);
@@ -1990,19 +1998,11 @@
                 font-family: var(--font-mono);
                 pointer-events: none;
             }
-            html[dir="rtl"] .last-updated {
-                right: auto;
-                left: 14px;
-            }
             @media (max-width: 640px) {
                 .last-updated {
                     font-size: 9px;
                     bottom: 4px;
-                    right: 8px;
-                }
-                html[dir="rtl"] .last-updated {
-                    right: auto;
-                    left: 8px;
+                    inset-inline-end: 8px;
                 }
             }
 
@@ -2598,7 +2598,7 @@
                 type="button"
                 class="cta-btn"
                 id="ctaBtn"
-                title="Book a free consultation"
+                title="Free Consultation"
                 aria-label="Free Consultation"
                 aria-haspopup="dialog"
                 aria-controls="consultModal"
@@ -2753,6 +2753,8 @@
                 const tabButtons = Array.from($$(".tab"));
                 const ctaBtn = $("#ctaBtn");
                 const ctaLabel = $("#ctaLabel");
+                const lastUpdated = $("#lastUpdated");
+                const dock = $("#dock");
                 const consultBackdrop = $("#consultBackdrop");
                 const consultModal = $("#consultModal");
                 const consultModalTitle = $("#consultModalTitle");
@@ -2787,6 +2789,9 @@
                 let activeTab = "terminal";
                 let savedTerminalScrollTop = 0;
                 let sessionLogs = [];
+                let terminalEntries = [];
+                let bootDate = new Date();
+                let activeMatrixEntry = null;
                 let history = [];
                 let historyIndex = -1;
                 let booted = false;
@@ -2849,10 +2854,17 @@
 
                 const T = {
                     en: {
-                        lastLogin:
-                            "Last login: " +
-                            new Date().toDateString() +
-                            " from 127.0.0.1",
+                        lastLogin: (dateStr) =>
+                            "Last login: " + dateStr + " from 127.0.0.1",
+                        lastUpdated: "Updated: Sep 2026",
+                        dockAriaLabel: "Quick Navigation Dock",
+                        dockLabels: {
+                            projects: "Projects",
+                            skills: "Skills",
+                            contact: "Contact",
+                            themes: "Themes",
+                            about: "About",
+                        },
                         welcome:
                             "Welcome to Vibe Coder — the portfolio terminal of Amirreza Ahmadynezhad.",
                         hint: 'Type "help" for available commands.',
@@ -2906,6 +2918,11 @@
                             PM: "Product Manager & Systems Thinker",
                         },
                         skillsTitle: "Skill Proficiency:",
+                        skillTiers: {
+                            expert: "Expert",
+                            advanced: "Advanced",
+                            proficient: "Proficient",
+                        },
                         skills: [
                             {
                                 label: "Agentic AI",
@@ -2970,12 +2987,17 @@
                             },
                         ],
                         projectsTitle: "Projects:",
+                        projectStatuses: {
+                            active: "Active",
+                            mvp: "MVP",
+                            archived: "Archived",
+                        },
                         projects: [
                             {
                                 title: "Tidewater",
                                 desc: "AI workflow orchestration platform for enterprise automation.",
                                 url: "",
-                                status: "Active",
+                                statusKey: "active",
                                 tags: ["Agentic AI", "n8n", "Python"],
                                 topicKey: "workflow",
                                 actionLabel: "Request Demo →",
@@ -2986,7 +3008,7 @@
                                 title: "Lantern",
                                 desc: "Multi-agent content automation system for digital marketing.",
                                 url: "",
-                                status: "MVP",
+                                statusKey: "mvp",
                                 tags: ["Multi-Agent", "AI Automation"],
                                 topicKey: "ai_agents",
                                 actionLabel: "Inquire about MVP →",
@@ -2997,7 +3019,7 @@
                                 title: "Fieldnotes",
                                 desc: "SEO analytics dashboard with real-time tracking and insights.",
                                 url: "",
-                                status: "Active",
+                                statusKey: "active",
                                 tags: ["SEO", "API Integration"],
                                 topicKey: "seo_growth",
                                 actionLabel: "Request Access →",
@@ -3008,7 +3030,7 @@
                                 title: "Glasshouse",
                                 desc: "Brand strategy framework for product-market fit clarity.",
                                 url: "",
-                                status: "Archived",
+                                statusKey: "archived",
                                 tags: ["Branding", "Product Strategy"],
                                 topicKey: "product_strategy",
                                 actionLabel: "Request Case Study →",
@@ -3017,7 +3039,7 @@
                             },
                         ],
                         ctaLabel: "Free Consultation",
-                        ctaTooltip: "Book a free consultation",
+                        ctaTooltip: "Free Consultation",
                         modal: {
                             title: "Book a Free Consultation",
                             subtitle:
@@ -3052,13 +3074,47 @@
                             copyFailed: "Copy failed — please copy manually.",
                         },
                         contactTitle: "Contact Information:",
-                        contactRows: {
-                            Phone: "+98 915 707 7994",
-                            Email: "amirrezaahmadynezhad@gmail.com",
-                            Telegram: "https://t.me/amirreza4710",
-                            GitHub: "https://github.com/amirreza4710",
-                            PGP: "Fingerprint: 4A7B 9C2E 1D8F 3B6A 5E90 C4D7 8F2B 1A3C",
-                        },
+                        contacts: [
+                            {
+                                key: "phone",
+                                label: "Phone",
+                                value: "+98 915 707 7994",
+                                href: "tel:+989157077994",
+                                type: "phone",
+                                social: false,
+                            },
+                            {
+                                key: "email",
+                                label: "Email",
+                                value: "amirrezaahmadynezhad@gmail.com",
+                                href: "mailto:amirrezaahmadynezhad@gmail.com",
+                                type: "email",
+                                social: true,
+                            },
+                            {
+                                key: "telegram",
+                                label: "Telegram",
+                                value: "https://t.me/amirreza4710",
+                                href: "https://t.me/amirreza4710",
+                                type: "url",
+                                social: true,
+                            },
+                            {
+                                key: "github",
+                                label: "GitHub",
+                                value: "https://github.com/amirreza4710",
+                                href: "https://github.com/amirreza4710",
+                                type: "url",
+                                social: true,
+                            },
+                            {
+                                key: "pgp",
+                                label: "PGP",
+                                value: "Fingerprint: 4A7B 9C2E 1D8F 3B6A 5E90 C4D7 8F2B 1A3C",
+                                type: "text",
+                                social: false,
+                            },
+                        ],
                         themeUsage:
                             "Usage: theme <name> — available: dracula, solarized, nord, paper",
                         themeSwitched: "Theme switched to",
@@ -3170,10 +3226,17 @@
                             "Window state changed to " + p.state,
                     },
                     fa: {
-                        lastLogin:
-                            "آخرین ورود: " +
-                            new Date().toLocaleDateString("fa-IR") +
-                            " از 127.0.0.1",
+                        lastLogin: (dateStr) =>
+                            "آخرین ورود: " + dateStr + " از 127.0.0.1",
+                        lastUpdated: "به‌روزرسانی: شهریور ۱۴۰۵",
+                        dockAriaLabel: "نوار دسترسی سریع",
+                        dockLabels: {
+                            projects: "پروژه‌ها",
+                            skills: "مهارت‌ها",
+                            contact: "تماس",
+                            themes: "تم‌ها",
+                            about: "درباره",
+                        },
                         welcome:
                             "به Vibe Coder خوش آمدید — ترمینال پورتفولیو امیررضا احمدی‌نژاد.",
                         hint: 'برای دیدن دستورات، "help" را تایپ کنید.',
@@ -3227,6 +3290,11 @@
                             "مدیر محصول": "مدیر محصول و تفکر سیستمی",
                         },
                         skillsTitle: "مهارت‌ها:",
+                        skillTiers: {
+                            expert: "متخصص",
+                            advanced: "پیشرفته",
+                            proficient: "مسلط",
+                        },
                         skills: [
                             {
                                 label: "هوش مصنوعی عامل‌محور",
@@ -3287,12 +3355,17 @@
                             },
                         ],
                         projectsTitle: "پروژه‌ها:",
+                        projectStatuses: {
+                            active: "فعال",
+                            mvp: "نسخه اولیه",
+                            archived: "بایگانی‌شده",
+                        },
                         projects: [
                             {
                                 title: "Tidewater",
                                 desc: "پلتفرم ارکستراسیون گردش‌کار AI برای اتوماسیون سازمانی.",
                                 url: "",
-                                status: "Active",
+                                statusKey: "active",
                                 tags: ["هوش عامل‌محور", "n8n", "Python"],
                                 topicKey: "workflow",
                                 actionLabel: "درخواست دمو ←",
@@ -3303,7 +3376,7 @@
                                 title: "Lantern",
                                 desc: "سیستم اتوماسیون محتوای چندعاملی برای دیجیتال مارکتینگ.",
                                 url: "",
-                                status: "MVP",
+                                statusKey: "mvp",
                                 tags: ["چندعاملی", "اتوماسیون AI"],
                                 topicKey: "ai_agents",
                                 actionLabel: "استعلام نسخه MVP ←",
@@ -3314,7 +3387,7 @@
                                 title: "Fieldnotes",
                                 desc: "داشبورد تحلیل SEO با ردیابی بلادرنگ و بینش.",
                                 url: "",
-                                status: "Active",
+                                statusKey: "active",
                                 tags: ["SEO", "یکپارچه‌سازی API"],
                                 topicKey: "seo_growth",
                                 actionLabel: "درخواست دسترسی ←",
@@ -3325,7 +3398,7 @@
                                 title: "Glasshouse",
                                 desc: "چارچوب استراتژی برند برای وضوح product-market fit.",
                                 url: "",
-                                status: "Archived",
+                                statusKey: "archived",
                                 tags: ["برندسازی", "استراتژی محصول"],
                                 topicKey: "product_strategy",
                                 actionLabel: "درخواست مطالعه موردی ←",
@@ -3334,7 +3407,7 @@
                             },
                         ],
                         ctaLabel: "مشاوره رایگان",
-                        ctaTooltip: "درخواست مشاوره رایگان",
+                        ctaTooltip: "مشاوره رایگان",
                         modal: {
                             title: "رزرو مشاوره رایگان",
                             subtitle:
@@ -3369,13 +3442,47 @@
                             copyFailed: "کپی ناموفق بود — لطفاً دستی کپی کنید.",
                         },
                         contactTitle: "اطلاعات تماس:",
-                        contactRows: {
-                            تلفن: "+98 915 707 7994",
-                            ایمیل: "amirrezaahmadynezhad@gmail.com",
-                            تلگرام: "https://t.me/amirreza4710",
-                            گیت‌هاب: "https://github.com/amirreza4710",
-                            PGP: "اثر انگشت: 4A7B 9C2E 1D8F 3B6A 5E90 C4D7 8F2B 1A3C",
-                        },
+                        contacts: [
+                            {
+                                key: "phone",
+                                label: "تلفن",
+                                value: "+98 915 707 7994",
+                                href: "tel:+989157077994",
+                                type: "phone",
+                                social: false,
+                            },
+                            {
+                                key: "email",
+                                label: "ایمیل",
+                                value: "amirrezaahmadynezhad@gmail.com",
+                                href: "mailto:amirrezaahmadynezhad@gmail.com",
+                                type: "email",
+                                social: true,
+                            },
+                            {
+                                key: "telegram",
+                                label: "تلگرام",
+                                value: "https://t.me/amirreza4710",
+                                href: "https://t.me/amirreza4710",
+                                type: "url",
+                                social: true,
+                            },
+                            {
+                                key: "github",
+                                label: "گیت‌هاب",
+                                value: "https://github.com/amirreza4710",
+                                href: "https://github.com/amirreza4710",
+                                type: "url",
+                                social: true,
+                            },
+                            {
+                                key: "pgp",
+                                label: "PGP",
+                                value: "اثر انگشت: 4A7B 9C2E 1D8F 3B6A 5E90 C4D7 8F2B 1A3C",
+                                type: "text",
+                                social: false,
+                            },
+                        ],
                         themeUsage:
                             "استفاده: theme <name> — موجود: dracula, solarized, nord, paper",
                         themeSwitched: "تم تغییر کرد به",
@@ -3546,8 +3653,8 @@
                     return jd + " " + mn[jm - 1] + " " + jy;
                 }
 
-                function getTimeStr() {
-                    const now = new Date();
+                function getTimeStr(date) {
+                    const now = date || new Date();
                     return now.toLocaleTimeString(
                         lang === "fa" ? "fa-IR" : "en-US",
                         {
@@ -3556,6 +3663,13 @@
                             second: "2-digit",
                         },
                     );
+                }
+
+                function formatLastLogin(date) {
+                    const d = date || new Date();
+                    const dateStr =
+                        lang === "fa" ? toJalali(d) : d.toDateString();
+                    return t().lastLogin(dateStr);
                 }
 
                 function createEl(tag, options = {}, ...children) {
@@ -3981,11 +4095,12 @@
                     langFa.classList.toggle("active", lang === "fa");
                     updatePrompt();
                     updateWindowControlLabels();
+                    updateChromeCopy();
                     logEvent("LANG", "logLanguage", { lang: newLang });
                     renderNotesPanel();
                     renderServerLog();
                     if (booted) {
-                        refreshLastOutput();
+                        rerenderTerminalOutput();
                     }
                     updateDockTooltips();
                     updateCTAAndModalCopy();
@@ -4173,14 +4288,18 @@
                     }
                 }
 
+                function updateChromeCopy() {
+                    if (lastUpdated) {
+                        lastUpdated.textContent = t().lastUpdated;
+                    }
+                }
+
                 function updateDockTooltips() {
-                    const map = {
-                        projects: lang === "en" ? "Projects" : "پروژه‌ها",
-                        skills: lang === "en" ? "Skills" : "مهارت‌ها",
-                        contact: lang === "en" ? "Contact" : "تماس",
-                        themes: lang === "en" ? "Themes" : "تم‌ها",
-                        about: lang === "en" ? "About" : "درباره",
-                    };
+                    const tr = t();
+                    const map = tr.dockLabels;
+                    if (dock && tr.dockAriaLabel) {
+                        dock.setAttribute("aria-label", tr.dockAriaLabel);
+                    }
                     $$(".dock-icon").forEach((btn) => {
                         const cmd = btn.getAttribute("data-command");
                         const labelEl = btn.querySelector(".dock-label");
@@ -4196,10 +4315,11 @@
                     output.scrollTop = output.scrollHeight;
                 }
 
-                function addLine(text, className = "") {
+                function addLine(text, className = "", options = {}) {
                     const div = document.createElement("div");
                     div.className = "output-line " + className;
-                    const isRtl = lang === "fa";
+                    const effectiveLang = options.lang || lang;
+                    const isRtl = effectiveLang === "fa";
                     div.dir = isRtl ? "rtl" : "ltr";
                     div.style.direction = isRtl ? "rtl" : "ltr";
                     div.style.textAlign = isRtl ? "right" : "left";
@@ -4213,10 +4333,12 @@
                     const div = document.createElement("div");
                     div.className = "cmd-history-line";
                     div.style.direction = "ltr";
-                    div.style.textAlign = "left";
+                    div.style.textAlign = lang === "fa" ? "right" : "left";
+                    div.style.justifyContent =
+                        lang === "fa" ? "flex-end" : "flex-start";
                     const promptSpan = createEl("span", {
                         className: "prompt-part",
-                        style: { marginRight: "6px" },
+                        style: { marginInlineEnd: "6px" },
                     });
                     promptSpan.appendChild(createPromptFragment());
                     const cmdSpan = createEl("span", {
@@ -4343,11 +4465,16 @@
                         lang === "fa" ? rows["موقعیت"] : rows["Location"];
                     const featuredText = tr.projects
                         .slice(0, 3)
-                        .map(
-                            (p) =>
+                        .map((p) => {
+                            const statusLabel =
+                                p.statusKey && tr.projectStatuses[p.statusKey]
+                                    ? tr.projectStatuses[p.statusKey]
+                                    : "";
+                            return (
                                 p.title +
-                                (p.status ? " (" + p.status + ")" : ""),
-                        )
+                                (statusLabel ? " (" + statusLabel + ")" : "")
+                            );
+                        })
                         .join(" · ");
 
                     const brief = document.createElement("div");
@@ -4457,40 +4584,43 @@
                     return brief;
                 }
 
-                function afterBoot() {
-                    if (booted) return;
-                    booted = true;
-                    const loginLine = addLine(t().lastLogin, "dim");
+                function renderBootLines(date) {
+                    const loginLine = addLine(formatLastLogin(date), "dim");
                     loginLine.dataset.bootRole = "login";
                     const welcomeLine = addLine(t().welcome, "success");
                     welcomeLine.dataset.bootRole = "welcome";
                     const hintLine = addLine(t().hint, "dim");
                     hintLine.dataset.bootRole = "hint";
                     output.appendChild(buildFirstRunBriefElement());
+                }
+
+                function afterBoot() {
+                    if (booted) return;
+                    booted = true;
+                    bootDate = new Date();
+                    const asciiEl = output.querySelector(".ascii-logo");
+                    if (asciiEl) {
+                        asciiEl.textContent = getASCIILogo().join("\n");
+                    }
+                    terminalEntries.push({ type: "boot", bootDate });
+                    renderBootLines(bootDate);
                     scrollToBottom();
                     input.focus();
                 }
 
                 function clearOutput() {
                     output.textContent = "";
+                    terminalEntries = [];
+                    activeMatrixEntry = null;
                     if (booted) {
                         afterBoot();
                     }
                 }
 
-                function runCommand(cmdText) {
-                    if (sessionEnded) return;
-                    const trimmed = cmdText.trim();
-                    if (!trimmed) return;
-                    addCommandLine(trimmed);
-                    history.push(trimmed);
-                    historyIndex = history.length;
-                    logEvent("CMD", "logCommand", { cmd: trimmed });
-                    const parts = trimmed.split(/\s+/);
-                    const cmd = parts[0].toLowerCase();
-                    const args = parts.slice(1);
-
-                    switch (cmd) {
+                function renderCommandEntry(entry, options = {}) {
+                    const isRerender = Boolean(options.isRerender);
+                    addCommandLine(entry.raw);
+                    switch (entry.cmd) {
                         case "help":
                             cmdHelp();
                             break;
@@ -4498,41 +4628,51 @@
                             cmdAbout();
                             break;
                         case "skills":
-                            cmdSkills();
+                            cmdSkills({ instant: isRerender });
                             break;
                         case "projects":
-                            cmdProjects();
+                            cmdProjects({ instant: isRerender });
                             break;
                         case "contact":
                             cmdContact();
                             break;
                         case "theme":
-                            cmdTheme(args);
+                            cmdTheme(entry.args, {
+                                isRerender,
+                                meta: entry.meta,
+                            });
                             break;
                         case "matrix":
-                            cmdMatrix();
-                            break;
-                        case "clear":
-                            clearOutput();
+                            if (isRerender) {
+                                if (entry.meta.finished) {
+                                    addLine(t().matrixJoke, "accent");
+                                }
+                            } else {
+                                cmdMatrix(entry);
+                            }
                             break;
                         case "history":
-                            cmdHistory();
+                            cmdHistory({ meta: entry.meta, isRerender });
                             break;
                         case "whoami":
                             cmdWhoami();
                             break;
                         case "date":
-                            cmdDate();
+                            cmdDate({ meta: entry.meta, isRerender });
                             break;
                         case "echo":
-                            cmdEcho(parts.slice(1).join(" "));
+                            cmdEcho(entry.args.join(" "), {
+                                originLang: entry.originLang,
+                            });
                             break;
                         case "ls":
                             cmdLs();
                             break;
                         case "cat":
                         case "open":
-                            cmdOpenFile(args, cmd);
+                            cmdOpenFile(entry.args, entry.cmd, {
+                                instant: isRerender,
+                            });
                             break;
                         case "sudo":
                             cmdSudo();
@@ -4541,13 +4681,10 @@
                             cmdNeofetch();
                             break;
                         case "quote":
-                            cmdQuote();
-                            break;
-                        case "cls":
-                            clearOutput();
+                            cmdQuote({ meta: entry.meta, isRerender });
                             break;
                         case "exit":
-                            cmdExit();
+                            cmdExit(entry, { isRerender });
                             break;
                         case "banner":
                             cmdBanner();
@@ -4556,9 +4693,38 @@
                             cmdSocial();
                             break;
                         default:
-                            cmdUnknown(trimmed);
+                            cmdUnknown(entry.raw);
                             break;
                     }
+                }
+
+                function runCommand(cmdText) {
+                    if (sessionEnded) return;
+                    const trimmed = cmdText.trim();
+                    if (!trimmed) return;
+                    history.push(trimmed);
+                    historyIndex = history.length;
+                    logEvent("CMD", "logCommand", { cmd: trimmed });
+                    const parts = trimmed.split(/\s+/);
+                    const cmd = parts[0].toLowerCase();
+                    const args = parts.slice(1);
+
+                    if (cmd === "clear" || cmd === "cls") {
+                        clearOutput();
+                        scrollToBottom();
+                        return;
+                    }
+
+                    const entry = {
+                        type: "command",
+                        raw: trimmed,
+                        cmd,
+                        args,
+                        originLang: lang,
+                        meta: {},
+                    };
+                    terminalEntries.push(entry);
+                    renderCommandEntry(entry, { isRerender: false });
                     scrollToBottom();
                 }
 
@@ -4666,9 +4832,11 @@
                     scrollToBottom();
                 }
 
-                function cmdSkills() {
-                    const skillsData = t().skills;
-                    addLine(t().skillsTitle, "accent");
+                function cmdSkills(options = {}) {
+                    const instant = Boolean(options.instant);
+                    const tr = t();
+                    const skillsData = tr.skills;
+                    addLine(tr.skillsTitle, "accent");
                     const container = createEl("div", {
                         className: "skills-grid",
                         style: { direction: lang === "fa" ? "rtl" : "ltr" },
@@ -4688,19 +4856,19 @@
                             }),
                         );
                         grouped[cat].forEach((skill, i) => {
-                            let tierClass = "";
-                            if (skill.pct >= 90) tierClass = "tier-expert";
-                            else if (skill.pct >= 80)
-                                tierClass = "tier-advanced";
-                            else tierClass = "tier-proficient";
-                            const tierLabel =
+                            const tierKey =
                                 skill.pct >= 90
-                                    ? "Expert"
+                                    ? "expert"
                                     : skill.pct >= 80
-                                      ? "Advanced"
-                                      : "Proficient";
+                                      ? "advanced"
+                                      : "proficient";
+                            const tierClass = "tier-" + tierKey;
+                            const tierLabel = tr.skillTiers[tierKey];
                             const fillEl = createEl("span", {
-                                className: "skill-bar-fill " + tierClass,
+                                className:
+                                    "skill-bar-fill " +
+                                    tierClass +
+                                    (instant ? " no-anim" : ""),
                             });
                             fillEl.style.setProperty(
                                 "--target-width",
@@ -4736,7 +4904,7 @@
                                 trackEl,
                             );
                             container.appendChild(row);
-                            if (prefersReducedMotion) {
+                            if (prefersReducedMotion || instant) {
                                 fillEl.classList.add("animated");
                                 pctEl.textContent = skill.pct + "%";
                             } else {
@@ -4753,7 +4921,11 @@
                     });
                     output.appendChild(container);
                     scrollToBottom();
-                    if (!prefersReducedMotion && entries.length > 0) {
+                    if (
+                        !prefersReducedMotion &&
+                        !instant &&
+                        entries.length > 0
+                    ) {
                         const duration = 600;
                         const startTime = performance.now();
                         const tick = (now) => {
@@ -4789,9 +4961,11 @@
                     }
                 }
 
-                function cmdProjects() {
-                    const projects = t().projects;
-                    addLine(t().projectsTitle, "accent");
+                function cmdProjects(options = {}) {
+                    const instant = Boolean(options.instant);
+                    const tr = t();
+                    const projects = tr.projects;
+                    addLine(tr.projectsTitle, "accent");
                     const container = createEl("div", {
                         className: "projects-container",
                         style: { direction: lang === "fa" ? "rtl" : "ltr" },
@@ -4836,13 +5010,14 @@
                             { className: "project-header" },
                             titleEl,
                         );
-                        if (proj.status) {
+                        if (proj.statusKey) {
+                            const statusLabel =
+                                tr.projectStatuses[proj.statusKey] ||
+                                proj.statusKey;
                             headerEl.appendChild(
                                 createEl("span", {
-                                    className:
-                                        "status-badge " +
-                                        proj.status.toLowerCase(),
-                                    text: proj.status,
+                                    className: "status-badge " + proj.statusKey,
+                                    text: statusLabel,
                                 }),
                             );
                         }
@@ -4904,7 +5079,11 @@
                         );
                         const card = createEl(
                             "div",
-                            { className: "project-card" },
+                            {
+                                className:
+                                    "project-card" +
+                                    (instant ? " no-anim" : ""),
+                            },
                             headerEl,
                             createEl("div", {
                                 className: "project-desc",
@@ -4919,7 +5098,7 @@
                 }
 
                 function cmdContact() {
-                    const rows = t().contactRows;
+                    const contacts = t().contacts;
                     const dir = lang === "fa" ? "rtl" : "ltr";
                     const table = createEl("div", {
                         className: "contact-table",
@@ -4934,37 +5113,44 @@
                         },
                     });
 
-                    for (const [k, v] of Object.entries(rows)) {
+                    contacts.forEach((contact) => {
+                        const k = contact.label;
+                        const v = contact.value;
                         const valEl = createEl("span", {
                             className: "about-val",
                         });
-                        if (v.startsWith("http")) {
+                        if (contact.type === "url") {
                             valEl.appendChild(
                                 createEl("a", {
                                     className: "contact-link",
                                     text: v,
                                     attrs: {
-                                        href: v,
+                                        href: contact.href,
                                         target: "_blank",
                                         rel: "noopener noreferrer",
+                                        dir: "ltr",
                                     },
                                 }),
                             );
-                        } else if (v.includes("@")) {
-                            valEl.appendChild(
-                                createEl("a", {
-                                    className: "contact-link",
-                                    text: v,
-                                    attrs: { href: "mailto:" + v },
-                                }),
-                            );
-                        } else if (v.includes("+")) {
+                        } else if (contact.type === "email") {
                             valEl.appendChild(
                                 createEl("a", {
                                     className: "contact-link",
                                     text: v,
                                     attrs: {
-                                        href: "tel:" + v.replace(/\s/g, ""),
+                                        href: contact.href,
+                                        dir: "ltr",
+                                    },
+                                }),
+                            );
+                        } else if (contact.type === "phone") {
+                            valEl.appendChild(
+                                createEl("a", {
+                                    className: "contact-link",
+                                    text: v,
+                                    attrs: {
+                                        href: contact.href,
+                                        dir: "ltr",
                                     },
                                 }),
                             );
@@ -5031,14 +5217,16 @@
                             copyBtn,
                         );
                         table.appendChild(row);
-                    }
+                    });
                     addLine(t().contactTitle, "accent");
                     output.appendChild(table);
                     output.appendChild(statusEl);
                     scrollToBottom();
                 }
 
-                function cmdTheme(args) {
+                function cmdTheme(args, options = {}) {
+                    const isRerender = Boolean(options.isRerender);
+                    const meta = options.meta || {};
                     if (
                         !args.length ||
                         args[0] === "list" ||
@@ -5048,26 +5236,40 @@
                         addLine("Available: " + themes.join(", "), "accent");
                         return;
                     }
-                    const requested = args[0].toLowerCase();
-                    if (themes.includes(requested)) {
-                        currentTheme = requested;
-                        document.documentElement.setAttribute(
-                            "data-theme",
-                            requested,
-                        );
+                    const requested = (
+                        isRerender && meta.theme ? meta.theme : args[0]
+                    ).toLowerCase();
+                    const isValid = isRerender
+                        ? Boolean(meta.valid)
+                        : themes.includes(requested);
+                    if (isValid) {
+                        if (!isRerender) {
+                            meta.valid = true;
+                            meta.theme = requested;
+                            currentTheme = requested;
+                            document.documentElement.setAttribute(
+                                "data-theme",
+                                requested,
+                            );
+                            logEvent("THEME", "logTheme", { theme: requested });
+                        }
                         addLine(
                             t().themeSwitched + " → " + requested,
                             "success",
                         );
-                        logEvent("THEME", "logTheme", { theme: requested });
                     } else {
+                        if (!isRerender) {
+                            meta.valid = false;
+                            meta.theme = requested;
+                        }
                         addLine(t().themeInvalid, "error");
                     }
                 }
 
-                function cmdMatrix() {
+                function cmdMatrix(entry) {
                     if (matrixActive) return;
                     matrixActive = true;
+                    activeMatrixEntry = entry || null;
                     const canvas = document.createElement("canvas");
                     canvas.className = "matrix-canvas active";
                     canvas.id = "matrixCanvas";
@@ -5148,14 +5350,26 @@
                         }, 280);
                     }
                     if (showJoke) {
+                        if (activeMatrixEntry) {
+                            activeMatrixEntry.meta.finished = true;
+                        }
                         addLine(t().matrixJoke, "accent");
                     }
+                    activeMatrixEntry = null;
                     scrollToBottom();
                     input.focus();
                 }
 
-                function cmdHistory() {
-                    if (!history.length) {
+                function cmdHistory(options = {}) {
+                    const meta = options.meta || {};
+                    const isRerender = Boolean(options.isRerender);
+                    if (!isRerender) {
+                        meta.snapshot = history.slice();
+                    }
+                    const listData = Array.isArray(meta.snapshot)
+                        ? meta.snapshot
+                        : history;
+                    if (!listData.length) {
                         addLine(t().historyEmpty, "dim");
                         return;
                     }
@@ -5164,7 +5378,7 @@
                         className: "history-list",
                         style: { direction: "ltr", textAlign: "left" },
                     });
-                    history.forEach((h, i) => {
+                    listData.forEach((h, i) => {
                         const item = createEl(
                             "div",
                             {},
@@ -5188,17 +5402,23 @@
                     );
                 }
 
-                function cmdDate() {
-                    const d = new Date();
+                function cmdDate(options = {}) {
+                    const meta = options.meta || {};
+                    if (!meta.timestamp) {
+                        meta.timestamp = new Date();
+                    }
+                    const d = meta.timestamp;
                     const dateStr =
                         lang === "en"
                             ? d.toString()
-                            : toJalali(d) + " — " + getTimeStr();
+                            : toJalali(d) + " — " + getTimeStr(d);
                     addLine(t().datePrefix + " " + dateStr, "dim");
                 }
 
-                function cmdEcho(text) {
-                    addLine(text || "", "");
+                function cmdEcho(text, options = {}) {
+                    addLine(text || "", "", {
+                        lang: options.originLang || lang,
+                    });
                 }
 
                 function cmdLs() {
@@ -5224,7 +5444,8 @@
                     scrollToBottom();
                 }
 
-                function cmdOpenFile(args, cmdName) {
+                function cmdOpenFile(args, cmdName, options = {}) {
+                    const instant = Boolean(options.instant);
                     if (!args.length) {
                         addLine(t().fileUsage, "dim");
                         cmdLs();
@@ -5260,12 +5481,12 @@
                     }
                     if (key === "projects.md") {
                         addLine("--- projects.md ---", "accent");
-                        cmdProjects();
+                        cmdProjects({ instant });
                         return;
                     }
                     if (key === "skills.json") {
                         addLine("--- skills.json ---", "accent");
-                        cmdSkills();
+                        cmdSkills({ instant });
                         return;
                     }
                     if (key === "contact.txt") {
@@ -5417,20 +5638,29 @@
                     scrollToBottom();
                 }
 
-                function cmdQuote() {
+                function cmdQuote(options = {}) {
+                    const meta = options.meta || {};
                     const quotes = t().quotes;
-                    const random =
-                        quotes[Math.floor(Math.random() * quotes.length)];
-                    addLine(random, "accent");
+                    if (typeof meta.quoteIndex !== "number") {
+                        meta.quoteIndex = Math.floor(
+                            Math.random() * quotes.length,
+                        );
+                    }
+                    const idx = meta.quoteIndex % quotes.length;
+                    addLine(quotes[idx], "accent");
                 }
 
-                function cmdExit() {
-                    sessionEnded = true;
-                    input.disabled = true;
-                    input.value = "";
-                    input.blur();
-                    inputLine.classList.add("session-ended");
-                    tapPill.classList.remove("visible");
+                function cmdExit(entry, options = {}) {
+                    const isRerender = Boolean(options.isRerender);
+                    const meta = entry ? entry.meta : {};
+                    if (!isRerender) {
+                        sessionEnded = true;
+                        input.disabled = true;
+                        input.value = "";
+                        input.blur();
+                        inputLine.classList.add("session-ended");
+                        tapPill.classList.remove("visible");
+                    }
                     addLine("👋 " + t().exitMsg, "dim");
 
                     const wrap = document.createElement("div");
@@ -5443,12 +5673,17 @@
                     btn.type = "button";
                     btn.className = "reconnect-btn";
                     btn.textContent = "↻ " + t().reconnectBtn;
+                    if (meta.reconnected) {
+                        btn.disabled = true;
+                    }
                     btn.addEventListener("click", () => {
                         if (!sessionEnded) return;
                         sessionEnded = false;
+                        meta.reconnected = true;
                         input.disabled = false;
                         inputLine.classList.remove("session-ended");
                         btn.disabled = true;
+                        terminalEntries.push({ type: "reconnected" });
                         addLine("✓ " + t().reconnectedMsg, "success");
                         scrollToBottom();
                         input.focus();
@@ -5471,7 +5706,9 @@
                 }
 
                 function cmdSocial() {
-                    const rows = t().contactRows;
+                    const socialContacts = t().contacts.filter(
+                        (item) => item.social,
+                    );
                     addLine(t().socialTitle, "accent");
                     const isRtl = lang === "fa";
                     const grid = createEl("div", {
@@ -5481,37 +5718,28 @@
                             textAlign: isRtl ? "right" : "left",
                         },
                     });
-                    for (const [k, v] of Object.entries(rows)) {
-                        if (v.startsWith("http") || v.includes("@")) {
-                            let href = v;
-                            if (v.includes("@") && !v.startsWith("http"))
-                                href = "mailto:" + v;
-                            const link = createEl("a", {
-                                className: "contact-link",
-                                text: v,
-                                attrs: {
-                                    href: href,
-                                    target: "_blank",
-                                    rel: "noopener noreferrer",
-                                    dir: "ltr",
-                                },
-                            });
-                            const item = createEl(
-                                "div",
-                                { className: "help-item" },
-                                createEl("span", {
-                                    className: "help-cmd",
-                                    text: k,
-                                }),
-                                createEl(
-                                    "span",
-                                    { className: "help-desc" },
-                                    link,
-                                ),
-                            );
-                            grid.appendChild(item);
-                        }
-                    }
+                    socialContacts.forEach((contact) => {
+                        const link = createEl("a", {
+                            className: "contact-link",
+                            text: contact.value,
+                            attrs: {
+                                href: contact.href,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                dir: "ltr",
+                            },
+                        });
+                        const item = createEl(
+                            "div",
+                            { className: "help-item" },
+                            createEl("span", {
+                                className: "help-cmd",
+                                text: contact.label,
+                            }),
+                            createEl("span", { className: "help-desc" }, link),
+                        );
+                        grid.appendChild(item);
+                    });
                     output.appendChild(grid);
                     scrollToBottom();
                 }
@@ -5520,37 +5748,40 @@
                     addLine("zsh: " + t().unknownCmd + ": " + cmd, "error");
                 }
 
-                function refreshLastOutput() {
-                    const isRtl = lang === "fa";
-                    const dir = isRtl ? "rtl" : "ltr";
-                    const align = isRtl ? "right" : "left";
-                    const bootTexts = {
-                        login: t().lastLogin,
-                        welcome: t().welcome,
-                        hint: t().hint,
-                    };
-                    output
-                        .querySelectorAll("[data-boot-role]")
-                        .forEach((el) => {
-                            const role = el.dataset.bootRole;
-                            if (
-                                Object.prototype.hasOwnProperty.call(
-                                    bootTexts,
-                                    role,
-                                )
-                            ) {
-                                el.textContent = bootTexts[role];
-                                el.dir = dir;
-                                el.style.direction = dir;
-                                el.style.textAlign = align;
-                            }
-                        });
-                    const existingBrief = output.querySelector(
-                        '[data-welcome-brief="true"]',
-                    );
-                    if (existingBrief) {
-                        const freshBrief = buildFirstRunBriefElement();
-                        existingBrief.replaceWith(freshBrief);
+                function rerenderTerminalOutput() {
+                    const prevScrollTop = output.scrollTop;
+                    const wasAtBottom =
+                        output.scrollHeight -
+                            output.scrollTop -
+                            output.clientHeight <
+                        24;
+                    output.textContent = "";
+                    terminalEntries.forEach((entry) => {
+                        if (entry.type === "boot") {
+                            const container = document.createElement("div");
+                            container.className = "ascii-logo";
+                            container.style.direction = "ltr";
+                            container.style.textAlign = "left";
+                            container.textContent = getASCIILogo().join("\n");
+                            output.appendChild(container);
+                            renderBootLines(entry.bootDate);
+                        } else if (entry.type === "command") {
+                            renderCommandEntry(entry, { isRerender: true });
+                        } else if (entry.type === "themeSwitch") {
+                            addLine(
+                                t().themeSwitched + " → " + entry.theme,
+                                "success",
+                            );
+                        } else if (entry.type === "interrupt") {
+                            addCommandLine("^C");
+                        } else if (entry.type === "reconnected") {
+                            addLine("✓ " + t().reconnectedMsg, "success");
+                        }
+                    });
+                    if (wasAtBottom) {
+                        scrollToBottom();
+                    } else {
+                        output.scrollTop = prevScrollTop;
                     }
                     updateDockTooltips();
                 }
@@ -5712,6 +5943,7 @@
                         input.setSelectionRange(newPos, newPos);
                     } else if (e.key === "c" && e.ctrlKey) {
                         e.preventDefault();
+                        terminalEntries.push({ type: "interrupt" });
                         addCommandLine("^C");
                         input.value = "";
                         if (matrixActive) stopMatrix(true);
@@ -5864,6 +6096,10 @@
                                 "data-theme",
                                 nextTheme,
                             );
+                            terminalEntries.push({
+                                type: "themeSwitch",
+                                theme: nextTheme,
+                            });
                             addLine(
                                 t().themeSwitched + " → " + nextTheme,
                                 "success",
@@ -5934,6 +6170,7 @@
 
                 function init() {
                     updatePrompt();
+                    updateChromeCopy();
                     updateDockTooltips();
                     updateCTAAndModalCopy();
                     setWindowState("normal", { silent: true });
