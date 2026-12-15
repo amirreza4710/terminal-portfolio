@@ -235,43 +235,23 @@
         .blob {
             position: fixed;
             border-radius: 50%;
-            filter: blur(80px);
             z-index: 0;
             pointer-events: none;
-            animation: blobDrift 22s infinite alternate ease-in-out;
             transition: background 0.6s ease;
         }
         .blob-1 {
-            width: 420px;
-            height: 420px;
-            background: var(--blob-1);
-            top: -5%;
-            left: -8%;
-            animation-duration: 26s;
+            width: 580px;
+            height: 580px;
+            background: radial-gradient(circle, var(--blob-1) 0%, transparent 70%);
+            top: calc(-5% - 80px);
+            left: calc(-8% - 80px);
         }
         .blob-2 {
-            width: 380px;
-            height: 380px;
-            background: var(--blob-2);
-            bottom: -8%;
-            right: -5%;
-            animation-duration: 30s;
-            animation-delay: -8s;
-        }
-
-        @keyframes blobDrift {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-            33% {
-                transform: translate(45px, -35px) scale(1.08);
-            }
-            66% {
-                transform: translate(-30px, 30px) scale(0.95);
-            }
-            100% {
-                transform: translate(20px, -15px) scale(1.05);
-            }
+            width: 540px;
+            height: 540px;
+            background: radial-gradient(circle, var(--blob-2) 0%, transparent 70%);
+            bottom: calc(-8% - 80px);
+            right: calc(-5% - 80px);
         }
 
         .terminal-window {
@@ -297,8 +277,6 @@
             align-items: center;
             padding: 10px 14px;
             background: var(--chrome-bg);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
             border-bottom: 1px solid var(--border-hairline);
             gap: 12px;
             flex-shrink: 0;
@@ -524,6 +502,7 @@
             color: var(--dir);
         }
         .prompt-sym {
+            display: inline-block;
             color: var(--prompt-sym);
             margin-left: 4px;
             margin-right: 6px;
@@ -585,7 +564,7 @@
             border-radius: 999px;
             letter-spacing: 0.05em;
             pointer-events: none;
-            animation: pulsePill 2.2s ease-in-out infinite;
+            box-shadow: 0 4px 14px var(--accent-glow);
             z-index: 5;
             white-space: nowrap;
             opacity: 0;
@@ -593,16 +572,15 @@
         }
         .tap-to-type.visible {
             opacity: 1;
+            animation: pulsePill 2.2s ease-in-out infinite;
         }
         @keyframes pulsePill {
             0%,
             100% {
                 transform: translateY(0);
-                box-shadow: 0 2px 10px var(--accent-glow);
             }
             50% {
                 transform: translateY(-3px);
-                box-shadow: 0 6px 20px var(--accent-glow);
             }
         }
 
@@ -1050,12 +1028,12 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .blob {
-                animation: none !important;
-            }
             .cursor-block {
                 animation: none !important;
                 opacity: 0.7;
+            }
+            .prompt-sym {
+                animation: none !important;
             }
             .tap-to-type {
                 animation: none !important;
@@ -1169,11 +1147,20 @@
         }
 
         .terminal-window:not(.input-unfocused) .prompt-sym {
+            text-shadow: 0 0 10px var(--prompt-sym), 0 0 20px var(--prompt-sym);
             animation: glowPulse 2s ease-in-out infinite;
         }
         @keyframes glowPulse {
-            0%, 100% { text-shadow: 0 0 4px var(--prompt-sym); }
-            50% { text-shadow: 0 0 14px var(--prompt-sym), 0 0 28px var(--prompt-sym); }
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        body.page-hidden .cursor-block,
+        body.page-hidden .prompt-sym,
+        body.page-hidden .tap-to-type,
+        body.page-hidden .project-card,
+        body.page-hidden .dock-icon {
+            animation-play-state: paused !important;
         }
 
         .last-updated {
@@ -2468,6 +2455,11 @@
                     matrixCanvas.height = terminalBody.clientHeight;
                 }
             });
+
+            document.addEventListener('visibilitychange', () => {
+                document.body.classList.toggle('page-hidden', document.hidden);
+            });
+            document.body.classList.toggle('page-hidden', document.hidden);
 
             function init() {
                 updatePrompt();
