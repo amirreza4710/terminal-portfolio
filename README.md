@@ -39,8 +39,7 @@ python -m http.server 8000
 
 `
 terminal-portfolio/
-├── index.html      # فایل اصلی پورتفولیو (Main application file)
-├── portfolio.html  # ریدایرکت سازگاری به index.html (Compatibility redirect stub)
+├── index.html      # فایل منبع اصلی و ورودی GitHub Pages
 ├── README.md       # مستندات
 └── .gitignore
 `
