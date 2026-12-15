@@ -21,7 +21,6 @@
             --chrome-bg: rgba(20, 22, 34, 0.72);
             --chrome-fg: #c8c8d4;
             --output-bg: rgba(20, 22, 34, 0.55);
-            --output-bg-solid: #1a1c28;
             --scrollbar-thumb: rgba(189, 147, 249, 0.35);
             --scrollbar-track: transparent;
             --card-bg: rgba(255, 255, 255, 0.05);
@@ -49,9 +48,6 @@
            --logo-glow: rgba(189, 147, 249, 0.5);
            --card-hover-lift: -4px;
            --transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
-           --transition-fast: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-           --transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-           --transition-slow: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
            --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
            --window-radius: 14px;
            --window-max-w: 980px;
@@ -59,7 +55,6 @@
            --dock-height: 68px;
            --bar-border-radius: 6px;
            --bar-height: 20px;
-           --social-grid-gap: 8px;
            --status-active: #50fa7b;
            --status-mvp: #f1fa8c;
            --status-archived: #888;
@@ -84,7 +79,6 @@
             --chrome-bg: rgba(0, 20, 25, 0.72);
             --chrome-fg: #93a1a1;
             --output-bg: rgba(0, 28, 33, 0.6);
-            --output-bg-solid: #002b36;
             --scrollbar-thumb: rgba(181, 137, 0, 0.35);
             --card-bg: rgba(255, 255, 255, 0.04);
             --card-border: rgba(255, 255, 255, 0.08);
@@ -125,7 +119,6 @@
             --chrome-bg: rgba(30, 34, 43, 0.72);
             --chrome-fg: #d8dee9;
             --output-bg: rgba(25, 28, 36, 0.55);
-            --output-bg-solid: #242833;
             --scrollbar-thumb: rgba(136, 192, 208, 0.35);
             --card-bg: rgba(255, 255, 255, 0.04);
             --card-border: rgba(255, 255, 255, 0.08);
@@ -166,7 +159,6 @@
             --chrome-bg: rgba(245, 240, 230, 0.8);
             --chrome-fg: #4a3f35;
             --output-bg: rgba(250, 247, 240, 0.72);
-            --output-bg-solid: #f5f0e6;
             --scrollbar-thumb: rgba(179, 84, 30, 0.3);
             --card-bg: rgba(0, 0, 0, 0.04);
             --card-border: rgba(0, 0, 0, 0.08);
@@ -546,31 +538,6 @@
         .terminal-input::placeholder {
             color: var(--fg-dim);
             opacity: 0.5;
-        }
-
-        .cursor-block {
-            display: inline-block;
-            width: 8px;
-            height: 16px;
-            background: var(--accent);
-            vertical-align: text-bottom;
-            margin-left: 2px;
-            animation: blinkCursor 1.1s step-end infinite;
-            flex-shrink: 0;
-            border-radius: 2px;
-            transition: opacity 0.25s ease;
-        }
-        .terminal-window.input-unfocused .cursor-block {
-            opacity: 0.25;
-        }
-        @keyframes blinkCursor {
-            0%,
-            100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0;
-            }
         }
 
         .tap-to-type {
@@ -988,10 +955,6 @@
             .terminal-input {
                 font-size: 12px;
             }
-            .cursor-block {
-                width: 6px;
-                height: 13px;
-            }
             .help-grid {
                 grid-template-columns: 1fr;
                 gap: 2px 12px;
@@ -1052,10 +1015,6 @@
         @media (prefers-reduced-motion: reduce) {
             .blob {
                 animation: none !important;
-            }
-            .cursor-block {
-                animation: none !important;
-                opacity: 0.7;
             }
             .tap-to-type {
                 animation: none !important;
