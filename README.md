@@ -21,29 +21,31 @@ A bilingual Persian/English terminal-style portfolio website with an interactive
 
 ## 🚀 اجرای محلی / Local Run
 
-فایل index.html را در مرورگر باز کنید:
+فایل `portfolio.html` را مستقیم در مرورگر باز کنید:
 
-`ash
-start index.html
-`
+```bash
+start portfolio.html
+```
 
 یا از یک سرور ساده استفاده کنید:
 
-`ash
+```bash
 python -m http.server 8000
-`
+```
 
-سپس http://localhost:8000 را باز کنید.
+سپس `http://localhost:8000/portfolio.html` را باز کنید.
 
 ## 📁 ساختار پروژه / Project Structure
 
-`
+```text
 terminal-portfolio/
-├── index.html      # نسخه اصلی برای GitHub Pages
-├── portfolio.html  # فایل منبع پورتفولیو
-├── README.md       # مستندات
+├── .github/
+│   └── workflows/
+│       └── deploy.yml  # کپی portfolio.html به index.html و انتشار در GitHub Pages
+├── portfolio.html      # فایل منبع پورتفولیو
+├── README.md           # مستندات
 └── .gitignore
-`
+```
 
 ## 🛠 تکنولوژی‌ها / Tech Stack
 
@@ -54,7 +56,7 @@ terminal-portfolio/
 
 ## 📦 انتشار / Deployment
 
-پروژه با GitHub Pages منتشر شده است. هر push به branch main به‌صورت خودکار build و deploy می‌شود.
+پروژه از طریق GitHub Actions (`.github/workflows/deploy.yml`) روی GitHub Pages منتشر می‌شود. با هر `push` به شاخه `main`، فایل `portfolio.html` به‌صورت خودکار به `_site/index.html` کپی شده و روی GitHub Pages دیپلوی می‌شود (منبع GitHub Pages در تنظیمات ریپو باید روی **GitHub Actions** قرار داده شود).
 
 ## 🤝 مشارکت / Contributing
 
