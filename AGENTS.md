@@ -28,10 +28,9 @@ Individual checks:
 
 - `npm run format:check` — verify formatting with Prettier across HTML,
   embedded CSS/JS, Markdown, JSON, and YAML
-- `npm run lint:js` — lint inline `<script>` blocks in `index.html` and
-  `portfolio.html` plus `.mjs` scripts with ESLint (`--max-warnings=0`)
-- `npm run lint:html` — validate `index.html` and `portfolio.html` with
-  HTMLHint
+- `npm run lint:js` — lint inline `<script>` blocks in `index.html` plus `.mjs`
+  scripts with ESLint (`--max-warnings=0`)
+- `npm run lint:html` — validate `index.html` with HTMLHint
 - `npm run lint:md` — validate Markdown files with `markdownlint-cli2`
 - `npm run lint:bytes` — reject forbidden `\x08` control bytes in tracked text
   files
