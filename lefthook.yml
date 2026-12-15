@@ -1,0 +1,15 @@
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      glob: "*.{html,js,mjs,cjs,css,json,jsonc}"
+      run: biome check --no-errors-on-unmatched {staged_files}
+    html-validate:
+      glob: "*.html"
+      run: scripts/check-html.sh {staged_files}
+    markdown-lint:
+      glob: "*.md"
+      run: rumdl check {staged_files}
+    control-bytes:
+      exclude: "*.{png,jpg,jpeg,gif,webp,ico,woff,woff2,ttf,eot,pdf,zip}"
+      run: scripts/check-control-bytes.sh {staged_files}

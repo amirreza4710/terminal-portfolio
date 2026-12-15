@@ -2,7 +2,8 @@
 
 وب‌سایت پورتفولیو ترمینالی دوزبانه (فارسی/انگلیسی) با طراحی خط فرمان تعاملی.
 
-A bilingual Persian/English terminal-style portfolio website with an interactive command-line interface.
+A bilingual Persian/English terminal-style portfolio website with an
+interactive command-line interface.
 
 ## 🔗 لینک آنلاین / Live Demo
 
@@ -33,16 +34,16 @@ start index.html
 python -m http.server 8000
 ```
 
-سپس http://localhost:8000 را باز کنید.
+سپس <http://localhost:8000> را باز کنید.
 
 ## 📁 ساختار پروژه / Project Structure
 
-`
+```text
 terminal-portfolio/
 ├── index.html      # فایل منبع اصلی و ورودی GitHub Pages
 ├── README.md       # مستندات
 └── .gitignore
-`
+```
 
 ## 🛠 تکنولوژی‌ها / Tech Stack
 
@@ -53,7 +54,8 @@ terminal-portfolio/
 
 ## 📦 انتشار / Deployment
 
-پروژه با GitHub Pages منتشر شده است. هر push به branch main به‌صورت خودکار build و deploy می‌شود.
+پروژه با GitHub Pages منتشر شده است. هر push به branch main به‌صورت خودکار
+build و deploy می‌شود.
 
 ## 🤝 مشارکت / Contributing
 

@@ -1,0 +1,4 @@
+# Strict Markdown linting configuration for rumdl (v0.4.2).
+# All default rules remain enabled with standard strictness.
+[global]
+flavor = "gfm"
