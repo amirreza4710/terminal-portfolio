@@ -39,8 +39,7 @@ python -m http.server 8000
 
 `
 terminal-portfolio/
-├── index.html      # نسخه اصلی برای GitHub Pages
-├── portfolio.html  # فایل منبع پورتفولیو
+├── index.html      # فایل منبع پورتفولیو و نقطه ورود GitHub Pages
 ├── README.md       # مستندات
 └── .gitignore
 `
