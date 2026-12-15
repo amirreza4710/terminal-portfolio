@@ -739,15 +739,21 @@
            border: 1px solid var(--card-border);
        }
        .skill-bar-fill {
+           display: block;
            height: 100%;
            border-radius: var(--bar-border-radius);
-            background: linear-gradient(135deg, var(--bar-gradient-from), var(--bar-gradient-to));
-           width: 0%;
-           transition: width 0.8s var(--transition-ease);
+           background: linear-gradient(135deg, var(--bar-gradient-from), var(--bar-gradient-to));
+           width: var(--target-width);
+           transform: scaleX(0);
+           transform-origin: left center;
+           transition: transform 0.8s var(--transition-ease);
            position: relative;
        }
+       [dir="rtl"] .skill-bar-fill {
+           transform-origin: right center;
+       }
        .skill-bar-fill.animated {
-           width: var(--target-width);
+           transform: scaleX(1);
        }
        .skill-pct {
             position: absolute;
@@ -1894,6 +1900,7 @@
                    if (!grouped[cat]) grouped[cat] = [];
                    grouped[cat].push(s);
                });
+               const entries = [];
                Object.keys(grouped).forEach(cat => {
                    const catHeader = document.createElement('div');
                    catHeader.className = 'skill-category';
@@ -1913,31 +1920,53 @@
                       container.appendChild(row);
                        const fillEl = row.querySelector('.skill-bar-fill');
                        const pctEl = row.querySelector('.skill-pct');
-                       const animateCounter = (start, end, el) => {
-                           const duration = 600;
-                           const startTime = performance.now();
-                           const step = (now) => {
-                               const elapsed = now - startTime;
-                               const progress = Math.min(elapsed / duration, 1);
-                               const eased = 1 - Math.pow(1 - progress, 3);
-                               el.textContent = Math.round(start + (end - start) * eased) + '%';
-                               if (progress < 1) requestAnimationFrame(step);
-                           };
-                           requestAnimationFrame(step);
-                       };
                        if (prefersReducedMotion) {
-                           fillEl.style.width = skill.pct + '%';
+                           fillEl.classList.add('animated');
                            pctEl.textContent = skill.pct + '%';
                        } else {
-                           setTimeout(() => {
-                               fillEl.classList.add('animated');
-                               animateCounter(0, skill.pct, pctEl);
-                           }, 40 + i * 50);
+                           entries.push({
+                               fillEl,
+                               pctEl,
+                               target: skill.pct,
+                               delay: 40 + i * 50,
+                               started: false,
+                               lastText: '0%'
+                           });
                        }
                    });
                });
                output.appendChild(container);
                scrollToBottom();
+               if (!prefersReducedMotion && entries.length > 0) {
+                   const duration = 600;
+                   const startTime = performance.now();
+                   const tick = (now) => {
+                       if (!container.isConnected) return;
+                       let allDone = true;
+                       for (let j = 0; j < entries.length; j++) {
+                           const entry = entries[j];
+                           const elapsed = now - startTime - entry.delay;
+                           if (elapsed < 0) {
+                               allDone = false;
+                               continue;
+                           }
+                           if (!entry.started) {
+                               entry.started = true;
+                               entry.fillEl.classList.add('animated');
+                           }
+                           const progress = Math.min(elapsed / duration, 1);
+                           const eased = 1 - Math.pow(1 - progress, 3);
+                           const text = Math.round(entry.target * eased) + '%';
+                           if (text !== entry.lastText) {
+                               entry.lastText = text;
+                               entry.pctEl.textContent = text;
+                           }
+                           if (progress < 1) allDone = false;
+                       }
+                       if (!allDone) requestAnimationFrame(tick);
+                   };
+                   requestAnimationFrame(tick);
+               }
            }
 
            function cmdProjects() {
