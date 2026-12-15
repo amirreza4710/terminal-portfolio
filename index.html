@@ -1567,9 +1567,6 @@
 
            function updatePrompt() {
                promptText.innerHTML = getPromptHTML();
-               const dirLabel = t().dirLabel || '~';
-                const host = lang === 'fa' ? 'وایب‌کدر' : 'vibe-coder';
-                promptText.querySelector('.prompt-dir').textContent = host + ' ' + dirLabel + ' ';
                input.placeholder = t().focusHint;
                tapPill.textContent = t().tapToType;
            }
@@ -1579,6 +1576,7 @@
                 lang = newLang;
                 document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
                 document.documentElement.lang = lang;
+                document.body.dataset.lang = lang;
                 langEn.classList.toggle('active', lang === 'en');
                 langFa.classList.toggle('active', lang === 'fa');
                 updatePrompt();
@@ -1610,10 +1608,10 @@
             function addLine(text, className = '') {
                 const div = document.createElement('div');
                 div.className = 'output-line ' + className;
-                if (lang === 'fa') {
-                    div.style.direction = 'rtl';
-                    div.style.textAlign = 'right';
-                }
+                const isRtl = lang === 'fa';
+                div.dir = isRtl ? 'rtl' : 'ltr';
+                div.style.direction = isRtl ? 'rtl' : 'ltr';
+                div.style.textAlign = isRtl ? 'right' : 'left';
                 div.textContent = text;
                 output.appendChild(div);
                 scrollToBottom();
@@ -1708,11 +1706,12 @@
            function afterBoot() {
                if (booted) return;
                booted = true;
-                const loginDate = lang === 'fa' ? toJalali(new Date()) + ' — ' + getTimeStr() : new Date().toDateString();
-                const loginPrefix = lang === 'fa' ? 'آخرین ورود: ' : 'Last login: ';
-                addLine(loginPrefix + loginDate + ' from 127.0.0.1', 'dim');
-               addLine(t().welcome, 'success');
-               addLine(t().hint, 'dim');
+               const loginLine = addLine(t().lastLogin, 'dim');
+               loginLine.dataset.bootRole = 'login';
+               const welcomeLine = addLine(t().welcome, 'success');
+               welcomeLine.dataset.bootRole = 'welcome';
+               const hintLine = addLine(t().hint, 'dim');
+               hintLine.dataset.bootRole = 'hint';
                addLine('', '');
                scrollToBottom();
                input.focus();
@@ -2185,19 +2184,19 @@
 
             function cmdSocial() {
                const rows = t().contactRows;
-               const socialKeys = ['Telegram', 'GitHub', 'Email'];
                addLine(t().socialTitle, 'accent');
                const grid = document.createElement('div');
                grid.className = 'help-grid';
-               grid.style.direction = 'ltr';
-               grid.style.textAlign = 'left';
+               const isRtl = lang === 'fa';
+               grid.style.direction = isRtl ? 'rtl' : 'ltr';
+               grid.style.textAlign = isRtl ? 'right' : 'left';
                for (const [k, v] of Object.entries(rows)) {
-                   if (socialKeys.includes(k) || k.startsWith('http')) {
+                   if (v.startsWith('http') || v.includes('@')) {
                        const item = document.createElement('div');
                        item.className = 'help-item';
                        let href = v;
                        if (v.includes('@')) href = 'mailto:' + v;
-                       item.innerHTML = '<span class="help-cmd">' + k + '</span><span class="help-desc"><a href="' + href + '" target="_blank" rel="noopener" style="color:var(--dir);">' + v + '</a></span>';
+                       item.innerHTML = '<span class="help-cmd">' + k + '</span><span class="help-desc"><a href="' + href + '" target="_blank" rel="noopener" dir="ltr" style="color:var(--dir);">' + v + '</a></span>';
                        grid.appendChild(item);
                    }
                }
@@ -2210,19 +2209,23 @@
            }
 
             function refreshLastOutput() {
-                if (output.children.length > 0) {
-                    const lastChild = output.lastElementChild;
-                    if (lastChild && lastChild.classList.contains('output-line')) {
-                        // Just re-render relevant text direction
-                        if (lang === 'fa') {
-                            lastChild.style.direction = 'rtl';
-                            lastChild.style.textAlign = 'right';
-                        } else {
-                            lastChild.style.direction = 'ltr';
-                            lastChild.style.textAlign = 'left';
-                        }
+                const isRtl = lang === 'fa';
+                const dir = isRtl ? 'rtl' : 'ltr';
+                const align = isRtl ? 'right' : 'left';
+                const bootTexts = {
+                    login: t().lastLogin,
+                    welcome: t().welcome,
+                    hint: t().hint,
+                };
+                output.querySelectorAll('[data-boot-role]').forEach(el => {
+                    const role = el.dataset.bootRole;
+                    if (Object.prototype.hasOwnProperty.call(bootTexts, role)) {
+                        el.textContent = bootTexts[role];
+                        el.dir = dir;
+                        el.style.direction = dir;
+                        el.style.textAlign = align;
                     }
-                }
+                });
                 updateDockTooltips();
             }
 
