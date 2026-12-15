@@ -459,24 +459,52 @@
         }
 
         .cta-btn {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            padding: 10px 18px;
-            border-radius: 999px;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 46px;
+            padding: 0 16px;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            border-radius: 12px;
             background: linear-gradient(135deg, var(--accent), var(--success));
             color: var(--bg);
             font-weight: 700;
-            font-size: 13px;
+            font-size: 12.5px;
             text-decoration: none;
-            z-index: 1000;
-            box-shadow: 0 4px 16px var(--accent-glow);
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px var(--accent-glow);
             font-family: var(--font-mono);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.22s var(--transition-ease), box-shadow 0.22s var(--transition-ease);
         }
-        .cta-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 24px var(--accent-glow);
+        .cta-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+        .cta-btn:hover,
+        .cta-btn:focus-visible {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 22px var(--accent-glow);
+        }
+        .cta-btn:focus-visible,
+        .dock-icon:focus-visible,
+        .tab:focus-visible,
+        .lang-option:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+        .dock-divider {
+            width: 1px;
+            height: 28px;
+            background: var(--border-hairline);
+            flex-shrink: 0;
+            margin: 0 2px;
         }
 
        .window-tabs {
@@ -485,7 +513,14 @@
             flex: 1;
             align-items: center;
             min-width: 0;
-            overflow: hidden;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .window-tabs::-webkit-scrollbar {
+            display: none;
         }
         .tab {
             padding: 5px 12px;
@@ -495,6 +530,7 @@
             color: var(--chrome-fg);
             cursor: pointer;
             white-space: nowrap;
+            flex-shrink: 0;
             transition: background 0.2s ease, color 0.2s ease;
             letter-spacing: -0.01em;
             background: var(--tab-inactive);
@@ -1290,6 +1326,7 @@
             gap: 14px;
             padding: 9px 18px 8px;
             margin-top: 12px;
+            max-width: calc(100vw - 24px);
             background: var(--dock-bg);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
@@ -1361,14 +1398,14 @@
         @media (max-width: 640px) {
             body {
                 justify-content: flex-start;
-                padding: 8px 8px 54px;
+                padding: 8px 8px 12px;
             }
             .dock {
                 gap: 6px;
                 padding: 7px 10px 6px;
                 margin-top: 8px;
+                max-width: calc(100vw - 16px);
                 border-radius: 16px;
-                max-width: 100%;
                 width: fit-content;
             }
             .dock-icon {
@@ -1386,6 +1423,16 @@
             }
             .dock-label {
                 font-size: 9.5px;
+            }
+            .dock-divider {
+                height: 22px;
+                margin: 0 1px;
+            }
+            .window-tabs {
+                overflow-x: auto;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+                scroll-behavior: smooth;
             }
             .terminal-window {
                 width: 100%;
@@ -1497,12 +1544,18 @@
                 padding: 5px 11px;
             }
             .cta-btn {
-                bottom: 12px;
-                left: 12px;
-                padding: 7px 12px;
-                font-size: 11px;
-                border-radius: 999px;
+                min-height: 38px;
+                height: 38px;
+                padding: 0 9px;
+                gap: 4px;
+                font-size: 10px;
+                letter-spacing: -0.02em;
+                border-radius: 10px;
                 box-shadow: 0 2px 10px var(--accent-glow);
+            }
+            .cta-btn svg {
+                width: 13px;
+                height: 13px;
             }
             .reopen-btn {
                 bottom: calc(var(--dock-height) + 12px);
@@ -1526,6 +1579,26 @@
                 font-size: 5px;
                 line-height: 1.1;
                 margin: 2px 0 4px;
+            }
+        }
+        @media (max-width: 520px) {
+            .dock {
+                flex-wrap: wrap;
+                justify-content: center;
+                row-gap: 6px;
+                column-gap: 6px;
+                padding: 7px 10px;
+                max-width: calc(100vw - 16px);
+                width: auto;
+            }
+            .dock-divider {
+                display: none;
+            }
+            .cta-btn {
+                min-height: 38px;
+                height: 38px;
+                padding: 0 14px;
+                font-size: 11px;
             }
         }
 
@@ -1568,9 +1641,19 @@
             .tab-panel,
             .reopen-btn,
             .traffic-lights button,
-            .tab {
+            .tab,
+            .cta-btn,
+            .consult-backdrop,
+            .consult-modal,
+            .consult-chip,
+            .consult-action-btn,
+            .project-action-btn,
+            .project-action-link {
                 transition: none !important;
                 animation: none !important;
+            }
+            .window-tabs {
+                scroll-behavior: auto;
             }
         }
 
@@ -1838,6 +1921,259 @@
             font-weight: 600;
             font-size: 12px;
         }
+
+        .project-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .project-action-btn,
+        .project-action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 7px;
+            background: var(--tab-active);
+            border: 1px solid var(--border-hairline);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        }
+        .project-action-btn:hover,
+        .project-action-link:hover,
+        .project-action-btn:focus-visible,
+        .project-action-link:focus-visible {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+        .project-action-btn:focus-visible,
+        .project-action-link:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .consult-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: rgba(5, 7, 14, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .consult-backdrop[hidden] {
+            display: none;
+        }
+        .consult-backdrop.open {
+            opacity: 1;
+        }
+        .consult-modal {
+            width: min(480px, 100%);
+            max-height: calc(100dvh - 32px);
+            overflow-y: auto;
+            background: var(--output-bg-solid);
+            color: var(--fg);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            box-shadow: var(--shadow-deep-1), 0 0 0 1px var(--border-hairline);
+            padding: 18px;
+            transform: translateY(10px) scale(0.98);
+            transition: transform 0.22s var(--transition-ease);
+            font-family: var(--font-mono);
+        }
+        .consult-backdrop.open .consult-modal {
+            transform: translateY(0) scale(1);
+        }
+        .consult-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .consult-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.35;
+        }
+        .consult-subtitle {
+            font-size: 11.5px;
+            color: var(--fg-dim);
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+        .consult-close {
+            min-width: 38px;
+            min-height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border-hairline);
+            background: var(--card-bg);
+            color: var(--fg);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+        .consult-close:hover,
+        .consult-close:focus-visible {
+            background: var(--tab-active);
+            border-color: var(--accent);
+        }
+        .consult-close:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+        .consult-section-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--fg-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 7px;
+        }
+        .consult-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .consult-chip {
+            min-height: 38px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--fg);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        }
+        .consult-chip[aria-pressed="true"] {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+        .consult-chip:hover:not([aria-pressed="true"]),
+        .consult-chip:focus-visible {
+            border-color: var(--accent);
+        }
+        .consult-chip:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+        .consult-field {
+            margin-bottom: 14px;
+        }
+        .consult-textarea {
+            width: 100%;
+            min-height: 76px;
+            resize: vertical;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-hairline);
+            background: var(--card-bg);
+            color: var(--fg);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.5;
+            outline: none;
+        }
+        .consult-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+        .consult-textarea::placeholder {
+            color: var(--fg-dim);
+            opacity: 0.7;
+        }
+        .consult-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .consult-action-btn {
+            min-height: 40px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-hairline);
+            background: var(--card-bg);
+            color: var(--fg);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+        }
+        .consult-action-btn.primary {
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            color: var(--bg);
+            border-color: transparent;
+            font-weight: 700;
+        }
+        .consult-action-btn:hover,
+        .consult-action-btn:focus-visible {
+            transform: translateY(-1px);
+            border-color: var(--accent);
+        }
+        .consult-action-btn:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+        .consult-action-btn.full-width {
+            grid-column: 1 / -1;
+        }
+        .consult-copy-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .consult-status {
+            min-height: 18px;
+            font-size: 11.5px;
+            color: var(--success);
+            font-weight: 600;
+            text-align: center;
+        }
+        @media (max-width: 640px) {
+            .consult-modal {
+                padding: 14px;
+            }
+            .consult-actions,
+            .consult-copy-row {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body data-lang="en">
@@ -1918,13 +2254,50 @@
             </span>
             <span class="dock-label">About</span>
         </button>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <button type="button" class="cta-btn" id="ctaBtn" title="Book a free consultation" aria-label="Free Consultation" aria-haspopup="dialog" aria-controls="consultModal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10H6v-2h12v2zm0-3H6V7h12v2z"/></svg>
+            <span class="cta-label" id="ctaLabel">Free Consultation</span>
+        </button>
     </div>
 
     <button type="button" class="reopen-btn" id="reopenBtn" title="Reopen Terminal" aria-label="Reopen Terminal">
         <span aria-hidden="true">▶</span>
         <span id="reopenLabel">Reopen Terminal</span>
     </button>
-    <a class="cta-btn" id="ctaBtn" href="tel:+989157077994" title="Free Consultation">📞 مشاوره رایگان</a>
+
+    <div class="consult-backdrop" id="consultBackdrop" hidden>
+        <div class="consult-modal" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="consultModalTitle" aria-describedby="consultModalDesc">
+            <div class="consult-header">
+                <div>
+                    <h2 class="consult-title" id="consultModalTitle">Book a Free Consultation</h2>
+                    <p class="consult-subtitle" id="consultModalDesc">Choose a topic and reach out via Telegram, Email, or phone.</p>
+                </div>
+                <button type="button" class="consult-close" id="consultCloseBtn" aria-label="Close consultation modal">×</button>
+            </div>
+
+            <span class="consult-section-label" id="consultTopicsLabel">Topic</span>
+            <div class="consult-chips" id="consultChips" role="group" aria-labelledby="consultTopicsLabel"></div>
+
+            <div class="consult-field">
+                <label class="consult-section-label" for="consultNote" id="consultNoteLabel">Short note (optional)</label>
+                <textarea class="consult-textarea" id="consultNote" rows="3" placeholder="Tell me briefly about your project or automation goal..."></textarea>
+            </div>
+
+            <div class="consult-actions">
+                <a class="consult-action-btn primary" id="consultTelegramBtn" href="https://t.me/amirreza4710" target="_blank" rel="noopener noreferrer">Message on Telegram</a>
+                <a class="consult-action-btn" id="consultEmailBtn" href="mailto:amirrezaahmadynezhad@gmail.com">Send Email Draft</a>
+                <a class="consult-action-btn full-width" id="consultCallBtn" href="tel:+989157077994">Call +98 915 707 7994</a>
+            </div>
+
+            <div class="consult-copy-row">
+                <button type="button" class="consult-action-btn" id="consultCopyEmailBtn">Copy Email</button>
+                <button type="button" class="consult-action-btn" id="consultCopyPhoneBtn">Copy Phone</button>
+            </div>
+
+            <div class="consult-status" id="consultStatus" role="status" aria-live="polite"></div>
+        </div>
+    </div>
 
    <script>
         (function() {
@@ -1952,6 +2325,35 @@
             const panelNotes = $('#panelNotes');
             const panelLog = $('#panelLog');
             const tabButtons = Array.from($$('.tab'));
+            const ctaBtn = $('#ctaBtn');
+            const ctaLabel = $('#ctaLabel');
+            const consultBackdrop = $('#consultBackdrop');
+            const consultModal = $('#consultModal');
+            const consultModalTitle = $('#consultModalTitle');
+            const consultModalDesc = $('#consultModalDesc');
+            const consultCloseBtn = $('#consultCloseBtn');
+            const consultTopicsLabel = $('#consultTopicsLabel');
+            const consultChips = $('#consultChips');
+            const consultNoteLabel = $('#consultNoteLabel');
+            const consultNote = $('#consultNote');
+            const consultTelegramBtn = $('#consultTelegramBtn');
+            const consultEmailBtn = $('#consultEmailBtn');
+            const consultCallBtn = $('#consultCallBtn');
+            const consultCopyEmailBtn = $('#consultCopyEmailBtn');
+            const consultCopyPhoneBtn = $('#consultCopyPhoneBtn');
+            const consultStatus = $('#consultStatus');
+
+            const CONTACT_CHANNELS = {
+                phoneDisplay: '+98 915 707 7994',
+                phoneHref: 'tel:+989157077994',
+                email: 'amirrezaahmadynezhad@gmail.com',
+                telegramBase: 'https://t.me/amirreza4710',
+            };
+
+            let modalOpen = false;
+            let lastFocusedEl = null;
+            let selectedTopicKey = 'ai_agents';
+            let statusClearTimer = null;
 
             let lang = 'en';
             let currentTheme = 'dracula';
@@ -2053,15 +2455,45 @@
                    ],
                    projectsTitle: 'Projects:',
                    projects: [
-                        { title: 'Tidewater', desc: 'AI workflow orchestration platform for enterprise automation.', url: 'https://github.com/amirreza4710', urlLabel: 'GitHub profile', status: 'Active',
-                           tags: ['Agentic AI', 'n8n', 'Python'] },
-                        { title: 'Lantern', desc: 'Multi-agent content automation system for digital marketing.', url: 'https://github.com/amirreza4710', urlLabel: 'GitHub profile', status: 'MVP',
-                           tags: ['Multi-Agent', 'AI Automation'] },
+                        { title: 'Tidewater', desc: 'AI workflow orchestration platform for enterprise automation.', url: '', status: 'Active',
+                           tags: ['Agentic AI', 'n8n', 'Python'], topicKey: 'workflow', actionLabel: 'Request Demo →',
+                           inquiryNote: 'Hi Amirreza, I would like a walkthrough or demo of Tidewater.' },
+                        { title: 'Lantern', desc: 'Multi-agent content automation system for digital marketing.', url: '', status: 'MVP',
+                           tags: ['Multi-Agent', 'AI Automation'], topicKey: 'ai_agents', actionLabel: 'Inquire about MVP →',
+                           inquiryNote: 'Hi Amirreza, I am interested in learning more about Lantern.' },
                         { title: 'Fieldnotes', desc: 'SEO analytics dashboard with real-time tracking and insights.', url: '', status: 'Active',
-                           tags: ['SEO', 'API Integration'] },
+                           tags: ['SEO', 'API Integration'], topicKey: 'seo_growth', actionLabel: 'Request Access →',
+                           inquiryNote: 'Hi Amirreza, I would like to inquire about Fieldnotes SEO analytics.' },
                         { title: 'Glasshouse', desc: 'Brand strategy framework for product-market fit clarity.', url: '', status: 'Archived',
-                           tags: ['Branding', 'Product Strategy'] }
+                           tags: ['Branding', 'Product Strategy'], topicKey: 'product_strategy', actionLabel: 'Request Case Study →',
+                           inquiryNote: 'Hi Amirreza, could you share the Glasshouse case study?' }
                    ],
+                    ctaLabel: 'Free Consultation',
+                    ctaTooltip: 'Book a free consultation',
+                    modal: {
+                        title: 'Book a Free Consultation',
+                        subtitle: 'Pick a topic, add a quick note, and connect via Telegram, Email, or phone.',
+                        closeAria: 'Close consultation modal',
+                        topicsLabel: 'Topic',
+                        topics: [
+                            { key: 'ai_agents', label: 'AI Agents' },
+                            { key: 'workflow', label: 'Workflow Automation' },
+                            { key: 'product_strategy', label: 'Product Strategy' },
+                            { key: 'seo_growth', label: 'SEO & Growth' },
+                        ],
+                        noteLabel: 'Short note (optional)',
+                        notePlaceholder: 'Tell me briefly about your project or automation goal...',
+                        telegramBtn: 'Telegram',
+                        emailBtn: 'Email Draft',
+                        callBtn: 'Call +98 915 707 7994',
+                        copyEmailBtn: 'Copy Email',
+                        copyPhoneBtn: 'Copy Phone',
+                        emailSubjectPrefix: 'Free Consultation',
+                        defaultMsgPrefix: 'Hi Amirreza, I would like to book a free consultation regarding',
+                        copiedEmail: 'Email copied to clipboard ✓',
+                        copiedPhone: 'Phone number copied to clipboard ✓',
+                        copyFailed: 'Copy failed — please copy manually.',
+                    },
                     contactTitle: 'Contact Information:',
                     contactRows: {
                         'Phone': '+98 915 707 7994',
@@ -2223,15 +2655,45 @@
                    ],
                     projectsTitle: 'پروژه‌ها:',
                    projects: [
-                        { title: 'Tidewater', desc: 'پلتفرم ارکستراسیون گردش‌کار AI برای اتوماسیون سازمانی.', url: 'https://github.com/amirreza4710', urlLabel: 'پروفایل گیت‌هاب', status: 'Active',
-                           tags: ['هوش عامل‌محور', 'n8n', 'Python'] },
-                        { title: 'Lantern', desc: 'سیستم اتوماسیون محتوای چندعاملی برای دیجیتال مارکتینگ.', url: 'https://github.com/amirreza4710', urlLabel: 'پروفایل گیت‌هاب', status: 'MVP',
-                           tags: ['چندعاملی', 'اتوماسیون AI'] },
+                        { title: 'Tidewater', desc: 'پلتفرم ارکستراسیون گردش‌کار AI برای اتوماسیون سازمانی.', url: '', status: 'Active',
+                           tags: ['هوش عامل‌محور', 'n8n', 'Python'], topicKey: 'workflow', actionLabel: 'درخواست دمو ←',
+                           inquiryNote: 'سلام امیررضا، مایل به دریافت دمو و اطلاعات بیشتر درباره Tidewater هستم.' },
+                        { title: 'Lantern', desc: 'سیستم اتوماسیون محتوای چندعاملی برای دیجیتال مارکتینگ.', url: '', status: 'MVP',
+                           tags: ['چندعاملی', 'اتوماسیون AI'], topicKey: 'ai_agents', actionLabel: 'استعلام نسخه MVP ←',
+                           inquiryNote: 'سلام امیررضا، مایل به آشنایی بیشتر با سیستم Lantern هستم.' },
                         { title: 'Fieldnotes', desc: 'داشبورد تحلیل SEO با ردیابی بلادرنگ و بینش.', url: '', status: 'Active',
-                           tags: ['SEO', 'یکپارچه‌سازی API'] },
+                           tags: ['SEO', 'یکپارچه‌سازی API'], topicKey: 'seo_growth', actionLabel: 'درخواست دسترسی ←',
+                           inquiryNote: 'سلام امیررضا، درباره داشبورد تحلیل سئو Fieldnotes سوال داشتم.' },
                         { title: 'Glasshouse', desc: 'چارچوب استراتژی برند برای وضوح product-market fit.', url: '', status: 'Archived',
-                           tags: ['برندسازی', 'استراتژی محصول'] }
+                           tags: ['برندسازی', 'استراتژی محصول'], topicKey: 'product_strategy', actionLabel: 'درخواست مطالعه موردی ←',
+                           inquiryNote: 'سلام امیررضا، امکان اشتراک‌گذاری مطالعه موردی Glasshouse وجود دارد؟' }
                    ],
+                    ctaLabel: 'مشاوره رایگان',
+                    ctaTooltip: 'درخواست مشاوره رایگان',
+                    modal: {
+                        title: 'رزرو مشاوره رایگان',
+                        subtitle: 'موضوع را انتخاب کنید، یادداشت کوتاه بنویسید و از طریق تلگرام، ایمیل یا تماس در ارتباط باشید.',
+                        closeAria: 'بستن پنجره مشاوره',
+                        topicsLabel: 'موضوع مشاوره',
+                        topics: [
+                            { key: 'ai_agents', label: 'هوش مصنوعی عامل‌محور' },
+                            { key: 'workflow', label: 'اتوماسیون گردش‌کار' },
+                            { key: 'product_strategy', label: 'استراتژی محصول' },
+                            { key: 'seo_growth', label: 'سئو و رشد' },
+                        ],
+                        noteLabel: 'یادداشت کوتاه (اختیاری)',
+                        notePlaceholder: 'کوتاه درباره پروژه یا هدف هوشمندسازی خود بنویسید...',
+                        telegramBtn: 'تلگرام',
+                        emailBtn: 'ارسال ایمیل',
+                        callBtn: 'تماس با \u200E+98 915 707 7994',
+                        copyEmailBtn: 'کپی ایمیل',
+                        copyPhoneBtn: 'کپی شماره',
+                        emailSubjectPrefix: 'مشاوره رایگان',
+                        defaultMsgPrefix: 'سلام امیررضا، برای مشاوره رایگان در مورد این موضوع پیام می‌دهم:',
+                        copiedEmail: 'ایمیل در کلیپ‌بورد کپی شد ✓',
+                        copiedPhone: 'شماره تماس در کلیپ‌بورد کپی شد ✓',
+                        copyFailed: 'کپی ناموفق بود — لطفاً دستی کپی کنید.',
+                    },
                     contactTitle: 'اطلاعات تماس:',
                     contactRows: {
                         'تلفن': '+98 915 707 7994',
@@ -2696,6 +3158,159 @@
                     refreshLastOutput();
                 }
                 updateDockTooltips();
+                updateCTAAndModalCopy();
+            }
+
+            function getSelectedTopicLabel() {
+                const topics = t().modal.topics;
+                const found = topics.find(item => item.key === selectedTopicKey) || topics[0];
+                return found ? found.label : '';
+            }
+
+            function buildConsultationMessage() {
+                const m = t().modal;
+                const topicLabel = getSelectedTopicLabel();
+                const note = consultNote.value.trim();
+                if (note) {
+                    return '[' + topicLabel + '] ' + note;
+                }
+                return m.defaultMsgPrefix + ' ' + topicLabel + '.';
+            }
+
+            function updateConsultActionLinks() {
+                const m = t().modal;
+                const topicLabel = getSelectedTopicLabel();
+                const message = buildConsultationMessage();
+                const subject = m.emailSubjectPrefix + ' — ' + topicLabel;
+                consultTelegramBtn.href = CONTACT_CHANNELS.telegramBase + '?text=' + encodeURIComponent(message);
+                consultEmailBtn.href = 'mailto:' + CONTACT_CHANNELS.email +
+                    '?subject=' + encodeURIComponent(subject) +
+                    '&body=' + encodeURIComponent(message);
+                consultCallBtn.href = CONTACT_CHANNELS.phoneHref;
+            }
+
+            function renderConsultChips() {
+                const topics = t().modal.topics;
+                consultChips.replaceChildren();
+                topics.forEach((topic) => {
+                    const chip = createEl('button', {
+                        className: 'consult-chip',
+                        text: topic.label,
+                        attrs: {
+                            type: 'button',
+                            'data-topic': topic.key,
+                            'aria-pressed': topic.key === selectedTopicKey ? 'true' : 'false'
+                        }
+                    });
+                    chip.addEventListener('click', () => {
+                        selectedTopicKey = topic.key;
+                        consultChips.querySelectorAll('.consult-chip').forEach(btn => {
+                            btn.setAttribute('aria-pressed', btn.dataset.topic === selectedTopicKey ? 'true' : 'false');
+                        });
+                        updateConsultActionLinks();
+                    });
+                    consultChips.appendChild(chip);
+                });
+            }
+
+            function updateCTAAndModalCopy() {
+                const d = t();
+                const m = d.modal;
+                ctaLabel.textContent = d.ctaLabel;
+                ctaBtn.title = d.ctaTooltip;
+                ctaBtn.setAttribute('aria-label', d.ctaLabel);
+
+                consultModal.dir = lang === 'fa' ? 'rtl' : 'ltr';
+                consultModalTitle.textContent = m.title;
+                consultModalDesc.textContent = m.subtitle;
+                consultCloseBtn.setAttribute('aria-label', m.closeAria);
+                consultTopicsLabel.textContent = m.topicsLabel;
+                consultNoteLabel.textContent = m.noteLabel;
+                consultNote.placeholder = m.notePlaceholder;
+                consultTelegramBtn.textContent = m.telegramBtn;
+                consultEmailBtn.textContent = m.emailBtn;
+                consultCallBtn.textContent = m.callBtn;
+                consultCopyEmailBtn.textContent = m.copyEmailBtn;
+                consultCopyPhoneBtn.textContent = m.copyPhoneBtn;
+
+                renderConsultChips();
+                updateConsultActionLinks();
+            }
+
+            function showModalStatus(msg) {
+                consultStatus.textContent = msg;
+                if (statusClearTimer) clearTimeout(statusClearTimer);
+                statusClearTimer = setTimeout(() => {
+                    consultStatus.textContent = '';
+                }, 3000);
+            }
+
+            function copyContactValue(value, successMsg) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(value).then(() => {
+                        showModalStatus(successMsg);
+                    }).catch(() => {
+                        fallbackCopy(value, successMsg);
+                    });
+                } else {
+                    fallbackCopy(value, successMsg);
+                }
+            }
+
+            function fallbackCopy(value, successMsg) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = value;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showModalStatus(ok ? successMsg : t().modal.copyFailed);
+                } catch (err) {
+                    showModalStatus(t().modal.copyFailed);
+                }
+            }
+
+            function getModalFocusableElements() {
+                return Array.from(consultModal.querySelectorAll(
+                    'button:not([disabled]), a[href], textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                ));
+            }
+
+            function openConsultModal(options = {}) {
+                if (matrixActive) {
+                    stopMatrix(false);
+                }
+                lastFocusedEl = options.triggerEl || document.activeElement || ctaBtn;
+                if (options.topicKey) {
+                    selectedTopicKey = options.topicKey;
+                }
+                consultNote.value = typeof options.note === 'string' ? options.note : '';
+                consultStatus.textContent = '';
+                updateCTAAndModalCopy();
+                consultBackdrop.hidden = false;
+                modalOpen = true;
+                requestAnimationFrame(() => {
+                    if (modalOpen) {
+                        consultBackdrop.classList.add('open');
+                    }
+                });
+                consultCloseBtn.focus();
+            }
+
+            function closeConsultModal() {
+                if (!modalOpen) return;
+                modalOpen = false;
+                consultBackdrop.classList.remove('open');
+                consultBackdrop.hidden = true;
+                if (lastFocusedEl && typeof lastFocusedEl.focus === 'function' && document.contains(lastFocusedEl)) {
+                    lastFocusedEl.focus();
+                } else {
+                    ctaBtn.focus();
+                }
             }
 
             function updateDockTooltips() {
@@ -3215,8 +3830,9 @@
                     style: { direction: lang === 'fa' ? 'rtl' : 'ltr' }
                 });
                 projects.forEach((proj) => {
+                    const hasSpecificUrl = Boolean(proj.url && proj.url !== 'https://github.com/amirreza4710');
                     const titleEl = createEl('div', { className: 'project-title' });
-                    if (proj.url) {
+                    if (hasSpecificUrl) {
                         const labelSuffix = proj.urlLabel ? ' (' + proj.urlLabel + ')' : '';
                         const link = createEl(
                             'a',
@@ -3254,12 +3870,42 @@
                         tagsEl.appendChild(createEl('span', { className: 'tag-pill', text: tag }));
                     });
 
+                    let actionEl;
+                    if (hasSpecificUrl) {
+                        actionEl = createEl('a', {
+                            className: 'project-action-link',
+                            text: proj.actionLabel || (lang === 'fa' ? 'مشاهده پروژه ↗' : 'View Project ↗'),
+                            attrs: {
+                                href: proj.url,
+                                target: '_blank',
+                                rel: 'noopener noreferrer'
+                            }
+                        });
+                    } else {
+                        actionEl = createEl('button', {
+                            className: 'project-action-btn',
+                            text: proj.actionLabel || (lang === 'fa' ? 'درخواست اطلاعات ←' : 'Inquire →'),
+                            attrs: {
+                                type: 'button',
+                                'data-project': proj.title
+                            }
+                        });
+                        actionEl.addEventListener('click', () => {
+                            openConsultModal({
+                                triggerEl: actionEl,
+                                topicKey: proj.topicKey || 'ai_agents',
+                                note: proj.inquiryNote || '',
+                            });
+                        });
+                    }
+
+                    const footerEl = createEl('div', { className: 'project-footer' }, tagsEl, actionEl);
                     const card = createEl(
                         'div',
                         { className: 'project-card' },
                         headerEl,
                         createEl('div', { className: 'project-desc', text: proj.desc }),
-                        tagsEl
+                        footerEl
                     );
                     container.appendChild(card);
                 });
@@ -3950,9 +4596,51 @@
             });
 
             document.addEventListener('keydown', (e) => {
+                if (modalOpen) {
+                    if (e.key === 'Escape') {
+                        e.preventDefault();
+                        closeConsultModal();
+                        return;
+                    }
+                    if (e.key === 'Tab') {
+                        const focusables = getModalFocusableElements();
+                        if (focusables.length) {
+                            const first = focusables[0];
+                            const last = focusables[focusables.length - 1];
+                            if (!consultModal.contains(document.activeElement)) {
+                                e.preventDefault();
+                                (e.shiftKey ? last : first).focus();
+                            } else if (e.shiftKey && document.activeElement === first) {
+                                e.preventDefault();
+                                last.focus();
+                            } else if (!e.shiftKey && document.activeElement === last) {
+                                e.preventDefault();
+                                first.focus();
+                            }
+                        }
+                    }
+                    return;
+                }
                 if (matrixActive && e.key && e.key !== 'Enter' && e.key !== 'Tab') {
                     stopMatrix(true);
                 }
+            });
+
+            ctaBtn.addEventListener('click', () => {
+                openConsultModal({ triggerEl: ctaBtn });
+            });
+            consultCloseBtn.addEventListener('click', closeConsultModal);
+            consultBackdrop.addEventListener('click', (e) => {
+                if (e.target === consultBackdrop) {
+                    closeConsultModal();
+                }
+            });
+            consultNote.addEventListener('input', updateConsultActionLinks);
+            consultCopyEmailBtn.addEventListener('click', () => {
+                copyContactValue(CONTACT_CHANNELS.email, t().modal.copiedEmail);
+            });
+            consultCopyPhoneBtn.addEventListener('click', () => {
+                copyContactValue(CONTACT_CHANNELS.phoneDisplay, t().modal.copiedPhone);
             });
 
             langEn.addEventListener('click', () => setLanguage('en'));
@@ -4001,6 +4689,11 @@
 
             tabButtons.forEach((tab, idx) => {
                 tab.addEventListener('click', () => {
+                    tab.scrollIntoView({
+                        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                        block: 'nearest',
+                        inline: 'nearest',
+                    });
                     const tabId = tab.getAttribute('data-tab');
                     setActiveTab(tabId, { focusInput: tabId === 'terminal' });
                 });
@@ -4043,6 +4736,7 @@
             function init() {
                 updatePrompt();
                 updateDockTooltips();
+                updateCTAAndModalCopy();
                 setWindowState('normal', { silent: true });
                 logEvent('INFO', 'logBoot', { theme: currentTheme });
                 renderNotesPanel();
