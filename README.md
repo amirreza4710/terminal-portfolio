@@ -40,7 +40,7 @@ python -m http.server 8000
 `
 terminal-portfolio/
 ├── index.html      # نسخه اصلی برای GitHub Pages
-├── portfolio.html  # فایل منبع پورتفولیو
+├── portfolio.html  # ریدایرکت به index.html / Redirect to index.html
 ├── README.md       # مستندات
 └── .gitignore
 `
