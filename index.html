@@ -21,7 +21,6 @@
             --chrome-bg: rgba(20, 22, 34, 0.72);
             --chrome-fg: #c8c8d4;
             --output-bg: rgba(20, 22, 34, 0.55);
-            --output-bg-solid: #1a1c28;
             --scrollbar-thumb: rgba(189, 147, 249, 0.35);
             --scrollbar-track: transparent;
             --card-bg: rgba(255, 255, 255, 0.05);
@@ -49,9 +48,6 @@
            --logo-glow: rgba(189, 147, 249, 0.5);
            --card-hover-lift: -4px;
            --transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
-           --transition-fast: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-           --transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-           --transition-slow: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
            --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
            --window-radius: 14px;
            --window-max-w: 980px;
@@ -59,7 +55,6 @@
            --dock-height: 68px;
            --bar-border-radius: 6px;
            --bar-height: 20px;
-           --social-grid-gap: 8px;
            --status-active: #50fa7b;
            --status-mvp: #f1fa8c;
            --status-archived: #888;
@@ -84,7 +79,6 @@
             --chrome-bg: rgba(0, 20, 25, 0.72);
             --chrome-fg: #93a1a1;
             --output-bg: rgba(0, 28, 33, 0.6);
-            --output-bg-solid: #002b36;
             --scrollbar-thumb: rgba(181, 137, 0, 0.35);
             --card-bg: rgba(255, 255, 255, 0.04);
             --card-border: rgba(255, 255, 255, 0.08);
@@ -125,7 +119,6 @@
             --chrome-bg: rgba(30, 34, 43, 0.72);
             --chrome-fg: #d8dee9;
             --output-bg: rgba(25, 28, 36, 0.55);
-            --output-bg-solid: #242833;
             --scrollbar-thumb: rgba(136, 192, 208, 0.35);
             --card-bg: rgba(255, 255, 255, 0.04);
             --card-border: rgba(255, 255, 255, 0.08);
@@ -166,7 +159,6 @@
             --chrome-bg: rgba(245, 240, 230, 0.8);
             --chrome-fg: #4a3f35;
             --output-bg: rgba(250, 247, 240, 0.72);
-            --output-bg-solid: #f5f0e6;
             --scrollbar-thumb: rgba(179, 84, 30, 0.3);
             --card-bg: rgba(0, 0, 0, 0.04);
             --card-border: rgba(0, 0, 0, 0.08);
@@ -235,26 +227,26 @@
         .blob {
             position: fixed;
             border-radius: 50%;
-            filter: blur(80px);
+            will-change: transform;
             z-index: 0;
             pointer-events: none;
             animation: blobDrift 22s infinite alternate ease-in-out;
             transition: background 0.6s ease;
         }
         .blob-1 {
-            width: 420px;
-            height: 420px;
-            background: var(--blob-1);
-            top: -5%;
-            left: -8%;
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle, var(--blob-1) 0%, transparent 70%);
+            top: -10%;
+            left: -10%;
             animation-duration: 26s;
         }
         .blob-2 {
-            width: 380px;
-            height: 380px;
-            background: var(--blob-2);
-            bottom: -8%;
-            right: -5%;
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, var(--blob-2) 0%, transparent 70%);
+            bottom: -12%;
+            right: -8%;
             animation-duration: 30s;
             animation-delay: -8s;
         }
@@ -307,8 +299,6 @@
             align-items: center;
             padding: 10px 14px;
             background: var(--chrome-bg);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
             border-bottom: 1px solid var(--border-hairline);
             gap: 12px;
             flex-shrink: 0;
@@ -705,9 +695,12 @@
             color: var(--dir);
         }
         .prompt-sym {
+            display: inline-block;
             color: var(--prompt-sym);
             margin-left: 4px;
             margin-right: 6px;
+            text-shadow: 0 0 10px var(--prompt-sym);
+            will-change: opacity;
         }
 
         .terminal-input {
@@ -729,31 +722,6 @@
             opacity: 0.5;
         }
 
-        .cursor-block {
-            display: inline-block;
-            width: 8px;
-            height: 16px;
-            background: var(--accent);
-            vertical-align: text-bottom;
-            margin-left: 2px;
-            animation: blinkCursor 1.1s step-end infinite;
-            flex-shrink: 0;
-            border-radius: 2px;
-            transition: opacity 0.25s ease;
-        }
-        .terminal-window.input-unfocused .cursor-block {
-            opacity: 0.25;
-        }
-        @keyframes blinkCursor {
-            0%,
-            100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0;
-            }
-        }
-
         .tap-to-type {
             position: absolute;
             right: 18px;
@@ -766,7 +734,7 @@
             border-radius: 999px;
             letter-spacing: 0.05em;
             pointer-events: none;
-            animation: pulsePill 2.2s ease-in-out infinite;
+            box-shadow: 0 4px 14px var(--accent-glow);
             z-index: 5;
             white-space: nowrap;
             opacity: 0;
@@ -774,16 +742,15 @@
         }
         .tap-to-type.visible {
             opacity: 1;
+            animation: pulsePill 2.2s ease-in-out infinite;
         }
         @keyframes pulsePill {
             0%,
             100% {
                 transform: translateY(0);
-                box-shadow: 0 2px 10px var(--accent-glow);
             }
             50% {
                 transform: translateY(-3px);
-                box-shadow: 0 6px 20px var(--accent-glow);
             }
         }
 
@@ -920,15 +887,21 @@
            border: 1px solid var(--card-border);
        }
        .skill-bar-fill {
+           display: block;
            height: 100%;
            border-radius: var(--bar-border-radius);
-            background: linear-gradient(135deg, var(--bar-gradient-from), var(--bar-gradient-to));
-           width: 0%;
-           transition: width 0.8s var(--transition-ease);
+           background: linear-gradient(135deg, var(--bar-gradient-from), var(--bar-gradient-to));
+           width: var(--target-width);
+           transform: scaleX(0);
+           transform-origin: left center;
+           transition: transform 0.8s var(--transition-ease);
            position: relative;
        }
+       [dir="rtl"] .skill-bar-fill {
+           transform-origin: right center;
+       }
        .skill-bar-fill.animated {
-           width: var(--target-width);
+           transform: scaleX(1);
        }
        .skill-pct {
             position: absolute;
@@ -1177,10 +1150,6 @@
             .terminal-input {
                 font-size: 12px;
             }
-            .cursor-block {
-                width: 6px;
-                height: 13px;
-            }
             .help-grid {
                 grid-template-columns: 1fr;
                 gap: 2px 12px;
@@ -1232,7 +1201,7 @@
                 box-shadow: 0 2px 10px var(--accent-glow);
             }
             .reopen-btn {
-                bottom: 12px;
+                bottom: calc(var(--dock-height) + 12px);
                 right: 12px;
                 height: 34px;
                 padding: 0 12px;
@@ -1260,11 +1229,10 @@
             .blob {
                 animation: none !important;
             }
-            .cursor-block {
-                animation: none !important;
-                opacity: 0.7;
-            }
             .tap-to-type {
+                animation: none !important;
+            }
+            .prompt-sym {
                 animation: none !important;
             }
             .skill-bar-fill {
@@ -1387,8 +1355,8 @@
             animation: glowPulse 2s ease-in-out infinite;
         }
         @keyframes glowPulse {
-            0%, 100% { text-shadow: 0 0 4px var(--prompt-sym); }
-            50% { text-shadow: 0 0 14px var(--prompt-sym), 0 0 28px var(--prompt-sym); }
+            0%, 100% { opacity: 0.65; }
+            50% { opacity: 1; }
         }
 
         .last-updated {
@@ -1562,8 +1530,11 @@
             let matrixCanvas = null;
             let matrixCtx = null;
             let matrixRAF = null;
-            let matrixResizeHandler = null;
             let matrixStartTime = 0;
+            let matrixFont = '';
+            let matrixColumns = 0;
+            let matrixDrops = [];
+            const MATRIX_FONT_SIZE = 13;
 
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const isMobile = window.innerWidth <= 640;
@@ -1715,10 +1686,10 @@
                         'Built with vanilla HTML, CSS, and JavaScript for instant load times.'
                     ],
                     notesShortcutsHeading: '## Shortcuts',
-                    notesShortcuts: ['projects', 'skills', 'contact', 'themes'],
+                    notesShortcuts: ['projects', 'skills', 'contact', 'theme'],
                     logMeta: 'server.log · Live session',
                     logEmpty: 'No session events recorded yet.',
-                    logBoot: () => 'Session booted — Vibe Coder Terminal ready (theme: ' + currentTheme + ')',
+                    logBoot: (p) => 'Session booted — Vibe Coder Terminal ready (theme: ' + ((p && p.theme) || currentTheme) + ')',
                     logCommand: (p) => 'Executed command: ' + p.cmd,
                     logTheme: (p) => 'Theme switched to ' + p.theme,
                     logLanguage: (p) => 'Language switched to ' + (p.lang === 'fa' ? 'Persian (FA · RTL)' : 'English (EN · LTR)'),
@@ -1859,10 +1830,10 @@
                         'ساخته‌شده با HTML، CSS و JavaScript خالص برای بارگذاری فوری.'
                     ],
                     notesShortcutsHeading: '## میان‌برها',
-                    notesShortcuts: ['projects', 'skills', 'contact', 'themes'],
+                    notesShortcuts: ['projects', 'skills', 'contact', 'theme'],
                     logMeta: 'server.log · گزارش زنده نشست',
                     logEmpty: 'هنوز رویدادی در این نشست ثبت نشده است.',
-                    logBoot: () => 'نشست راه‌اندازی شد — ترمینال Vibe Coder آماده است (تم: ' + currentTheme + ')',
+                    logBoot: (p) => 'نشست راه‌اندازی شد — ترمینال Vibe Coder آماده است (تم: ' + ((p && p.theme) || currentTheme) + ')',
                     logCommand: (p) => 'دستور اجرا شد: ' + p.cmd,
                     logTheme: (p) => 'تم به ' + p.theme + ' تغییر یافت',
                     logLanguage: (p) => 'زبان به ' + (p.lang === 'fa' ? 'فارسی (FA · راست‌به‌چپ)' : 'انگلیسی (EN · چپ‌به‌راست)') + ' تغییر یافت',
@@ -1910,9 +1881,6 @@
 
            function updatePrompt() {
                promptText.innerHTML = getPromptHTML();
-               const dirLabel = t().dirLabel || '~';
-                const host = lang === 'fa' ? 'وایب‌کدر' : 'vibe-coder';
-                promptText.querySelector('.prompt-dir').textContent = host + ' ' + dirLabel + ' ';
                input.placeholder = t().focusHint;
                tapPill.textContent = t().tapToType;
            }
@@ -2098,8 +2066,22 @@
             }
 
             function resizeMatrixIfActive() {
-                if (matrixActive && matrixResizeHandler) {
-                    matrixResizeHandler();
+                if (!matrixActive || !matrixCanvas || !matrixCtx) return;
+                const newW = terminalBody.clientWidth;
+                const newH = terminalBody.clientHeight;
+                if (newW > 0 && newH > 0) {
+                    matrixCanvas.width = newW;
+                    matrixCanvas.height = newH;
+                    matrixCtx.font = matrixFont;
+                    const newColumns = Math.ceil(newW / MATRIX_FONT_SIZE);
+                    if (newColumns > matrixDrops.length) {
+                        for (let i = matrixDrops.length; i < newColumns; i++) {
+                            matrixDrops.push(0);
+                        }
+                    } else if (newColumns < matrixDrops.length) {
+                        matrixDrops.length = newColumns;
+                    }
+                    matrixColumns = newColumns;
                 }
             }
 
@@ -2136,7 +2118,9 @@
                 const validTabs = ['terminal', 'notes', 'log'];
                 if (!validTabs.includes(tabId)) return;
 
-                if (activeTab === 'terminal' && tabId !== 'terminal') {
+                const prevTab = activeTab;
+
+                if (prevTab === 'terminal' && tabId !== 'terminal') {
                     savedTerminalScrollTop = output.scrollTop;
                     if (matrixActive) {
                         stopMatrix(false);
@@ -2167,8 +2151,11 @@
                 } else if (tabId === 'log') {
                     renderServerLog();
                 } else if (tabId === 'terminal') {
+                    const shouldRestoreScroll = prevTab !== 'terminal' && options.restoreScroll !== false;
                     requestAnimationFrame(() => {
-                        output.scrollTop = savedTerminalScrollTop;
+                        if (shouldRestoreScroll) {
+                            output.scrollTop = savedTerminalScrollTop;
+                        }
                         if (options.focusInput) {
                             input.focus();
                         }
@@ -2181,7 +2168,7 @@
                 lang = newLang;
                 document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
                 document.documentElement.lang = lang;
-                document.body.setAttribute('data-lang', lang);
+                document.body.dataset.lang = lang;
                 langEn.classList.toggle('active', lang === 'en');
                 langFa.classList.toggle('active', lang === 'fa');
                 updatePrompt();
@@ -2217,10 +2204,10 @@
             function addLine(text, className = '') {
                 const div = document.createElement('div');
                 div.className = 'output-line ' + className;
-                if (lang === 'fa') {
-                    div.style.direction = 'rtl';
-                    div.style.textAlign = 'right';
-                }
+                const isRtl = lang === 'fa';
+                div.dir = isRtl ? 'rtl' : 'ltr';
+                div.style.direction = isRtl ? 'rtl' : 'ltr';
+                div.style.textAlign = isRtl ? 'right' : 'left';
                 div.textContent = text;
                 output.appendChild(div);
                 scrollToBottom();
@@ -2315,11 +2302,12 @@
            function afterBoot() {
                if (booted) return;
                booted = true;
-                const loginDate = lang === 'fa' ? toJalali(new Date()) + ' — ' + getTimeStr() : new Date().toDateString();
-                const loginPrefix = lang === 'fa' ? 'آخرین ورود: ' : 'Last login: ';
-                addLine(loginPrefix + loginDate + ' from 127.0.0.1', 'dim');
-               addLine(t().welcome, 'success');
-               addLine(t().hint, 'dim');
+               const loginLine = addLine(t().lastLogin, 'dim');
+               loginLine.dataset.bootRole = 'login';
+               const welcomeLine = addLine(t().welcome, 'success');
+               welcomeLine.dataset.bootRole = 'welcome';
+               const hintLine = addLine(t().hint, 'dim');
+               hintLine.dataset.bootRole = 'hint';
                addLine('', '');
                scrollToBottom();
                input.focus();
@@ -2461,6 +2449,7 @@
                    if (!grouped[cat]) grouped[cat] = [];
                    grouped[cat].push(s);
                });
+               const entries = [];
                Object.keys(grouped).forEach(cat => {
                    const catHeader = document.createElement('div');
                    catHeader.className = 'skill-category';
@@ -2480,31 +2469,53 @@
                       container.appendChild(row);
                        const fillEl = row.querySelector('.skill-bar-fill');
                        const pctEl = row.querySelector('.skill-pct');
-                       const animateCounter = (start, end, el) => {
-                           const duration = 600;
-                           const startTime = performance.now();
-                           const step = (now) => {
-                               const elapsed = now - startTime;
-                               const progress = Math.min(elapsed / duration, 1);
-                               const eased = 1 - Math.pow(1 - progress, 3);
-                               el.textContent = Math.round(start + (end - start) * eased) + '%';
-                               if (progress < 1) requestAnimationFrame(step);
-                           };
-                           requestAnimationFrame(step);
-                       };
                        if (prefersReducedMotion) {
-                           fillEl.style.width = skill.pct + '%';
+                           fillEl.classList.add('animated');
                            pctEl.textContent = skill.pct + '%';
                        } else {
-                           setTimeout(() => {
-                               fillEl.classList.add('animated');
-                               animateCounter(0, skill.pct, pctEl);
-                           }, 40 + i * 50);
+                           entries.push({
+                               fillEl,
+                               pctEl,
+                               target: skill.pct,
+                               delay: 40 + i * 50,
+                               started: false,
+                               lastText: '0%'
+                           });
                        }
                    });
                });
                output.appendChild(container);
                scrollToBottom();
+               if (!prefersReducedMotion && entries.length > 0) {
+                   const duration = 600;
+                   const startTime = performance.now();
+                   const tick = (now) => {
+                       if (!container.isConnected) return;
+                       let allDone = true;
+                       for (let j = 0; j < entries.length; j++) {
+                           const entry = entries[j];
+                           const elapsed = now - startTime - entry.delay;
+                           if (elapsed < 0) {
+                               allDone = false;
+                               continue;
+                           }
+                           if (!entry.started) {
+                               entry.started = true;
+                               entry.fillEl.classList.add('animated');
+                           }
+                           const progress = Math.min(elapsed / duration, 1);
+                           const eased = 1 - Math.pow(1 - progress, 3);
+                           const text = Math.round(entry.target * eased) + '%';
+                           if (text !== entry.lastText) {
+                               entry.lastText = text;
+                               entry.pctEl.textContent = text;
+                           }
+                           if (progress < 1) allDone = false;
+                       }
+                       if (!allDone) requestAnimationFrame(tick);
+                   };
+                   requestAnimationFrame(tick);
+               }
            }
 
            function cmdProjects() {
@@ -2600,48 +2611,29 @@
                 matrixCtx = canvas.getContext('2d');
                 matrixStartTime = Date.now();
 
+                const rootStyle = getComputedStyle(document.documentElement);
+                const green = rootStyle.getPropertyValue('--matrix-green').trim() || '#50fa7b';
+                const fontMono = rootStyle.getPropertyValue('--font-mono').trim() || 'monospace';
+                matrixFont = MATRIX_FONT_SIZE + 'px ' + fontMono;
+                matrixCtx.font = matrixFont;
+
                 const glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789{}[]<>/\\|=+-*&^%$#@!';
-                const fontSize = 13;
-                let columns = Math.ceil(canvas.width / fontSize);
-                let drops = new Array(columns).fill(0);
-
-                matrixResizeHandler = () => {
-                    if (!matrixCanvas) return;
-                    const newW = terminalBody.clientWidth;
-                    const newH = terminalBody.clientHeight;
-                    if (newW > 0 && newH > 0) {
-                        matrixCanvas.width = newW;
-                        matrixCanvas.height = newH;
-                        const newCols = Math.ceil(newW / fontSize);
-                        if (newCols > drops.length) {
-                            drops = drops.concat(new Array(newCols - drops.length).fill(0));
-                        }
-                        columns = newCols;
-                    }
-                };
-
-                function getMatrixColor() {
-                    const green = getComputedStyle(document.documentElement).getPropertyValue('--matrix-green').trim() ||
-                        '#50fa7b';
-                    return green;
-                }
+                matrixColumns = Math.ceil(canvas.width / MATRIX_FONT_SIZE);
+                matrixDrops = new Array(matrixColumns).fill(0);
 
                 function drawMatrix() {
-                    const green = getMatrixColor();
                     matrixCtx.fillStyle = 'rgba(0,0,0,0.08)';
                     matrixCtx.fillRect(0, 0, canvas.width, canvas.height);
-                    matrixCtx.font = fontSize + 'px ' + getComputedStyle(document.documentElement).getPropertyValue(
-                        '--font-mono');
-                    for (let i = 0; i < columns; i++) {
+                    matrixCtx.fillStyle = green;
+                    for (let i = 0; i < matrixColumns; i++) {
                         const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
-                        const x = i * fontSize;
-                        const y = drops[i] * fontSize;
-                        matrixCtx.fillStyle = green;
+                        const x = i * MATRIX_FONT_SIZE;
+                        const y = matrixDrops[i] * MATRIX_FONT_SIZE;
                         matrixCtx.fillText(glyph, x, y);
                         if (y > canvas.height && Math.random() > 0.975) {
-                            drops[i] = 0;
+                            matrixDrops[i] = 0;
                         }
-                        drops[i]++;
+                        matrixDrops[i]++;
                     }
                     const elapsed = Date.now() - matrixStartTime;
                     if (elapsed > 7000) {
@@ -2656,17 +2648,25 @@
             function stopMatrix(showJoke) {
                 if (!matrixActive) return;
                 matrixActive = false;
-                if (matrixRAF) cancelAnimationFrame(matrixRAF);
-                matrixResizeHandler = null;
+                if (matrixRAF) {
+                    cancelAnimationFrame(matrixRAF);
+                    matrixRAF = null;
+                }
                 if (matrixCanvas) {
-                    matrixCanvas.classList.remove('active');
-                    setTimeout(() => {
-                        if (matrixCanvas && matrixCanvas.parentNode) {
-                            matrixCanvas.parentNode.removeChild(matrixCanvas);
-                        }
-                    }, 280);
+                    const closingCanvas = matrixCanvas;
                     matrixCanvas = null;
                     matrixCtx = null;
+                    matrixDrops = [];
+                    matrixColumns = 0;
+                    closingCanvas.removeAttribute('id');
+                    closingCanvas.classList.remove('active');
+                    setTimeout(() => {
+                        closingCanvas.width = 0;
+                        closingCanvas.height = 0;
+                        if (closingCanvas.parentNode) {
+                            closingCanvas.parentNode.removeChild(closingCanvas);
+                        }
+                    }, 280);
                 }
                 if (showJoke) {
                     addLine(t().matrixJoke, 'accent');
@@ -2810,19 +2810,19 @@
 
             function cmdSocial() {
                const rows = t().contactRows;
-               const socialKeys = ['Telegram', 'GitHub', 'Email'];
                addLine(t().socialTitle, 'accent');
                const grid = document.createElement('div');
                grid.className = 'help-grid';
-               grid.style.direction = 'ltr';
-               grid.style.textAlign = 'left';
+               const isRtl = lang === 'fa';
+               grid.style.direction = isRtl ? 'rtl' : 'ltr';
+               grid.style.textAlign = isRtl ? 'right' : 'left';
                for (const [k, v] of Object.entries(rows)) {
-                   if (socialKeys.includes(k) || k.startsWith('http')) {
+                   if (v.startsWith('http') || v.includes('@')) {
                        const item = document.createElement('div');
                        item.className = 'help-item';
                        let href = v;
                        if (v.includes('@')) href = 'mailto:' + v;
-                       item.innerHTML = '<span class="help-cmd">' + k + '</span><span class="help-desc"><a href="' + href + '" target="_blank" rel="noopener" style="color:var(--dir);">' + v + '</a></span>';
+                       item.innerHTML = '<span class="help-cmd">' + k + '</span><span class="help-desc"><a href="' + href + '" target="_blank" rel="noopener" dir="ltr" style="color:var(--dir);">' + v + '</a></span>';
                        grid.appendChild(item);
                    }
                }
@@ -2835,19 +2835,23 @@
            }
 
             function refreshLastOutput() {
-                if (output.children.length > 0) {
-                    const lastChild = output.lastElementChild;
-                    if (lastChild && lastChild.classList.contains('output-line')) {
-                        // Just re-render relevant text direction
-                        if (lang === 'fa') {
-                            lastChild.style.direction = 'rtl';
-                            lastChild.style.textAlign = 'right';
-                        } else {
-                            lastChild.style.direction = 'ltr';
-                            lastChild.style.textAlign = 'left';
-                        }
+                const isRtl = lang === 'fa';
+                const dir = isRtl ? 'rtl' : 'ltr';
+                const align = isRtl ? 'right' : 'left';
+                const bootTexts = {
+                    login: t().lastLogin,
+                    welcome: t().welcome,
+                    hint: t().hint,
+                };
+                output.querySelectorAll('[data-boot-role]').forEach(el => {
+                    const role = el.dataset.bootRole;
+                    if (Object.prototype.hasOwnProperty.call(bootTexts, role)) {
+                        el.textContent = bootTexts[role];
+                        el.dir = dir;
+                        el.style.direction = dir;
+                        el.style.textAlign = align;
                     }
-                }
+                });
                 updateDockTooltips();
             }
 
@@ -2971,11 +2975,8 @@
             });
 
             document.addEventListener('click', (e) => {
-                if (matrixActive) {
-                    const canvas = $('#matrixCanvas');
-                    if (canvas && canvas.contains(e.target)) {
-                        stopMatrix(true);
-                    }
+                if (matrixActive && matrixCanvas && matrixCanvas.contains(e.target)) {
+                    stopMatrix(true);
                 }
             });
 
@@ -3008,7 +3009,7 @@
                         setWindowState('normal');
                     }
                     if (activeTab !== 'terminal') {
-                        setActiveTab('terminal');
+                        setActiveTab('terminal', { restoreScroll: false });
                     }
                     if (matrixActive) {
                         stopMatrix(false);
@@ -3035,10 +3036,11 @@
                 });
                 tab.addEventListener('keydown', (e) => {
                     let targetIdx = null;
+                    const step = lang === 'fa' ? -1 : 1;
                     if (e.key === 'ArrowRight') {
-                        targetIdx = (idx + 1) % tabButtons.length;
+                        targetIdx = (idx + step + tabButtons.length) % tabButtons.length;
                     } else if (e.key === 'ArrowLeft') {
-                        targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+                        targetIdx = (idx - step + tabButtons.length) % tabButtons.length;
                     } else if (e.key === 'Home') {
                         targetIdx = 0;
                     } else if (e.key === 'End') {
@@ -3072,7 +3074,7 @@
                 updatePrompt();
                 updateDockTooltips();
                 setWindowState('normal', { silent: true });
-                logEvent('INFO', 'logBoot');
+                logEvent('INFO', 'logBoot', { theme: currentTheme });
                 renderNotesPanel();
                 renderServerLog();
                 setActiveTab('terminal');
