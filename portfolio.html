@@ -1665,19 +1665,6 @@
                 return div;
             }
 
-            function addHTML(html, className = '') {
-                const div = document.createElement('div');
-                div.className = 'output-line ' + className;
-                if (lang === 'fa') {
-                    div.style.direction = 'rtl';
-                    div.style.textAlign = 'right';
-                }
-                div.innerHTML = html;
-                output.appendChild(div);
-                scrollToBottom();
-                return div;
-            }
-
             function addCommandLine(cmdText) {
                 const div = document.createElement('div');
                 div.className = 'cmd-history-line';
@@ -2120,7 +2107,11 @@
                 list.style.textAlign = 'left';
                 history.forEach((h, i) => {
                     const item = document.createElement('div');
-                    item.innerHTML = '<span class="history-num">' + (i + 1) + '.</span> ' + h;
+                    const num = document.createElement('span');
+                    num.className = 'history-num';
+                    num.textContent = (i + 1) + '.';
+                    item.appendChild(num);
+                    item.appendChild(document.createTextNode(' ' + h));
                     list.appendChild(item);
                 });
                 output.appendChild(list);
