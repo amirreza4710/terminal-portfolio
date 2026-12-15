@@ -11,4 +11,5 @@ pre-commit:
       glob: "*.md"
       run: rumdl check {staged_files}
     control-bytes:
+      exclude: "*.{png,jpg,jpeg,gif,webp,ico,woff,woff2,ttf,eot,pdf,zip}"
       run: scripts/check-control-bytes.sh {staged_files}

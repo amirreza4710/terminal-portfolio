@@ -11,8 +11,11 @@ permissions:
 
 env:
   LEFTHOOK_VERSION: "2.3.3"
+  LEFTHOOK_SHA256: "4c3fe083094aac832cd739a7bc66db729d176c4094b5a6440de122634504d7d7"
   BIOME_VERSION: "2.6.11"
+  BIOME_SHA256: "c94c3ec02725db5bbeef2904990238f0321e8ba7c6a9f98b94f294719b0d3173"
   RUMDL_VERSION: "0.4.2"
+  RUMDL_SHA256: "7aca5b15811abc34ce1a235d73b0936900a37dd09b639604f874f7d350610a92"
 
 jobs:
   lint:
@@ -26,21 +29,31 @@ jobs:
         run: |
           set -euo pipefail
           BIN_DIR="$HOME/.local/bin"
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
           mkdir -p "$BIN_DIR"
 
           curl -fsSL \
             "https://github.com/evilmartians/lefthook/releases/download/v${LEFTHOOK_VERSION}/lefthook_${LEFTHOOK_VERSION}_Linux_x86_64" \
-            -o "${BIN_DIR}/lefthook"
-          chmod +x "${BIN_DIR}/lefthook"
+            -o "${TMP_DIR}/lefthook"
 
           curl -fsSL \
             "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%40${BIOME_VERSION}/biome-linux-x64" \
-            -o "${BIN_DIR}/biome"
-          chmod +x "${BIN_DIR}/biome"
+            -o "${TMP_DIR}/biome"
 
           curl -fsSL \
             "https://github.com/rvben/rumdl/releases/download/v${RUMDL_VERSION}/rumdl-v${RUMDL_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
-            | tar -xz -C "$BIN_DIR"
+            -o "${TMP_DIR}/rumdl.tar.gz"
+
+          sha256sum -c - <<EOF
+          ${LEFTHOOK_SHA256}  ${TMP_DIR}/lefthook
+          ${BIOME_SHA256}  ${TMP_DIR}/biome
+          ${RUMDL_SHA256}  ${TMP_DIR}/rumdl.tar.gz
+          EOF
+
+          install -m 0755 "${TMP_DIR}/lefthook" "${BIN_DIR}/lefthook"
+          install -m 0755 "${TMP_DIR}/biome" "${BIN_DIR}/biome"
+          tar -xzf "${TMP_DIR}/rumdl.tar.gz" -C "$BIN_DIR"
           chmod +x "${BIN_DIR}/rumdl"
 
           echo "$BIN_DIR" >> "$GITHUB_PATH"
