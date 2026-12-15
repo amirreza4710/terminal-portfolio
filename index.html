@@ -289,7 +289,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            transition: background 0.5s ease, border-color 0.5s ease;
+            transition: background 0.5s ease, border-color 0.5s ease, width 0.28s var(--transition-ease), height 0.28s var(--transition-ease), transform 0.28s var(--transition-ease), opacity 0.28s ease, border-radius 0.28s ease;
         }
 
         .window-chrome {
@@ -313,17 +313,29 @@
             gap: 7px;
             flex-shrink: 0;
         }
-        .traffic-lights span {
+        .traffic-lights button {
             width: 13px;
             height: 13px;
             border-radius: 50%;
+            border: none;
+            padding: 0;
+            appearance: none;
+            -webkit-appearance: none;
             flex-shrink: 0;
             cursor: pointer;
-            transition: transform 0.15s ease, opacity 0.2s ease;
+            transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.15s ease;
         }
-        .traffic-lights span:hover {
+        .traffic-lights button:hover {
             transform: scale(1.2);
             opacity: 0.85;
+        }
+        .traffic-lights button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .traffic-lights .tl-green:focus-visible {
+            outline: 2px solid rgba(110, 231, 183, 0.85);
+            outline-offset: 2px;
         }
         .tl-red {
             background: #ff5f57;
@@ -335,13 +347,25 @@
            background: #28c840;
        }
 
+        .terminal-window.maximized {
+            width: calc(100vw - 28px);
+            height: calc(100vh - var(--dock-height) - 42px);
+            height: calc(100dvh - var(--dock-height) - 42px);
+            max-width: none;
+            max-height: none;
+            border-radius: var(--window-radius);
+        }
         .terminal-window.minimized {
             transform: translateY(calc(100vh - 120px)) scale(0.6);
             opacity: 0.5;
             pointer-events: none;
         }
-        .terminal-window.minimized .terminal-body,
-        .terminal-window.minimized .window-chrome { pointer-events: none; }
+        .terminal-window.minimized .terminal-body {
+            pointer-events: none;
+        }
+        .terminal-window.minimized .window-chrome {
+            pointer-events: auto;
+        }
         .terminal-window.closed {
             display: none;
         }
@@ -956,7 +980,7 @@
                 gap: 7px;
                 min-height: 40px;
             }
-            .traffic-lights span {
+            .traffic-lights button {
                 width: 10px;
                 height: 10px;
             }
@@ -1076,6 +1100,9 @@
             }
             .ascii-logo {
                 text-shadow: none;
+            }
+            .terminal-window {
+                transition: none !important;
             }
            .lang-option {
                transition: none;
@@ -1242,9 +1269,9 @@
     <div class="terminal-window" id="terminalWindow">
         <div class="window-chrome" id="windowChrome">
             <div class="traffic-lights">
-                <span class="tl-red" id="tlRed" title="Close"></span>
-                <span class="tl-yellow" id="tlYellow" title="Minimize"></span>
-                <span class="tl-green" id="tlGreen" title="Maximize"></span>
+                <button type="button" class="tl-red" id="tlRed" title="Close" aria-label="Close window"></button>
+                <button type="button" class="tl-yellow" id="tlYellow" title="Minimize" aria-label="Minimize window"></button>
+                <button type="button" class="tl-green" id="tlGreen" title="Maximize" aria-label="Maximize window"></button>
             </div>
             <div class="window-tabs" id="windowTabs">
                 <button class="tab active" data-tab="terminal" id="tabTerminal" title="Terminal">vibe@coder — zsh</button>
@@ -1298,7 +1325,7 @@
        </button>
    </div>
 
-    <button class="reopen-btn" id="reopenBtn" title="Reopen Terminal">▶</button>
+    <button type="button" class="reopen-btn" id="reopenBtn" title="Reopen Terminal" aria-label="Reopen terminal">▶</button>
     <a class="cta-btn" id="ctaBtn" href="tel:+989157077994" title="Free Consultation">📞 مشاوره رایگان</a>
 
    <script>
@@ -2412,7 +2439,47 @@
                 }
             });
 
+            const tlRed = $('#tlRed');
+            const tlYellow = $('#tlYellow');
+            const tlGreen = $('#tlGreen');
+            const reopenBtn = $('#reopenBtn');
+
+            function updateWindowControlLabels() {
+                if (terminalWindow.classList.contains('minimized')) {
+                    tlYellow.title = 'Restore';
+                    tlYellow.setAttribute('aria-label', 'Restore window');
+                } else {
+                    tlYellow.title = 'Minimize';
+                    tlYellow.setAttribute('aria-label', 'Minimize window');
+                }
+                if (terminalWindow.classList.contains('maximized')) {
+                    tlGreen.title = 'Restore size';
+                    tlGreen.setAttribute('aria-label', 'Restore size');
+                } else {
+                    tlGreen.title = 'Maximize';
+                    tlGreen.setAttribute('aria-label', 'Maximize window');
+                }
+            }
+
+            function resizeMatrixCanvas() {
+                if (matrixCanvas) {
+                    matrixCanvas.width = terminalBody.clientWidth;
+                    matrixCanvas.height = terminalBody.clientHeight;
+                }
+            }
+
+            function restoreTerminalWindow() {
+                terminalWindow.classList.remove('closed', 'minimized');
+                reopenBtn.classList.remove('visible');
+                updateWindowControlLabels();
+            }
+
             document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && (terminalWindow.classList.contains('minimized') || terminalWindow.classList.contains('closed'))) {
+                    restoreTerminalWindow();
+                    input.focus();
+                    return;
+                }
                 if (matrixActive && e.key && e.key !== 'Enter' && e.key !== 'Tab') {
                     stopMatrix(true);
                 }
@@ -2421,29 +2488,55 @@
             langEn.addEventListener('click', () => setLanguage('en'));
            langFa.addEventListener('click', () => setLanguage('fa'));
 
-            $('#tlRed').addEventListener('click', () => {
+            tlRed.addEventListener('click', () => {
+                terminalWindow.classList.remove('minimized', 'maximized');
                 terminalWindow.classList.add('closed');
-                $('#reopenBtn').classList.add('visible');
+                reopenBtn.classList.add('visible');
+                updateWindowControlLabels();
             });
-            $('#tlYellow').addEventListener('click', () => {
-                terminalWindow.classList.toggle('minimized');
-                if (terminalWindow.classList.contains('minimized')) {
-                    $('#tlYellow').title = 'Restore';
+            tlYellow.addEventListener('click', () => {
+                const willMinimize = !terminalWindow.classList.contains('minimized');
+                if (willMinimize) {
+                    terminalWindow.classList.remove('maximized');
+                    terminalWindow.classList.add('minimized');
+                    reopenBtn.classList.add('visible');
                 } else {
-                    $('#tlYellow').title = 'Minimize';
+                    terminalWindow.classList.remove('minimized');
+                    reopenBtn.classList.remove('visible');
+                    input.focus();
+                }
+                updateWindowControlLabels();
+            });
+            tlGreen.addEventListener('click', () => {
+                terminalWindow.classList.remove('minimized', 'closed');
+                reopenBtn.classList.remove('visible');
+                terminalWindow.classList.toggle('maximized');
+                updateWindowControlLabels();
+                if (matrixCanvas) {
+                    requestAnimationFrame(resizeMatrixCanvas);
+                    setTimeout(resizeMatrixCanvas, 320);
                 }
             });
-            $('#tlGreen').addEventListener('click', () => {
-                terminalWindow.classList.toggle('maximized');
-            });
-            $('#reopenBtn').addEventListener('click', () => {
-                terminalWindow.classList.remove('closed', 'minimized');
-                $('#reopenBtn').classList.remove('visible');
+            reopenBtn.addEventListener('click', () => {
+                restoreTerminalWindow();
                 input.focus();
             });
 
+            terminalWindow.addEventListener('transitionend', (e) => {
+                if (e.target === terminalWindow && (e.propertyName === 'width' || e.propertyName === 'height')) {
+                    resizeMatrixCanvas();
+                }
+            });
+
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(resizeMatrixCanvas).observe(terminalBody);
+            }
+
            $$('.dock-icon').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    if (terminalWindow.classList.contains('minimized') || terminalWindow.classList.contains('closed')) {
+                        restoreTerminalWindow();
+                    }
                     const cmd = btn.getAttribute('data-command');
                     if (matrixActive) {
                         stopMatrix(false);
@@ -2479,12 +2572,7 @@
                 });
             });
 
-            window.addEventListener('resize', () => {
-                if (matrixCanvas) {
-                    matrixCanvas.width = terminalBody.clientWidth;
-                    matrixCanvas.height = terminalBody.clientHeight;
-                }
-            });
+            window.addEventListener('resize', resizeMatrixCanvas);
 
             function init() {
                 updatePrompt();
