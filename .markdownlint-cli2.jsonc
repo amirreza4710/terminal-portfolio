@@ -1,0 +1,6 @@
+{
+  // Official markdownlint-cli2 configuration
+  "config": {
+    "default": true,
+  },
+}
