@@ -54,7 +54,7 @@
             --window-radius: 14px;
             --window-max-w: 980px;
             --window-max-h: 680px;
-            --dock-height: 68px;
+            --dock-height: 86px;
             --bar-border-radius: 6px;
             --bar-height: 20px;
             --status-active: #50fa7b;
@@ -882,10 +882,117 @@
             flex-shrink: 0;
         }
 
+        .terminal-input-line.session-ended {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+        .terminal-input-line.session-ended .prompt-sym {
+            animation: none !important;
+            text-shadow: none !important;
+        }
+        .terminal-input-line.session-ended .cursor-block {
+            display: none;
+        }
+        .terminal-input:disabled {
+            cursor: not-allowed;
+        }
+
+        .welcome-brief {
+            margin: 6px 0 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 780px;
+        }
+        .brief-card {
+            border: 1px solid var(--card-border);
+            border-color: color-mix(in srgb, var(--accent) 30%, var(--card-border));
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 11px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .brief-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.45;
+        }
+        .brief-meta {
+            font-size: 12px;
+            color: var(--fg);
+            line-height: 1.5;
+        }
+        .brief-meta-label {
+            color: var(--fg-dim);
+            font-weight: 600;
+        }
+        .brief-section-label {
+            font-size: 11.5px;
+            color: var(--fg-dim);
+            margin-bottom: 6px;
+        }
+        .quick-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+        }
+        .quick-action-chip {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+            color: var(--fg);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, color 0.18s ease;
+        }
+        .quick-action-chip:hover,
+        .quick-action-chip:focus-visible {
+            background: var(--tag-bg);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+            outline: none;
+        }
+        .brief-utilities-btn {
+            margin-top: 6px;
+            background: none;
+            border: none;
+            padding: 2px 0;
+            color: var(--fg-dim);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            cursor: pointer;
+            transition: color 0.18s ease;
+        }
+        .brief-utilities-btn:hover,
+        .brief-utilities-btn:focus-visible {
+            color: var(--accent);
+            outline: none;
+        }
+
+        .help-section-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin: 10px 0 4px;
+            padding-bottom: 2px;
+            border-bottom: 1px dashed var(--border-hairline);
+        }
         .help-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2px 24px;
+            gap: 4px 24px;
             margin: 6px 0;
         }
         .help-item {
@@ -894,9 +1001,24 @@
             align-items: baseline;
             font-size: 12.5px;
             line-height: 1.5;
+            padding: 2px 6px;
+            border-radius: 6px;
+            transition: background 0.16s ease;
+        }
+        .help-item.clickable {
+            cursor: pointer;
+        }
+        .help-item.clickable:hover,
+        .help-item.clickable:focus-visible {
+            background: var(--card-bg);
+            outline: none;
+        }
+        .help-item.clickable:hover .help-cmd,
+        .help-item.clickable:focus-visible .help-cmd {
+            text-decoration: underline;
         }
         .help-cmd {
-            color: var(--accent);
+            color: var(--success);
             font-weight: 600;
             white-space: nowrap;
             min-width: 72px;
@@ -904,6 +1026,79 @@
         }
         .help-desc {
             color: var(--fg-dim);
+        }
+
+        .ls-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            margin: 6px 0;
+        }
+        .ls-item {
+            background: none;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            color: var(--fg);
+            cursor: pointer;
+            transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+        .ls-item.is-dir {
+            color: var(--dir);
+            font-weight: 600;
+        }
+        .ls-item:hover,
+        .ls-item:focus-visible {
+            background: var(--tag-bg);
+            border-color: var(--accent);
+            color: var(--accent);
+            outline: none;
+        }
+
+        .reconnect-btn {
+            margin-top: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--tag-bg);
+            border: 1px solid var(--accent);
+            color: var(--fg);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.18s ease, transform 0.15s ease, color 0.18s ease;
+        }
+        .reconnect-btn:hover:not(:disabled),
+        .reconnect-btn:focus-visible:not(:disabled) {
+            background: var(--accent);
+            color: var(--bg);
+            transform: translateY(-1px);
+            outline: none;
+        }
+        .reconnect-btn:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        .file-preview-block {
+            margin: 6px 0;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.55;
+            color: var(--fg);
+            white-space: pre-wrap;
+            word-break: break-word;
+            direction: ltr;
+            text-align: left;
         }
 
         .about-table {
@@ -1092,9 +1287,9 @@
             position: relative;
             z-index: 10;
             display: flex;
-            gap: 10px;
-            padding: 10px 16px;
-            margin-top: 14px;
+            gap: 14px;
+            padding: 9px 18px 8px;
+            margin-top: 12px;
             background: var(--dock-bg);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
@@ -1102,81 +1297,101 @@
             border: 1px solid var(--dock-border);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
             transition: background 0.5s ease, border-color 0.5s ease;
-            align-items: flex-end;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
         .dock-icon {
-            width: 46px;
-            height: 46px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            background: transparent;
+            border: none;
+            padding: 2px 4px;
+            color: var(--fg);
+            font-family: var(--font-mono);
+            transition: transform 0.24s var(--transition-ease);
+        }
+        .dock-icon-badge {
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
             background: linear-gradient(135deg, var(--accent), var(--bar-gradient-to));
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            transition: transform 0.28s var(--transition-ease), box-shadow 0.28s var(--transition-ease);
-            position: relative;
-            flex-shrink: 0;
             border: 1.5px solid rgba(255, 255, 255, 0.2);
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+            transition: transform 0.24s var(--transition-ease), box-shadow 0.24s var(--transition-ease);
         }
-        .dock-icon:hover {
-            transform: scale(1.28) translateY(-8px);
-            box-shadow: 0 10px 26px var(--accent-glow), 0 4px 12px rgba(0, 0, 0, 0.3);
-            z-index: 5;
+        .dock-icon:hover .dock-icon-badge,
+        .dock-icon:focus-visible .dock-icon-badge {
+            transform: scale(1.12) translateY(-3px);
+            box-shadow: 0 8px 20px var(--accent-glow), 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .dock-icon:focus-visible {
+            border-radius: 10px;
         }
         .dock-icon svg {
-            width: 22px;
-            height: 22px;
+            width: 21px;
+            height: 21px;
             fill: var(--bg);
             pointer-events: none;
         }
-        .dock-tooltip {
-            position: absolute;
-            bottom: calc(100% + 10px);
-            left: 50%;
-            transform: translateX(-50%) translateY(4px);
-            background: var(--chrome-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            color: var(--fg);
-            font-size: 11px;
+        .dock-label {
+            font-size: 10.5px;
             font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 7px;
+            color: var(--fg);
             white-space: nowrap;
-            opacity: 0;
+            line-height: 1.15;
+            letter-spacing: 0.01em;
             pointer-events: none;
-            transition: opacity 0.22s ease, transform 0.22s var(--transition-ease);
-            border: 1px solid var(--border-hairline);
-            font-family: var(--font-mono);
-            letter-spacing: 0.02em;
+            transition: color 0.2s ease;
         }
-        .dock-icon:hover .dock-tooltip,
-        .dock-icon:focus-visible .dock-tooltip {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
+        .dock-icon:hover .dock-label,
+        .dock-icon:focus-visible .dock-label {
+            color: var(--accent);
         }
 
         @media (max-width: 640px) {
+            body {
+                justify-content: flex-start;
+                padding: 8px 8px 54px;
+            }
             .dock {
-                gap: 7px;
-                padding: 8px 10px;
+                gap: 6px;
+                padding: 7px 10px 6px;
                 margin-top: 8px;
                 border-radius: 16px;
+                max-width: 100%;
+                width: fit-content;
             }
             .dock-icon {
-                width: 38px;
-                height: 38px;
+                gap: 3px;
+                padding: 1px 3px;
+            }
+            .dock-icon-badge {
+                width: 34px;
+                height: 34px;
                 border-radius: 10px;
             }
             .dock-icon svg {
                 width: 17px;
                 height: 17px;
             }
+            .dock-label {
+                font-size: 9.5px;
+            }
             .terminal-window {
-                width: calc(100vw - 16px);
-                height: calc(100vh - var(--dock-height) - 28px);
-                height: calc(100dvh - var(--dock-height) - 28px);
+                width: 100%;
+                height: auto;
+                flex: 1;
+                min-height: 0;
                 border-radius: 10px;
             }
             .terminal-window.maximized {
@@ -1184,6 +1399,23 @@
                 height: calc(100vh - var(--dock-height) - 20px);
                 height: calc(100dvh - var(--dock-height) - 20px);
                 border-radius: 6px;
+            }
+            .welcome-brief {
+                gap: 9px;
+                margin: 4px 0 8px;
+            }
+            .brief-card {
+                padding: 9px 11px;
+            }
+            .brief-title {
+                font-size: 12px;
+            }
+            .brief-meta {
+                font-size: 11px;
+            }
+            .quick-action-chip {
+                font-size: 11px;
+                padding: 3.5px 10px;
             }
             .window-chrome {
                 padding: 7px 9px;
@@ -1315,11 +1547,16 @@
                 opacity: 1;
                 transform: none;
             }
-            .dock-icon {
-                transition: transform 0.1s ease;
+            .dock-icon,
+            .dock-icon-badge,
+            .quick-action-chip,
+            .reconnect-btn,
+            .ls-item,
+            .completion-item {
+                transition: none !important;
             }
-            .dock-icon:hover {
-                transform: scale(1.08) translateY(-3px);
+            .dock-icon:hover .dock-icon-badge {
+                transform: none;
             }
             .ascii-logo {
                 text-shadow: none;
@@ -1570,12 +1807,30 @@
         .completion-dropdown {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px 8px;
+            gap: 6px 8px;
             margin: 4px 0;
             padding: 6px 10px;
             background: var(--output-bg);
             border-radius: 8px;
             border: 1px solid var(--border-hairline);
+        }
+        .completion-item {
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+        .completion-item:hover,
+        .completion-item:focus-visible {
+            background: var(--tag-bg);
+            border-color: var(--accent);
+            color: var(--fg);
+            outline: none;
         }
 
         .toast {
@@ -1632,28 +1887,38 @@
        </div>
    </div>
 
-    <div class="dock" id="dock">
-        <button type="button" class="dock-icon" data-command="projects" title="Projects">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-            <span class="dock-tooltip">Projects</span>
+    <div class="dock" id="dock" role="navigation" aria-label="Quick Navigation Dock">
+        <button class="dock-icon" type="button" data-command="projects" title="Projects" aria-label="Projects">
+            <span class="dock-icon-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+            </span>
+            <span class="dock-label">Projects</span>
         </button>
-        <button type="button" class="dock-icon" data-command="skills" title="Skills">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H6v-4h4v4zm0-6H6V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/></svg>
-            <span class="dock-tooltip">Skills</span>
+        <button class="dock-icon" type="button" data-command="skills" title="Skills" aria-label="Skills">
+            <span class="dock-icon-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H6v-4h4v4zm0-6H6V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/></svg>
+            </span>
+            <span class="dock-label">Skills</span>
         </button>
-        <button type="button" class="dock-icon" data-command="contact" title="Contact">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            <span class="dock-tooltip">Contact</span>
+        <button class="dock-icon" type="button" data-command="contact" title="Contact" aria-label="Contact">
+            <span class="dock-icon-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </span>
+            <span class="dock-label">Contact</span>
         </button>
-        <button type="button" class="dock-icon" data-command="themes" title="Themes">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9 9 9 0 0 0 9 9 9 9 0 0 0 9-9 9 9 0 0 0-9-9zm0 2a7 7 0 0 1 7 7 7 7 0 0 1-7 7 7 7 0 0 1-7-7 7 7 0 0 1 7-7zm0 2a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5z"/></svg>
-            <span class="dock-tooltip">Themes</span>
+        <button class="dock-icon" type="button" data-command="themes" title="Themes" aria-label="Themes">
+            <span class="dock-icon-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9 9 9 0 0 0 9 9 9 9 0 0 0 9-9 9 9 0 0 0-9-9zm0 2a7 7 0 0 1 7 7 7 7 0 0 1-7 7 7 7 0 0 1-7-7 7 7 0 0 1 7-7zm0 2a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5z"/></svg>
+            </span>
+            <span class="dock-label">Themes</span>
         </button>
-        <button type="button" class="dock-icon" data-command="about" title="About">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08a6.98 6.98 0 0 1-6 3.22z"/></svg>
-            <span class="dock-tooltip">About</span>
-       </button>
-   </div>
+        <button class="dock-icon" type="button" data-command="about" title="About" aria-label="About">
+            <span class="dock-icon-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08a6.98 6.98 0 0 1-6 3.22z"/></svg>
+            </span>
+            <span class="dock-label">About</span>
+        </button>
+    </div>
 
     <button type="button" class="reopen-btn" id="reopenBtn" title="Reopen Terminal" aria-label="Reopen Terminal">
         <span aria-hidden="true">▶</span>
@@ -1697,6 +1962,7 @@
             let history = [];
             let historyIndex = -1;
             let booted = false;
+            let sessionEnded = false;
             let matrixActive = false;
             let matrixCanvas = null;
             let matrixCtx = null;
@@ -1711,9 +1977,11 @@
             const isMobile = window.innerWidth <= 640;
 
            const themes = ['dracula', 'solarized', 'nord', 'paper'];
+           const portfolioCommands = ['about', 'projects', 'skills', 'contact', 'social'];
+           const quickActionCommands = ['about', 'projects', 'skills', 'contact', 'social', 'help'];
            const commands = [
-               'help', 'about', 'skills', 'projects', 'contact', 'theme',
-                'matrix', 'clear', 'history', 'whoami', 'date', 'echo', 'ls', 'sudo', 'neofetch', 'quote', 'cls', 'exit', 'banner', 'social'
+               'help', 'about', 'skills', 'projects', 'contact', 'social', 'theme',
+                'matrix', 'clear', 'history', 'whoami', 'date', 'echo', 'ls', 'cat', 'open', 'sudo', 'neofetch', 'quote', 'cls', 'exit', 'banner'
            ];
 
             const T = {
@@ -1722,6 +1990,16 @@
                     welcome: 'Welcome to Vibe Coder — the portfolio terminal of Amirreza Ahmadynezhad.',
                     hint: 'Type "help" for available commands.',
                     helpTitle: 'Available Commands:',
+                    helpPortfolioTitle: 'Portfolio Commands',
+                    helpUtilitiesTitle: 'Utility Commands',
+                    briefFocusLabel: 'Focus:',
+                    briefFeaturedLabel: 'Featured:',
+                    briefQuickActionsLabel: 'Quick Actions (click or type):',
+                    briefShowUtilities: 'Show utility commands',
+                    reconnectBtn: 'Reconnect session',
+                    reconnectedMsg: 'Session reconnected. Ready for commands.',
+                    fileUsage: 'Usage: cat <file> or open <file> — click a file below:',
+                    fileNotFound: 'No such file or directory',
                     helpCmd: 'Command',
                     helpDesc: 'Description',
                     helpItems: {
@@ -1730,6 +2008,7 @@
                         skills: 'Show skill proficiency bars',
                         projects: 'Show project cards',
                         contact: 'Contact information',
+                        social: 'Show social links',
                         'theme': 'Switch theme (dracula/solarized/nord/paper)',
                         matrix: 'Easter egg — Matrix rain',
                         clear: 'Clear the terminal screen',
@@ -1737,14 +2016,15 @@
                         whoami: 'Display current user',
                         date: 'Show current date and time',
                        echo: 'Echo text back',
-                       ls: 'List some files',
+                       ls: 'List virtual portfolio files',
+                       cat: 'Read a virtual file (e.g. cat README.md)',
+                       open: 'Open a virtual file (e.g. open projects.md)',
                         sudo: 'Try your luck...',
                         neofetch: 'System info display',
                         quote: 'Show a random programming quote',
                         cls: 'Clear the screen (alias for clear)',
-                        exit: 'Print goodbye message',
-                        banner: 'Re-print the ASCII logo',
-                        social: 'Show social links'
+                        exit: 'End the terminal session',
+                        banner: 'Re-print the ASCII logo'
                    },
                     aboutTitle: 'Profile — Amirreza Ahmadynezhad',
                     aboutRows: {
@@ -1804,7 +2084,7 @@
                    matrixStop: '[Press any key or tap to exit Matrix]',
                    focusHint: 'Type a command...',
                     socialTitle: 'Social Links:',
-                    exitMsg: 'Goodbye! Session ended. Refresh the page to reconnect.',
+                    exitMsg: 'Goodbye! Session ended. Click "Reconnect session" below to resume.',
                     bannerTitle: 'Vibe Coder Terminal',
                     copyToast: 'Copied! ✓',
                     copyBtn: 'Copy',
@@ -1880,6 +2160,16 @@
                     welcome: 'به Vibe Coder خوش آمدید — ترمینال پورتفولیو امیررضا احمدی‌نژاد.',
                     hint: 'برای دیدن دستورات، "help" را تایپ کنید.',
                     helpTitle: 'دستورات موجود:',
+                    helpPortfolioTitle: 'دستورات پورتفولیو',
+                    helpUtilitiesTitle: 'ابزارها و دستورات کمکی',
+                    briefFocusLabel: 'تمرکز:',
+                    briefFeaturedLabel: 'پروژه‌های شاخص:',
+                    briefQuickActionsLabel: 'دسترسی سریع (کلیک یا تایپ کنید):',
+                    briefShowUtilities: 'نمایش دستورات کمکی',
+                    reconnectBtn: 'اتصال مجدد نشست',
+                    reconnectedMsg: 'نشست دوباره متصل شد. آماده دریافت دستور.',
+                    fileUsage: 'استفاده: cat <file> یا open <file> — روی یک فایل کلیک کنید:',
+                    fileNotFound: 'فایل یا پوشه یافت نشد',
                     helpCmd: 'دستور',
                     helpDesc: 'توضیح',
                     helpItems: {
@@ -1888,6 +2178,7 @@
                         skills: 'نمایش نوارهای مهارت',
                         projects: 'نمایش کارت‌های پروژه',
                         contact: 'اطلاعات تماس',
+                        social: 'نمایش لینک‌های اجتماعی',
                         'theme': 'تغییر تم (dracula/solarized/nord/paper)',
                         matrix: 'ایستر اگ — باران ماتریکس',
                         clear: 'پاک کردن صفحه ترمینال',
@@ -1895,14 +2186,15 @@
                         whoami: 'نمایش کاربر فعلی',
                         date: 'نمایش تاریخ و زمان',
                        echo: 'بازگرداندن متن',
-                       ls: 'نمایش چند فایل',
+                       ls: 'نمایش فایل‌های مجازی پورتفولیو',
+                       cat: 'خواندن فایل مجازی (مثلاً cat README.md)',
+                       open: 'باز کردن فایل مجازی (مثلاً open projects.md)',
                         sudo: 'شانس خود را امتحان کنید...',
                         neofetch: 'نمایش اطلاعات سیستم',
                         quote: 'نمایش یک نقل قول تصادفی برنامه‌نویسی',
                         cls: 'پاک کردن صفحه (معادل clear)',
-                        exit: 'نمایش پیام خروج',
-                        banner: 'چاپ مجدد لوگوی ASCII',
-                        social: 'نمایش لینک‌های اجتماعی'
+                        exit: 'پایان نشست ترمینال',
+                        banner: 'چاپ مجدد لوگوی ASCII'
                    },
                     aboutTitle: 'پروفایل — امیررضا احمدی‌نژاد',
                     aboutRows: {
@@ -1969,7 +2261,7 @@
                    echoResult: '',
                    dirLabel: '~',
                     socialTitle: 'لینک‌های اجتماعی:',
-                    exitMsg: 'خدانگهدار! نشست پایان یافت. برای اتصال مجدد صفحه را تازه کنید.',
+                    exitMsg: 'خدانگهدار! نشست پایان یافت. برای ادامه روی «اتصال مجدد نشست» کلیک کنید.',
                     bannerTitle: 'ترمینال Vibe Coder',
                     copyToast: 'کپی شد! ✓',
                     copyBtn: 'کپی',
@@ -2416,9 +2708,9 @@
                 };
                 $$('.dock-icon').forEach(btn => {
                     const cmd = btn.getAttribute('data-command');
-                    const tooltip = btn.querySelector('.dock-tooltip');
+                    const labelEl = btn.querySelector('.dock-label');
                     if (map[cmd]) {
-                        if (tooltip) tooltip.textContent = map[cmd];
+                        if (labelEl) labelEl.textContent = map[cmd];
                         btn.title = map[cmd];
                         btn.setAttribute('aria-label', map[cmd]);
                     }
@@ -2522,19 +2814,145 @@
                 typeNext();
             }
 
-           function afterBoot() {
-               if (booted) return;
-               booted = true;
-               const loginLine = addLine(t().lastLogin, 'dim');
-               loginLine.dataset.bootRole = 'login';
-               const welcomeLine = addLine(t().welcome, 'success');
-               welcomeLine.dataset.bootRole = 'welcome';
-               const hintLine = addLine(t().hint, 'dim');
-               hintLine.dataset.bootRole = 'hint';
-               addLine('', '');
-               scrollToBottom();
-               input.focus();
-           }
+            function createClickableHelpItem(cmdName, desc) {
+                const item = document.createElement('div');
+                item.className = 'help-item clickable';
+                item.setAttribute('role', 'button');
+                item.setAttribute('tabindex', '0');
+                item.setAttribute('data-cmd', cmdName);
+                item.appendChild(createEl('span', { className: 'help-cmd', text: cmdName }));
+                item.appendChild(createEl('span', { className: 'help-desc', text: desc }));
+                const execute = () => {
+                    if (sessionEnded) return;
+                    runCommand(cmdName);
+                    input.focus();
+                };
+                item.addEventListener('click', execute);
+                item.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        execute();
+                    }
+                });
+                return item;
+            }
+
+            function buildFirstRunBriefElement() {
+                const tr = t();
+                const rows = tr.aboutRows;
+                const nameVal = lang === 'fa' ? rows['نام'] : rows['Name'];
+                const roleVal = lang === 'fa' ? rows['نقش'] : rows['Role'];
+                const focusVal = lang === 'fa' ? rows['تمرکز'] : rows['Focus'];
+                const locVal = lang === 'fa' ? rows['موقعیت'] : rows['Location'];
+                const featuredText = tr.projects
+                    .slice(0, 3)
+                    .map(p => p.title + (p.status ? ' (' + p.status + ')' : ''))
+                    .join(' · ');
+
+                const brief = document.createElement('div');
+                brief.className = 'welcome-brief';
+                brief.setAttribute('data-welcome-brief', 'true');
+                brief.dir = lang === 'fa' ? 'rtl' : 'ltr';
+                brief.style.direction = lang === 'fa' ? 'rtl' : 'ltr';
+                brief.style.textAlign = lang === 'fa' ? 'right' : 'left';
+
+                const card = document.createElement('div');
+                card.className = 'brief-card';
+
+                const title = document.createElement('div');
+                title.className = 'brief-title';
+                title.textContent = nameVal + ' — ' + roleVal;
+                card.appendChild(title);
+
+                const focusLine = createEl(
+                    'div',
+                    { className: 'brief-meta' },
+                    createEl('span', { className: 'brief-meta-label', text: tr.briefFocusLabel }),
+                    ' ' + focusVal + ' · ' + locVal
+                );
+                card.appendChild(focusLine);
+
+                const featuredLine = createEl(
+                    'div',
+                    { className: 'brief-meta' },
+                    createEl('span', { className: 'brief-meta-label', text: tr.briefFeaturedLabel }),
+                    ' ' + featuredText
+                );
+                card.appendChild(featuredLine);
+
+                brief.appendChild(card);
+
+                const qaWrap = document.createElement('div');
+                const qaLabel = document.createElement('div');
+                qaLabel.className = 'brief-section-label';
+                qaLabel.textContent = tr.briefQuickActionsLabel;
+                qaWrap.appendChild(qaLabel);
+
+                const qaRow = document.createElement('div');
+                qaRow.className = 'quick-actions-row';
+                quickActionCommands.forEach(cmdName => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'quick-action-chip';
+                    btn.setAttribute('data-cmd', cmdName);
+                    btn.textContent = cmdName;
+                    btn.addEventListener('click', () => {
+                        if (sessionEnded) return;
+                        runCommand(cmdName);
+                        input.focus();
+                    });
+                    qaRow.appendChild(btn);
+                });
+                qaWrap.appendChild(qaRow);
+                brief.appendChild(qaWrap);
+
+                const cmdPreviewWrap = document.createElement('div');
+                const cmdPreviewLabel = document.createElement('div');
+                cmdPreviewLabel.className = 'brief-section-label';
+                cmdPreviewLabel.textContent = tr.helpPortfolioTitle;
+                cmdPreviewWrap.appendChild(cmdPreviewLabel);
+
+                const previewGrid = document.createElement('div');
+                previewGrid.className = 'help-grid';
+                previewGrid.style.direction = lang === 'fa' ? 'rtl' : 'ltr';
+                ['projects', 'skills', 'about', 'contact'].forEach(cmdName => {
+                    if (tr.helpItems[cmdName]) {
+                        previewGrid.appendChild(createClickableHelpItem(cmdName, tr.helpItems[cmdName]));
+                    }
+                });
+                cmdPreviewWrap.appendChild(previewGrid);
+
+                const utilBtn = document.createElement('button');
+                utilBtn.type = 'button';
+                utilBtn.className = 'brief-utilities-btn';
+                const utilCount = Object.keys(tr.helpItems).filter(k => !portfolioCommands.includes(k)).length;
+                utilBtn.textContent = lang === 'en'
+                    ? 'Show ' + utilCount + ' utility commands'
+                    : tr.briefShowUtilities + ' (' + utilCount + ')';
+                utilBtn.addEventListener('click', () => {
+                    if (sessionEnded) return;
+                    runCommand('help');
+                    input.focus();
+                });
+                cmdPreviewWrap.appendChild(utilBtn);
+                brief.appendChild(cmdPreviewWrap);
+
+                return brief;
+            }
+
+            function afterBoot() {
+                if (booted) return;
+                booted = true;
+                const loginLine = addLine(t().lastLogin, 'dim');
+                loginLine.dataset.bootRole = 'login';
+                const welcomeLine = addLine(t().welcome, 'success');
+                welcomeLine.dataset.bootRole = 'welcome';
+                const hintLine = addLine(t().hint, 'dim');
+                hintLine.dataset.bootRole = 'hint';
+                output.appendChild(buildFirstRunBriefElement());
+                scrollToBottom();
+                input.focus();
+            }
 
             function clearOutput() {
                 output.textContent = '';
@@ -2544,6 +2962,7 @@
             }
 
             function runCommand(cmdText) {
+                if (sessionEnded) return;
                 const trimmed = cmdText.trim();
                 if (!trimmed) return;
                 addCommandLine(trimmed);
@@ -2594,6 +3013,10 @@
                     case 'ls':
                         cmdLs();
                         break;
+                    case 'cat':
+                    case 'open':
+                        cmdOpenFile(args, cmd);
+                        break;
                    case 'sudo':
                        cmdSudo();
                        break;
@@ -2624,21 +3047,42 @@
 
             function cmdHelp() {
                 const items = t().helpItems;
-                const grid = createEl('div', {
-                    className: 'help-grid',
-                    style: { direction: lang === 'fa' ? 'rtl' : 'ltr' }
-                });
-                for (const [cmdName, desc] of Object.entries(items)) {
-                    const item = createEl(
-                        'div',
-                        { className: 'help-item' },
-                        createEl('span', { className: 'help-cmd', text: cmdName }),
-                        createEl('span', { className: 'help-desc', text: desc })
-                    );
-                    grid.appendChild(item);
-                }
+                const dir = lang === 'fa' ? 'rtl' : 'ltr';
                 addLine(t().helpTitle, 'accent');
-                output.appendChild(grid);
+
+                const portfolioHeading = document.createElement('div');
+                portfolioHeading.className = 'help-section-title';
+                portfolioHeading.style.direction = dir;
+                portfolioHeading.style.textAlign = lang === 'fa' ? 'right' : 'left';
+                portfolioHeading.textContent = t().helpPortfolioTitle;
+                output.appendChild(portfolioHeading);
+
+                const portfolioGrid = document.createElement('div');
+                portfolioGrid.className = 'help-grid';
+                portfolioGrid.style.direction = dir;
+                portfolioCommands.forEach(cmdName => {
+                    if (items[cmdName]) {
+                        portfolioGrid.appendChild(createClickableHelpItem(cmdName, items[cmdName]));
+                    }
+                });
+                output.appendChild(portfolioGrid);
+
+                const utilHeading = document.createElement('div');
+                utilHeading.className = 'help-section-title';
+                utilHeading.style.direction = dir;
+                utilHeading.style.textAlign = lang === 'fa' ? 'right' : 'left';
+                utilHeading.textContent = t().helpUtilitiesTitle;
+                output.appendChild(utilHeading);
+
+                const utilGrid = document.createElement('div');
+                utilGrid.className = 'help-grid';
+                utilGrid.style.direction = dir;
+                for (const [cmdName, desc] of Object.entries(items)) {
+                    if (!portfolioCommands.includes(cmdName)) {
+                        utilGrid.appendChild(createClickableHelpItem(cmdName, desc));
+                    }
+                }
+                output.appendChild(utilGrid);
                 scrollToBottom();
             }
 
@@ -3038,9 +3482,110 @@
 
             function cmdLs() {
                 const files = t().lsFiles;
+                const grid = document.createElement('div');
+                grid.className = 'ls-grid';
+                grid.style.direction = 'ltr';
                 files.forEach(f => {
-                    addLine(f, f.includes('.') ? '' : 'accent');
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.className = 'ls-item' + (f.endsWith('/') ? ' is-dir' : '');
+                    item.setAttribute('data-file', f);
+                    item.textContent = f;
+                    item.addEventListener('click', () => {
+                        if (sessionEnded) return;
+                        runCommand('open ' + f);
+                        input.focus();
+                    });
+                    grid.appendChild(item);
                 });
+                output.appendChild(grid);
+                scrollToBottom();
+            }
+
+            function cmdOpenFile(args, cmdName) {
+                if (!args.length) {
+                    addLine(t().fileUsage, 'dim');
+                    cmdLs();
+                    return;
+                }
+                const rawTarget = args[0];
+                const normalized = rawTarget.replace(/^\.\//, '').toLowerCase();
+                const files = t().lsFiles;
+                const matched = files.find(f => f.toLowerCase() === normalized || f.replace(/\/$/, '').toLowerCase() === normalized);
+                if (!matched) {
+                    addLine(cmdName + ': ' + rawTarget + ': ' + t().fileNotFound, 'error');
+                    return;
+                }
+
+                const key = matched.toLowerCase();
+                if (key === 'readme.md') {
+                    addLine('--- README.md ---', 'accent');
+                    cmdAbout();
+                    return;
+                }
+                if (key === 'projects.md') {
+                    addLine('--- projects.md ---', 'accent');
+                    cmdProjects();
+                    return;
+                }
+                if (key === 'skills.json') {
+                    addLine('--- skills.json ---', 'accent');
+                    cmdSkills();
+                    return;
+                }
+                if (key === 'contact.txt') {
+                    addLine('--- contact.txt ---', 'accent');
+                    cmdContact();
+                    return;
+                }
+
+                const pre = document.createElement('pre');
+                pre.className = 'file-preview-block';
+                if (key === 'portfolio.js') {
+                    addLine('--- portfolio.js ---', 'accent');
+                    pre.textContent = [
+                        '// Vibe Coder — Single-file Zero-Dependency Portfolio Terminal',
+                        'export const portfolio = {',
+                        '  owner: "Amirreza Ahmadynezhad",',
+                        '  role: "AI Agentic System Architect",',
+                        '  languages: ["en", "fa"],',
+                        '  themes: ["dracula", "solarized", "nord", "paper"],',
+                        '  featured: ["Tidewater", "Lantern", "Fieldnotes"]',
+                        '};'
+                    ].join('\n');
+                } else if (key === 'vibe-coder.yaml') {
+                    addLine('--- vibe-coder.yaml ---', 'accent');
+                    pre.textContent = [
+                        'name: Amirreza Ahmadynezhad',
+                        'role: AI Agentic System Architect',
+                        'location: Mashhad, Iran',
+                        'focus:',
+                        '  - Agentic AI',
+                        '  - Multi-Agent Systems',
+                        '  - Workflow Automation',
+                        'themes: [dracula, solarized, nord, paper]',
+                        'languages: [en, fa]'
+                    ].join('\n');
+                } else if (key === '.env') {
+                    addLine('--- .env ---', 'accent');
+                    pre.textContent = [
+                        'APP_ENV=production',
+                        'AI_AGENTS=enabled',
+                        'MULTI_AGENT_ORCHESTRATION=true',
+                        'COFFEE_LEVEL=99%',
+                        'SECRET_KEY=nice-try-nothing-to-leak-here'
+                    ].join('\n');
+                } else if (key === 'src/') {
+                    addLine('--- src/ ---', 'accent');
+                    pre.textContent = [
+                        'src/',
+                        '├── index.html       (single-file terminal portfolio)',
+                        '├── styles/          (dracula, solarized, nord, paper)',
+                        '└── commands/        (about, projects, skills, contact, social)'
+                    ].join('\n');
+                }
+                output.appendChild(pre);
+                scrollToBottom();
             }
 
            function cmdSudo() {
@@ -3126,7 +3671,37 @@
             }
 
             function cmdExit() {
-               addLine('👋 ' + t().exitMsg, 'dim');
+                sessionEnded = true;
+                input.disabled = true;
+                input.value = '';
+                input.blur();
+                inputLine.classList.add('session-ended');
+                tapPill.classList.remove('visible');
+                addLine('👋 ' + t().exitMsg, 'dim');
+
+                const wrap = document.createElement('div');
+                wrap.className = 'output-line';
+                if (lang === 'fa') {
+                    wrap.style.direction = 'rtl';
+                    wrap.style.textAlign = 'right';
+                }
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'reconnect-btn';
+                btn.textContent = '↻ ' + t().reconnectBtn;
+                btn.addEventListener('click', () => {
+                    if (!sessionEnded) return;
+                    sessionEnded = false;
+                    input.disabled = false;
+                    inputLine.classList.remove('session-ended');
+                    btn.disabled = true;
+                    addLine('✓ ' + t().reconnectedMsg, 'success');
+                    scrollToBottom();
+                    input.focus();
+                });
+                wrap.appendChild(btn);
+                output.appendChild(wrap);
+                scrollToBottom();
             }
 
             function cmdBanner() {
@@ -3193,10 +3768,42 @@
                         el.style.textAlign = align;
                     }
                 });
+                const existingBrief = output.querySelector('[data-welcome-brief="true"]');
+                if (existingBrief) {
+                    const freshBrief = buildFirstRunBriefElement();
+                    existingBrief.replaceWith(freshBrief);
+                }
                 updateDockTooltips();
             }
 
+            function renderCompletionChips(matches, prefix) {
+                const dropdown = createEl('div', { className: 'completion-dropdown' });
+                matches.forEach(m => {
+                    const chip = createEl('button', {
+                        className: 'completion-item',
+                        text: m,
+                        attrs: { type: 'button' }
+                    });
+                    chip.addEventListener('click', () => {
+                        if (sessionEnded) return;
+                        const fullCmd = prefix ? (prefix + ' ' + m) : m;
+                        if (!prefix && (m === 'echo')) {
+                            input.value = m + ' ';
+                            input.focus();
+                        } else {
+                            input.value = '';
+                            runCommand(fullCmd);
+                            input.focus();
+                        }
+                    });
+                    dropdown.appendChild(chip);
+                });
+                output.appendChild(dropdown);
+                scrollToBottom();
+            }
+
             function handleTabCompletion() {
+                if (sessionEnded) return false;
                 const val = input.value;
                 if (!val.trim()) return false;
                 const parts = val.split(/\s+/);
@@ -3207,12 +3814,7 @@
                         input.value = matches[0] + ' ';
                         return true;
                     } else if (matches.length > 1) {
-                        const dropdown = createEl('div', { className: 'completion-dropdown' });
-                        matches.forEach(m => {
-                            dropdown.appendChild(createEl('span', { className: 'completion-item', text: m }));
-                        });
-                        output.appendChild(dropdown);
-                        scrollToBottom();
+                        renderCompletionChips(matches, '');
                         return true;
                     }
                     return false;
@@ -3224,19 +3826,31 @@
                         input.value = 'theme ' + matches[0] + ' ';
                         return true;
                     } else if (matches.length > 1) {
-                        const dropdown = createEl('div', { className: 'completion-dropdown' });
-                        matches.forEach(m => {
-                            dropdown.appendChild(createEl('span', { className: 'completion-item', text: m }));
-                        });
-                        output.appendChild(dropdown);
-                        scrollToBottom();
+                        renderCompletionChips(matches, 'theme');
                         return true;
                     }
+                    return false;
+                }
+                if ((first === 'cat' || first === 'open') && parts.length === 2) {
+                    const partial = parts[1].toLowerCase();
+                    const matches = t().lsFiles.filter(f => f.toLowerCase().startsWith(partial));
+                    if (matches.length === 1) {
+                        input.value = first + ' ' + matches[0];
+                        return true;
+                    } else if (matches.length > 1) {
+                        renderCompletionChips(matches, first);
+                        return true;
+                    }
+                    return false;
                 }
                 return false;
             }
 
             input.addEventListener('keydown', (e) => {
+                if (sessionEnded) {
+                    e.preventDefault();
+                    return;
+                }
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     const val = input.value;
@@ -3320,9 +3934,9 @@
 
             input.addEventListener('blur', () => {
                 terminalWindow.classList.add('input-unfocused');
-                if (isMobile && !input.value) {
+                if (isMobile && !input.value && !sessionEnded) {
                     setTimeout(() => {
-                        if (document.activeElement !== input) {
+                        if (document.activeElement !== input && !sessionEnded) {
                             tapPill.classList.add('visible');
                         }
                     }, 400);
@@ -3359,6 +3973,7 @@
 
             $$('.dock-icon').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    if (sessionEnded) return;
                     const cmd = btn.getAttribute('data-command');
                     if (windowState === 'minimized' || windowState === 'closed') {
                         setWindowState('normal');
