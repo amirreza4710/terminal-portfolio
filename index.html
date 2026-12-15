@@ -395,6 +395,7 @@
             align-items: center;
             min-width: 0;
             overflow: hidden;
+            padding: 4px 2px;
         }
         .tab {
             padding: 5px 12px;
@@ -499,13 +500,21 @@
         .terminal-input-line {
             display: flex;
             align-items: center;
-            padding: 8px 18px 14px;
+            margin: 0 12px 22px;
+            padding: 8px 12px;
             gap: 0;
             flex-shrink: 0;
             font-size: 13.5px;
             line-height: 1.65;
             position: relative;
-            transition: opacity 0.3s ease;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: opacity 0.3s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .terminal-input-line:focus-within {
+            border-color: var(--accent);
+            background: var(--output-bg);
+            box-shadow: 0 0 0 1px var(--accent-glow), 0 0 16px var(--accent-glow);
         }
         .prompt-text {
             white-space: nowrap;
@@ -533,15 +542,28 @@
             flex: 1;
             background: transparent;
             border: none;
-            outline: none;
             color: var(--fg);
             font-family: var(--font-mono);
             font-size: 13.5px;
             letter-spacing: 0.01em;
             caret-color: var(--accent);
             min-width: 0;
-            padding: 0;
+            padding: 1px 6px;
             transition: color 0.4s ease;
+        }
+        .terminal-input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+        .tab:focus-visible,
+        .lang-option:focus-visible,
+        .dock-icon:focus-visible,
+        .reopen-btn:focus-visible,
+        .cta-btn:focus-visible,
+        .terminal-output a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
         .terminal-input::placeholder {
             color: var(--fg-dim);
@@ -924,7 +946,11 @@
             font-family: var(--font-mono);
             letter-spacing: 0.02em;
         }
-        .dock-icon:hover .dock-tooltip {
+        .dock-icon:focus-visible {
+            z-index: 5;
+        }
+        .dock-icon:hover .dock-tooltip,
+        .dock-icon:focus-visible .dock-tooltip {
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
@@ -982,7 +1008,8 @@
                 line-height: 1.55;
             }
             .terminal-input-line {
-                padding: 6px 10px 10px;
+                margin: 0 8px 18px;
+                padding: 6px 10px;
                 font-size: 12px;
             }
             .terminal-input {
@@ -1339,7 +1366,7 @@
                 en: {
                     lastLogin: 'Last login: ' + new Date().toDateString() + ' from 127.0.0.1',
                     welcome: 'Welcome to Vibe Coder — the portfolio terminal of Amirreza Ahmadynezhad.',
-                    hint: 'Type "help" for available commands.',
+                    hint: 'Type "help" for available commands. Press Tab on an empty prompt or Esc to move focus.',
                     helpTitle: 'Available Commands:',
                     helpCmd: 'Command',
                     helpDesc: 'Description',
@@ -1458,7 +1485,7 @@
                 fa: {
                     lastLogin: 'آخرین ورود: ' + new Date().toLocaleDateString('fa-IR') + ' از 127.0.0.1',
                     welcome: 'به Vibe Coder خوش آمدید — ترمینال پورتفولیو امیررضا احمدی‌نژاد.',
-                    hint: 'برای دیدن دستورات، "help" را تایپ کنید.',
+                    hint: 'برای دیدن دستورات، "help" را تایپ کنید. برای جابه‌جایی فوکوس، روی خط فرمان خالی Tab یا Esc را بزنید.',
                     helpTitle: 'دستورات موجود:',
                     helpCmd: 'دستور',
                     helpDesc: 'توضیح',
@@ -2267,15 +2294,32 @@
                 updateDockTooltips();
             }
 
+            let tabEscaped = false;
+            let lastSuggestionVal = null;
+
+            function clearCompletionDropdowns() {
+                $$('.completion-dropdown').forEach(el => el.remove());
+                lastSuggestionVal = null;
+            }
+
            function handleTabCompletion() {
                const val = input.value;
+               if (!val.trim()) return false;
                const parts = val.split(/\s+/);
                const first = parts[0].toLowerCase();
                if (!val.includes(' ')) {
                    const matches = commands.filter(c => c.startsWith(first));
                    if (matches.length === 1) {
-                       input.value = matches[0] + ' ';
+                       const completed = matches[0] + ' ';
+                       if (val === completed) return false;
+                       clearCompletionDropdowns();
+                       input.value = completed;
+                       return true;
                    } else if (matches.length > 1) {
+                        if (lastSuggestionVal === val && output.querySelector('.completion-dropdown')) {
+                            return false;
+                        }
+                        clearCompletionDropdowns();
                         const dropdown = document.createElement('div');
                         dropdown.className = 'completion-dropdown';
                         matches.forEach(m => {
@@ -2286,15 +2330,25 @@
                         });
                         output.appendChild(dropdown);
                         scrollToBottom();
+                        lastSuggestionVal = val;
+                        return true;
                    }
-                   return;
+                   return false;
                }
                if (first === 'theme' && parts.length === 2) {
                    const partial = parts[1].toLowerCase();
                    const matches = themes.filter(th => th.startsWith(partial));
                    if (matches.length === 1) {
-                       input.value = 'theme ' + matches[0] + ' ';
+                       const completed = 'theme ' + matches[0] + ' ';
+                       if (val === completed) return false;
+                       clearCompletionDropdowns();
+                       input.value = completed;
+                       return true;
                    } else if (matches.length > 1) {
+                        if (lastSuggestionVal === val && output.querySelector('.completion-dropdown')) {
+                            return false;
+                        }
+                        clearCompletionDropdowns();
                         const dropdown = document.createElement('div');
                         dropdown.className = 'completion-dropdown';
                         matches.forEach(m => {
@@ -2305,13 +2359,31 @@
                         });
                         output.appendChild(dropdown);
                         scrollToBottom();
+                        lastSuggestionVal = val;
+                        return true;
                    }
                }
+               return false;
            }
 
+            input.addEventListener('input', () => {
+                tabEscaped = false;
+                lastSuggestionVal = null;
+            });
+
             input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
+                if (e.key !== 'Tab' && e.key !== 'Escape') {
+                    tabEscaped = false;
+                }
+                if (e.key === 'Escape') {
+                    if (matrixActive) {
+                        stopMatrix(true);
+                    }
+                    clearCompletionDropdowns();
+                    tabEscaped = true;
+                } else if (e.key === 'Enter') {
                     e.preventDefault();
+                    clearCompletionDropdowns();
                     const val = input.value;
                     if (matrixActive) {
                         stopMatrix(true);
@@ -2337,12 +2409,28 @@
                         input.value = historyIndex < history.length ? history[historyIndex] : '';
                     }
                 } else if (e.key === 'Tab') {
-                    e.preventDefault();
+                    if (e.shiftKey) {
+                        if (matrixActive) {
+                            stopMatrix(true);
+                        }
+                        tabEscaped = false;
+                        return;
+                    }
+                    if (tabEscaped) {
+                        tabEscaped = false;
+                        return;
+                    }
                     if (matrixActive) {
+                        e.preventDefault();
                         stopMatrix(true);
                         return;
                     }
-                    handleTabCompletion();
+                    if (!input.value.trim()) {
+                        return;
+                    }
+                    if (handleTabCompletion()) {
+                        e.preventDefault();
+                    }
                } else if (e.key === 'l' && e.ctrlKey) {
                    e.preventDefault();
                    clearOutput();
@@ -2371,11 +2459,13 @@
             });
 
             input.addEventListener('focus', () => {
+                tabEscaped = false;
                 terminalWindow.classList.remove('input-unfocused');
                 tapPill.classList.remove('visible');
             });
 
             input.addEventListener('blur', () => {
+                tabEscaped = false;
                 terminalWindow.classList.add('input-unfocused');
                 if (isMobile && !input.value) {
                     setTimeout(() => {
