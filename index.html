@@ -1325,6 +1325,10 @@
             let matrixCtx = null;
             let matrixRAF = null;
             let matrixStartTime = 0;
+            let matrixFont = '';
+            let matrixColumns = 0;
+            let matrixDrops = [];
+            const MATRIX_FONT_SIZE = 13;
 
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const isMobile = window.innerWidth <= 640;
@@ -2032,33 +2036,29 @@
                 matrixCtx = canvas.getContext('2d');
                 matrixStartTime = Date.now();
 
-                const glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789{}[]<>/\\|=+-*&^%$#@!';
-                const fontSize = 13;
-                const columns = Math.ceil(canvas.width / fontSize);
-                const drops = new Array(columns).fill(0);
+                const rootStyle = getComputedStyle(document.documentElement);
+                const green = rootStyle.getPropertyValue('--matrix-green').trim() || '#50fa7b';
+                const fontMono = rootStyle.getPropertyValue('--font-mono').trim() || 'monospace';
+                matrixFont = MATRIX_FONT_SIZE + 'px ' + fontMono;
+                matrixCtx.font = matrixFont;
 
-                function getMatrixColor() {
-                    const green = getComputedStyle(document.documentElement).getPropertyValue('--matrix-green').trim() ||
-                        '#50fa7b';
-                    return green;
-                }
+                const glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789{}[]<>/\\|=+-*&^%$#@!';
+                matrixColumns = Math.ceil(canvas.width / MATRIX_FONT_SIZE);
+                matrixDrops = new Array(matrixColumns).fill(0);
 
                 function drawMatrix() {
-                    const green = getMatrixColor();
                     matrixCtx.fillStyle = 'rgba(0,0,0,0.08)';
                     matrixCtx.fillRect(0, 0, canvas.width, canvas.height);
-                    matrixCtx.font = fontSize + 'px ' + getComputedStyle(document.documentElement).getPropertyValue(
-                        '--font-mono');
-                    for (let i = 0; i < columns; i++) {
+                    matrixCtx.fillStyle = green;
+                    for (let i = 0; i < matrixColumns; i++) {
                         const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
-                        const x = i * fontSize;
-                        const y = drops[i] * fontSize;
-                        matrixCtx.fillStyle = green;
+                        const x = i * MATRIX_FONT_SIZE;
+                        const y = matrixDrops[i] * MATRIX_FONT_SIZE;
                         matrixCtx.fillText(glyph, x, y);
                         if (y > canvas.height && Math.random() > 0.975) {
-                            drops[i] = 0;
+                            matrixDrops[i] = 0;
                         }
-                        drops[i]++;
+                        matrixDrops[i]++;
                     }
                     const elapsed = Date.now() - matrixStartTime;
                     if (elapsed > 7000) {
@@ -2073,16 +2073,25 @@
             function stopMatrix(showJoke) {
                 if (!matrixActive) return;
                 matrixActive = false;
-                if (matrixRAF) cancelAnimationFrame(matrixRAF);
+                if (matrixRAF) {
+                    cancelAnimationFrame(matrixRAF);
+                    matrixRAF = null;
+                }
                 if (matrixCanvas) {
-                    matrixCanvas.classList.remove('active');
-                    setTimeout(() => {
-                        if (matrixCanvas && matrixCanvas.parentNode) {
-                            matrixCanvas.parentNode.removeChild(matrixCanvas);
-                        }
-                    }, 280);
+                    const closingCanvas = matrixCanvas;
                     matrixCanvas = null;
                     matrixCtx = null;
+                    matrixDrops = [];
+                    matrixColumns = 0;
+                    closingCanvas.removeAttribute('id');
+                    closingCanvas.classList.remove('active');
+                    setTimeout(() => {
+                        closingCanvas.width = 0;
+                        closingCanvas.height = 0;
+                        if (closingCanvas.parentNode) {
+                            closingCanvas.parentNode.removeChild(closingCanvas);
+                        }
+                    }, 280);
                 }
                 if (showJoke) {
                     addLine(t().matrixJoke, 'accent');
@@ -2387,11 +2396,8 @@
             });
 
             document.addEventListener('click', (e) => {
-                if (matrixActive) {
-                    const canvas = $('#matrixCanvas');
-                    if (canvas && canvas.contains(e.target)) {
-                        stopMatrix(true);
-                    }
+                if (matrixActive && matrixCanvas && matrixCanvas.contains(e.target)) {
+                    stopMatrix(true);
                 }
             });
 
@@ -2463,9 +2469,19 @@
             });
 
             window.addEventListener('resize', () => {
-                if (matrixCanvas) {
+                if (matrixCanvas && matrixCtx) {
                     matrixCanvas.width = terminalBody.clientWidth;
                     matrixCanvas.height = terminalBody.clientHeight;
+                    matrixCtx.font = matrixFont;
+                    const newColumns = Math.ceil(matrixCanvas.width / MATRIX_FONT_SIZE);
+                    if (newColumns > matrixDrops.length) {
+                        for (let i = matrixDrops.length; i < newColumns; i++) {
+                            matrixDrops.push(0);
+                        }
+                    } else if (newColumns < matrixDrops.length) {
+                        matrixDrops.length = newColumns;
+                    }
+                    matrixColumns = newColumns;
                 }
             });
 
