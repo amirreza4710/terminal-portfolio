@@ -281,7 +281,17 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            transition: background 0.5s ease, border-color 0.5s ease;
+            transition: background 0.5s ease, border-color 0.5s ease, width 0.3s var(--transition-ease),
+                height 0.3s var(--transition-ease), border-radius 0.3s var(--transition-ease),
+                transform 0.3s var(--transition-ease), opacity 0.25s ease;
+        }
+
+        .terminal-window.maximized {
+            width: calc(100vw - 24px);
+            max-width: none;
+            height: calc(100vh - var(--dock-height) - 36px);
+            height: calc(100dvh - var(--dock-height) - 36px);
+            border-radius: 8px;
         }
 
         .window-chrome {
@@ -302,18 +312,27 @@
             display: flex;
             gap: 7px;
             flex-shrink: 0;
+            align-items: center;
         }
-        .traffic-lights span {
+        .traffic-lights button {
             width: 13px;
             height: 13px;
             border-radius: 50%;
+            border: none;
+            padding: 0;
+            appearance: none;
+            -webkit-appearance: none;
             flex-shrink: 0;
             cursor: pointer;
-            transition: transform 0.15s ease, opacity 0.2s ease;
+            transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
         }
-        .traffic-lights span:hover {
+        .traffic-lights button:hover {
             transform: scale(1.2);
             opacity: 0.85;
+        }
+        .traffic-lights button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
         .tl-red {
             background: #ff5f57;
@@ -321,9 +340,9 @@
         .tl-yellow {
             background: #febc2e;
         }
-       .tl-green {
-           background: #28c840;
-       }
+        .tl-green {
+            background: #28c840;
+        }
 
         .terminal-window.minimized {
             transform: translateY(calc(100vh - 120px)) scale(0.6);
@@ -340,22 +359,35 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
+            height: 42px;
+            padding: 0 16px;
+            border-radius: 999px;
             background: var(--accent);
             color: var(--bg);
-            font-size: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            gap: 8px;
             border: none;
             cursor: pointer;
             z-index: 1000;
             box-shadow: 0 4px 16px var(--accent-glow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
+        }
+        .reopen-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 24px var(--accent-glow);
+        }
+        .reopen-btn:focus-visible {
+            outline: 2px solid var(--fg);
+            outline-offset: 2px;
         }
         .reopen-btn.visible {
             display: flex;
-           align-items: center;
-           justify-content: center;
-       }
+            align-items: center;
+            justify-content: center;
+        }
 
         .cta-btn {
             position: fixed;
@@ -406,6 +438,10 @@
         }
         .tab:hover:not(.active) {
             background: var(--tab-active);
+        }
+        .tab:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
         }
 
         .lang-toggle-container {
@@ -458,6 +494,151 @@
             min-height: 0;
             position: relative;
             transition: background 0.5s ease;
+        }
+
+        .tab-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            position: relative;
+            animation: panelFadeIn 0.2s var(--transition-ease);
+        }
+        .tab-panel[hidden],
+        .terminal-input-line[hidden] {
+            display: none !important;
+        }
+        @keyframes panelFadeIn {
+            from {
+                opacity: 0.4;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .panel-doc {
+            flex: 1;
+            overflow-y: auto;
+            padding: 22px 28px 36px;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: var(--fg);
+            scrollbar-width: thin;
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+            overscroll-behavior: contain;
+        }
+        .panel-doc::-webkit-scrollbar {
+            width: 5px;
+        }
+        .panel-doc::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+        .panel-doc::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 10px;
+        }
+        .panel-meta {
+            font-size: 11.5px;
+            color: var(--fg-dim);
+            border-bottom: 1px solid var(--border-hairline);
+            padding-bottom: 10px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.02em;
+        }
+        .notes-article {
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .notes-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .notes-h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.01em;
+        }
+        .notes-h2 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.01em;
+        }
+        .notes-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .notes-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            color: var(--fg);
+        }
+        .notes-bullet {
+            color: var(--accent);
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .notes-code {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--success);
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            direction: ltr;
+        }
+        .log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 12.5px;
+            line-height: 1.6;
+        }
+        .log-entry {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            flex-wrap: wrap;
+        }
+        .log-time {
+            color: var(--fg-dim);
+            font-size: 11.5px;
+            flex-shrink: 0;
+            direction: ltr;
+        }
+        .log-level {
+            font-weight: 700;
+            font-size: 11px;
+            flex-shrink: 0;
+            direction: ltr;
+        }
+        .log-level.info { color: var(--dir); }
+        .log-level.cmd { color: var(--success); }
+        .log-level.theme { color: var(--accent); }
+        .log-level.lang { color: var(--prompt-sym); }
+        .log-level.warn { color: var(--error); }
+        .log-msg {
+            color: var(--fg);
+            word-break: break-word;
+            flex: 1;
+            min-width: 160px;
         }
 
         .terminal-output {
@@ -809,6 +990,8 @@
         .matrix-canvas {
             position: absolute;
             inset: 0;
+            width: 100%;
+            height: 100%;
             z-index: 20;
             background: var(--bg);
             border-radius: 0;
@@ -924,12 +1107,18 @@
                 height: calc(100dvh - var(--dock-height) - 28px);
                 border-radius: 10px;
             }
+            .terminal-window.maximized {
+                width: calc(100vw - 8px);
+                height: calc(100vh - var(--dock-height) - 20px);
+                height: calc(100dvh - var(--dock-height) - 20px);
+                border-radius: 6px;
+            }
             .window-chrome {
                 padding: 7px 9px;
                 gap: 7px;
                 min-height: 40px;
             }
-            .traffic-lights span {
+            .traffic-lights button {
                 width: 10px;
                 height: 10px;
             }
@@ -1011,6 +1200,24 @@
                 border-radius: 999px;
                 box-shadow: 0 2px 10px var(--accent-glow);
             }
+            .reopen-btn {
+                bottom: calc(var(--dock-height) + 12px);
+                right: 12px;
+                height: 34px;
+                padding: 0 12px;
+                font-size: 11px;
+                gap: 6px;
+            }
+            .panel-doc {
+                padding: 14px 14px 30px;
+                font-size: 12px;
+            }
+            .notes-h1 {
+                font-size: 15px;
+            }
+            .notes-h2 {
+                font-size: 13.5px;
+            }
             .ascii-logo {
                 font-size: 5px;
                 line-height: 1.1;
@@ -1045,10 +1252,18 @@
             .ascii-logo {
                 text-shadow: none;
             }
-           .lang-option {
-               transition: none;
-           }
-       }
+            .lang-option {
+                transition: none;
+            }
+            .terminal-window,
+            .tab-panel,
+            .reopen-btn,
+            .traffic-lights button,
+            .tab {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
 
         .skill-bar-fill.tier-expert {
             background: linear-gradient(90deg, var(--accent), var(--tier-expert));
@@ -1209,36 +1424,40 @@
 
     <div class="terminal-window" id="terminalWindow">
         <div class="window-chrome" id="windowChrome">
-            <div class="traffic-lights">
-                <span class="tl-red" id="tlRed" title="Close"></span>
-                <span class="tl-yellow" id="tlYellow" title="Minimize"></span>
-                <span class="tl-green" id="tlGreen" title="Maximize"></span>
+            <div class="traffic-lights" id="trafficLights" role="group" aria-label="Window controls">
+                <button type="button" class="tl-red" id="tlRed" title="Close" aria-label="Close terminal window"></button>
+                <button type="button" class="tl-yellow" id="tlYellow" title="Minimize" aria-label="Minimize terminal window"></button>
+                <button type="button" class="tl-green" id="tlGreen" title="Maximize" aria-label="Maximize terminal window" aria-pressed="false"></button>
             </div>
-            <div class="window-tabs" id="windowTabs">
-                <button class="tab active" data-tab="terminal" id="tabTerminal" title="Terminal">vibe@coder — zsh</button>
-                <button class="tab" data-tab="notes" id="tabNotes" title="Notes">notes.md</button>
-                <button class="tab" data-tab="log" id="tabLog" title="Server Log">server.log</button>
+            <div class="window-tabs" id="windowTabs" role="tablist" aria-label="Terminal tabs">
+                <button type="button" class="tab active" data-tab="terminal" id="tabTerminal" role="tab" aria-selected="true" aria-controls="panelTerminal" tabindex="0" title="Terminal">vibe@coder — zsh</button>
+                <button type="button" class="tab" data-tab="notes" id="tabNotes" role="tab" aria-selected="false" aria-controls="panelNotes" tabindex="-1" title="Notes">notes.md</button>
+                <button type="button" class="tab" data-tab="log" id="tabLog" role="tab" aria-selected="false" aria-controls="panelLog" tabindex="-1" title="Server Log">server.log</button>
             </div>
             <div class="lang-toggle-container" id="langToggle" title="Switch Language">
-                <button class="lang-option active" data-lang="en" id="langEn">
+                <button type="button" class="lang-option active" data-lang="en" id="langEn">
                     <span class="flag">🇬🇧</span> EN
                 </button>
-               <button class="lang-option" data-lang="fa" id="langFa">
+               <button type="button" class="lang-option" data-lang="fa" id="langFa">
                     <span class="flag">🇮🇷</span> IR
                </button>
             </div>
         </div>
 
         <div class="terminal-body" id="terminalBody">
-            <div class="terminal-output" id="terminalOutput"></div>
-            <div class="tap-to-type" id="tapPill">Tap to type</div>
-           <div class="terminal-input-line" id="inputLine">
-               <span class="prompt-text" id="promptText">
-                   <span class="prompt-user">amirreza</span><span class="prompt-at">@</span><span class="prompt-dir">vibe-coder</span>
-                   <span class="prompt-sym">❯</span>
-               </span>
-               <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input" placeholder="">
-           </div>
+            <div class="tab-panel tab-panel-terminal active" id="panelTerminal" role="tabpanel" aria-labelledby="tabTerminal">
+                <div class="terminal-output" id="terminalOutput"></div>
+                <div class="tap-to-type" id="tapPill">Tap to type</div>
+                <div class="terminal-input-line" id="inputLine">
+                    <span class="prompt-text" id="promptText">
+                        <span class="prompt-user">amirreza</span><span class="prompt-at">@</span><span class="prompt-dir">vibe-coder</span>
+                        <span class="prompt-sym">❯</span>
+                    </span>
+                    <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input" placeholder="">
+                </div>
+            </div>
+            <div class="tab-panel tab-panel-notes" id="panelNotes" role="tabpanel" aria-labelledby="tabNotes" hidden></div>
+            <div class="tab-panel tab-panel-log" id="panelLog" role="tabpanel" aria-labelledby="tabLog" hidden></div>
             <div class="last-updated" id="lastUpdated">Updated: Sep 2026</div>
        </div>
    </div>
@@ -1266,7 +1485,10 @@
        </button>
    </div>
 
-    <button class="reopen-btn" id="reopenBtn" title="Reopen Terminal">▶</button>
+    <button type="button" class="reopen-btn" id="reopenBtn" title="Reopen Terminal" aria-label="Reopen Terminal">
+        <span aria-hidden="true">▶</span>
+        <span id="reopenLabel">Reopen Terminal</span>
+    </button>
     <a class="cta-btn" id="ctaBtn" href="tel:+989157077994" title="Free Consultation">📞 مشاوره رایگان</a>
 
    <script>
@@ -1276,15 +1498,31 @@
 
             const output = $('#terminalOutput');
             const input = $('#terminalInput');
+            const inputLine = $('#inputLine');
             const promptText = $('#promptText');
             const terminalWindow = $('#terminalWindow');
             const tapPill = $('#tapPill');
             const langEn = $('#langEn');
             const langFa = $('#langFa');
             const terminalBody = $('#terminalBody');
+            const trafficLights = $('#trafficLights');
+            const windowTabs = $('#windowTabs');
+            const tlRed = $('#tlRed');
+            const tlYellow = $('#tlYellow');
+            const tlGreen = $('#tlGreen');
+            const reopenBtn = $('#reopenBtn');
+            const reopenLabel = $('#reopenLabel');
+            const panelTerminal = $('#panelTerminal');
+            const panelNotes = $('#panelNotes');
+            const panelLog = $('#panelLog');
+            const tabButtons = Array.from($$('.tab'));
 
             let lang = 'en';
             let currentTheme = 'dracula';
+            let windowState = 'normal';
+            let activeTab = 'terminal';
+            let savedTerminalScrollTop = 0;
+            let sessionLogs = [];
             let history = [];
             let historyIndex = -1;
             let booted = false;
@@ -1426,6 +1664,36 @@
                     datePrefix: 'Current date:',
                     echoResult: '',
                     dirLabel: '~',
+                    windowControlsLabel: 'Window controls',
+                    tabsLabel: 'Terminal tabs',
+                    tlCloseTitle: 'Close',
+                    tlCloseAria: 'Close terminal window',
+                    tlMinimizeTitle: 'Minimize',
+                    tlMinimizeAria: 'Minimize terminal window',
+                    tlRestoreTitle: 'Restore',
+                    tlRestoreAria: 'Restore terminal window',
+                    tlMaximizeTitle: 'Maximize',
+                    tlMaximizeAria: 'Maximize terminal window',
+                    tlUnmaximizeTitle: 'Restore window size',
+                    tlUnmaximizeAria: 'Restore terminal window size',
+                    reopenClosed: 'Reopen Terminal',
+                    reopenMinimized: 'Restore Terminal',
+                    notesMeta: 'notes.md · Read-only',
+                    notesHeading: '# Engineering Notes',
+                    notesItems: [
+                        'Focus on shipping reliable MVPs before adding extra chrome.',
+                        'Every interactive control should have a clear visual state and recovery path.',
+                        'Built with vanilla HTML, CSS, and JavaScript for instant load times.'
+                    ],
+                    notesShortcutsHeading: '## Shortcuts',
+                    notesShortcuts: ['projects', 'skills', 'contact', 'theme'],
+                    logMeta: 'server.log · Live session',
+                    logEmpty: 'No session events recorded yet.',
+                    logBoot: (p) => 'Session booted — Vibe Coder Terminal ready (theme: ' + ((p && p.theme) || currentTheme) + ')',
+                    logCommand: (p) => 'Executed command: ' + p.cmd,
+                    logTheme: (p) => 'Theme switched to ' + p.theme,
+                    logLanguage: (p) => 'Language switched to ' + (p.lang === 'fa' ? 'Persian (FA · RTL)' : 'English (EN · LTR)'),
+                    logWindowState: (p) => 'Window state changed to ' + p.state,
                 },
                 fa: {
                     lastLogin: 'آخرین ورود: ' + new Date().toLocaleDateString('fa-IR') + ' از 127.0.0.1',
@@ -1540,6 +1808,39 @@
                         '«سادگی روح کارایی است.» — آستین فریمن',
                         '«حرف ارزان است. کد را نشان بده.» — لینوس توروالدز',
                     ],
+                    windowControlsLabel: 'کنترل‌های پنجره',
+                    tabsLabel: 'تب‌های ترمینال',
+                    tlCloseTitle: 'بستن',
+                    tlCloseAria: 'بستن پنجره ترمینال',
+                    tlMinimizeTitle: 'کوچک کردن',
+                    tlMinimizeAria: 'کوچک کردن پنجره ترمینال',
+                    tlRestoreTitle: 'بازگردانی',
+                    tlRestoreAria: 'بازگردانی پنجره ترمینال',
+                    tlMaximizeTitle: 'بزرگ‌نمایی',
+                    tlMaximizeAria: 'بزرگ‌نمایی پنجره ترمینال',
+                    tlUnmaximizeTitle: 'اندازه عادی',
+                    tlUnmaximizeAria: 'بازگردانی اندازه پنجره ترمینال',
+                    reopenClosed: 'باز کردن مجدد ترمینال',
+                    reopenMinimized: 'بازگردانی ترمینال',
+                    notesMeta: 'notes.md · فقط خواندنی',
+                    notesHeading: '# یادداشت‌های مهندسی',
+                    notesItems: [
+                        'تمرکز بر ارائه سریع MVP پایدار پیش از افزودن جزئیات ظاهری اضافی.',
+                        'هر کنترل تعاملی باید وضعیت بصری شفاف و مسیر بازگشت مشخصی داشته باشد.',
+                        'ساخته‌شده با HTML، CSS و JavaScript خالص برای بارگذاری فوری.'
+                    ],
+                    notesShortcutsHeading: '## میان‌برها',
+                    notesShortcuts: ['projects', 'skills', 'contact', 'theme'],
+                    logMeta: 'server.log · گزارش زنده نشست',
+                    logEmpty: 'هنوز رویدادی در این نشست ثبت نشده است.',
+                    logBoot: (p) => 'نشست راه‌اندازی شد — ترمینال Vibe Coder آماده است (تم: ' + ((p && p.theme) || currentTheme) + ')',
+                    logCommand: (p) => 'دستور اجرا شد: ' + p.cmd,
+                    logTheme: (p) => 'تم به ' + p.theme + ' تغییر یافت',
+                    logLanguage: (p) => 'زبان به ' + (p.lang === 'fa' ? 'فارسی (FA · راست‌به‌چپ)' : 'انگلیسی (EN · چپ‌به‌راست)') + ' تغییر یافت',
+                    logWindowState: (p) => {
+                        const states = { normal: 'عادی', minimized: 'کوچک‌شده', maximized: 'بزرگ‌نمایی‌شده', closed: 'بسته' };
+                        return 'وضعیت پنجره تغییر یافت به: ' + (states[p.state] || p.state);
+                    },
                }
            };
 
@@ -1584,6 +1885,284 @@
                tapPill.textContent = t().tapToType;
            }
 
+            function formatLogTime(date) {
+                return date.toLocaleTimeString(lang === 'fa' ? 'fa-IR' : 'en-US', {
+                    hour12: false,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+            }
+
+            function logEvent(level, key, params = {}) {
+                sessionLogs.push({
+                    timestamp: new Date(),
+                    level,
+                    key,
+                    params
+                });
+                if (sessionLogs.length > 100) {
+                    sessionLogs.shift();
+                }
+                if (activeTab === 'log') {
+                    renderServerLog();
+                }
+            }
+
+            function renderNotesPanel() {
+                const tr = t();
+                const isRtl = lang === 'fa';
+                panelNotes.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+                panelNotes.style.textAlign = isRtl ? 'right' : 'left';
+
+                const doc = document.createElement('div');
+                doc.className = 'panel-doc';
+
+                const meta = document.createElement('div');
+                meta.className = 'panel-meta';
+                meta.textContent = tr.notesMeta;
+                doc.appendChild(meta);
+
+                const article = document.createElement('article');
+                article.className = 'notes-article';
+
+                const secNotes = document.createElement('section');
+                secNotes.className = 'notes-section';
+                const h1 = document.createElement('h1');
+                h1.className = 'notes-h1';
+                h1.textContent = tr.notesHeading;
+                secNotes.appendChild(h1);
+
+                const ulNotes = document.createElement('ul');
+                ulNotes.className = 'notes-list';
+                tr.notesItems.forEach(item => {
+                    const li = document.createElement('li');
+                    const bullet = document.createElement('span');
+                    bullet.className = 'notes-bullet';
+                    bullet.setAttribute('aria-hidden', 'true');
+                    bullet.textContent = '-';
+                    const text = document.createElement('span');
+                    text.textContent = item;
+                    li.appendChild(bullet);
+                    li.appendChild(text);
+                    ulNotes.appendChild(li);
+                });
+                secNotes.appendChild(ulNotes);
+                article.appendChild(secNotes);
+
+                const secShortcuts = document.createElement('section');
+                secShortcuts.className = 'notes-section';
+                const h2 = document.createElement('h2');
+                h2.className = 'notes-h2';
+                h2.textContent = tr.notesShortcutsHeading;
+                secShortcuts.appendChild(h2);
+
+                const ulShortcuts = document.createElement('ul');
+                ulShortcuts.className = 'notes-list';
+                tr.notesShortcuts.forEach(cmdName => {
+                    const li = document.createElement('li');
+                    const bullet = document.createElement('span');
+                    bullet.className = 'notes-bullet';
+                    bullet.setAttribute('aria-hidden', 'true');
+                    bullet.textContent = '-';
+                    const code = document.createElement('code');
+                    code.className = 'notes-code';
+                    code.textContent = cmdName;
+                    li.appendChild(bullet);
+                    li.appendChild(code);
+                    ulShortcuts.appendChild(li);
+                });
+                secShortcuts.appendChild(ulShortcuts);
+                article.appendChild(secShortcuts);
+
+                doc.appendChild(article);
+                panelNotes.innerHTML = '';
+                panelNotes.appendChild(doc);
+            }
+
+            function renderServerLog() {
+                const tr = t();
+                const isRtl = lang === 'fa';
+                panelLog.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+                panelLog.style.textAlign = isRtl ? 'right' : 'left';
+
+                const doc = document.createElement('div');
+                doc.className = 'panel-doc';
+
+                const meta = document.createElement('div');
+                meta.className = 'panel-meta';
+                meta.textContent = tr.logMeta;
+                doc.appendChild(meta);
+
+                const list = document.createElement('div');
+                list.className = 'log-list';
+
+                if (!sessionLogs.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'output-line dim';
+                    empty.textContent = tr.logEmpty;
+                    list.appendChild(empty);
+                } else {
+                    sessionLogs.forEach(entry => {
+                        const row = document.createElement('div');
+                        row.className = 'log-entry';
+
+                        const timeSpan = document.createElement('span');
+                        timeSpan.className = 'log-time';
+                        timeSpan.textContent = '[' + formatLogTime(entry.timestamp) + ']';
+
+                        const levelSpan = document.createElement('span');
+                        levelSpan.className = 'log-level ' + entry.level.toLowerCase();
+                        levelSpan.textContent = '[' + entry.level + ']';
+
+                        const msgSpan = document.createElement('span');
+                        msgSpan.className = 'log-msg';
+                        const formatter = tr[entry.key];
+                        msgSpan.textContent = typeof formatter === 'function' ? formatter(entry.params) : String(formatter || entry.key);
+
+                        row.appendChild(timeSpan);
+                        row.appendChild(levelSpan);
+                        row.appendChild(msgSpan);
+                        list.appendChild(row);
+                    });
+                }
+
+                doc.appendChild(list);
+                panelLog.innerHTML = '';
+                panelLog.appendChild(doc);
+                doc.scrollTop = doc.scrollHeight;
+            }
+
+            function updateWindowControlLabels() {
+                const tr = t();
+                trafficLights.setAttribute('aria-label', tr.windowControlsLabel);
+                windowTabs.setAttribute('aria-label', tr.tabsLabel);
+
+                tlRed.title = tr.tlCloseTitle;
+                tlRed.setAttribute('aria-label', tr.tlCloseAria);
+
+                if (windowState === 'minimized') {
+                    tlYellow.title = tr.tlRestoreTitle;
+                    tlYellow.setAttribute('aria-label', tr.tlRestoreAria);
+                } else {
+                    tlYellow.title = tr.tlMinimizeTitle;
+                    tlYellow.setAttribute('aria-label', tr.tlMinimizeAria);
+                }
+
+                if (windowState === 'maximized') {
+                    tlGreen.title = tr.tlUnmaximizeTitle;
+                    tlGreen.setAttribute('aria-label', tr.tlUnmaximizeAria);
+                    tlGreen.setAttribute('aria-pressed', 'true');
+                } else {
+                    tlGreen.title = tr.tlMaximizeTitle;
+                    tlGreen.setAttribute('aria-label', tr.tlMaximizeAria);
+                    tlGreen.setAttribute('aria-pressed', 'false');
+                }
+
+                const reopenText = windowState === 'minimized' ? tr.reopenMinimized : tr.reopenClosed;
+                reopenLabel.textContent = reopenText;
+                reopenBtn.title = reopenText;
+                reopenBtn.setAttribute('aria-label', reopenText);
+            }
+
+            function resizeMatrixIfActive() {
+                if (!matrixActive || !matrixCanvas || !matrixCtx) return;
+                const newW = terminalBody.clientWidth;
+                const newH = terminalBody.clientHeight;
+                if (newW > 0 && newH > 0) {
+                    matrixCanvas.width = newW;
+                    matrixCanvas.height = newH;
+                    matrixCtx.font = matrixFont;
+                    const newColumns = Math.ceil(newW / MATRIX_FONT_SIZE);
+                    if (newColumns > matrixDrops.length) {
+                        for (let i = matrixDrops.length; i < newColumns; i++) {
+                            matrixDrops.push(0);
+                        }
+                    } else if (newColumns < matrixDrops.length) {
+                        matrixDrops.length = newColumns;
+                    }
+                    matrixColumns = newColumns;
+                }
+            }
+
+            function setWindowState(nextState, options = {}) {
+                const validStates = ['normal', 'minimized', 'maximized', 'closed'];
+                if (!validStates.includes(nextState)) return;
+                const prevState = windowState;
+                windowState = nextState;
+
+                terminalWindow.classList.toggle('minimized', windowState === 'minimized');
+                terminalWindow.classList.toggle('maximized', windowState === 'maximized');
+                terminalWindow.classList.toggle('closed', windowState === 'closed');
+                terminalWindow.dataset.windowState = windowState;
+
+                const showReopen = windowState === 'minimized' || windowState === 'closed';
+                reopenBtn.classList.toggle('visible', showReopen);
+                updateWindowControlLabels();
+
+                if (windowState === 'normal' || windowState === 'maximized') {
+                    requestAnimationFrame(() => resizeMatrixIfActive());
+                    setTimeout(() => resizeMatrixIfActive(), 340);
+                }
+
+                if (options.focusInput && activeTab === 'terminal' && (windowState === 'normal' || windowState === 'maximized')) {
+                    input.focus();
+                }
+
+                if (!options.silent && prevState !== windowState) {
+                    logEvent('INFO', 'logWindowState', { state: windowState });
+                }
+            }
+
+            function setActiveTab(tabId, options = {}) {
+                const validTabs = ['terminal', 'notes', 'log'];
+                if (!validTabs.includes(tabId)) return;
+
+                const prevTab = activeTab;
+
+                if (prevTab === 'terminal' && tabId !== 'terminal') {
+                    savedTerminalScrollTop = output.scrollTop;
+                    if (matrixActive) {
+                        stopMatrix(false);
+                    }
+                }
+
+                activeTab = tabId;
+
+                tabButtons.forEach(btn => {
+                    const isSelected = btn.getAttribute('data-tab') === tabId;
+                    btn.classList.toggle('active', isSelected);
+                    btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                    btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+                });
+
+                panelTerminal.hidden = tabId !== 'terminal';
+                panelTerminal.classList.toggle('active', tabId === 'terminal');
+                inputLine.hidden = tabId !== 'terminal';
+
+                panelNotes.hidden = tabId !== 'notes';
+                panelNotes.classList.toggle('active', tabId === 'notes');
+
+                panelLog.hidden = tabId !== 'log';
+                panelLog.classList.toggle('active', tabId === 'log');
+
+                if (tabId === 'notes') {
+                    renderNotesPanel();
+                } else if (tabId === 'log') {
+                    renderServerLog();
+                } else if (tabId === 'terminal') {
+                    const shouldRestoreScroll = prevTab !== 'terminal' && options.restoreScroll !== false;
+                    requestAnimationFrame(() => {
+                        if (shouldRestoreScroll) {
+                            output.scrollTop = savedTerminalScrollTop;
+                        }
+                        if (options.focusInput) {
+                            input.focus();
+                        }
+                    });
+                }
+            }
+
             function setLanguage(newLang) {
                 if (newLang === lang) return;
                 lang = newLang;
@@ -1593,6 +2172,10 @@
                 langEn.classList.toggle('active', lang === 'en');
                 langFa.classList.toggle('active', lang === 'fa');
                 updatePrompt();
+                updateWindowControlLabels();
+                logEvent('LANG', 'logLanguage', { lang: newLang });
+                renderNotesPanel();
+                renderServerLog();
                 if (booted) {
                     refreshLastOutput();
                 }
@@ -1743,6 +2326,7 @@
                 addCommandLine(trimmed);
                 history.push(trimmed);
                 historyIndex = history.length;
+                logEvent('CMD', 'logCommand', { cmd: trimmed });
                 const parts = trimmed.split(/\s+/);
                 const cmd = parts[0].toLowerCase();
                 const args = parts.slice(1);
@@ -2008,6 +2592,7 @@
                     currentTheme = requested;
                     document.documentElement.setAttribute('data-theme', requested);
                     addLine(t().themeSwitched + ' → ' + requested, 'success');
+                    logEvent('THEME', 'logTheme', { theme: requested });
                 } else {
                     addLine(t().themeInvalid, 'error');
                 }
@@ -2404,84 +2989,95 @@
             langEn.addEventListener('click', () => setLanguage('en'));
            langFa.addEventListener('click', () => setLanguage('fa'));
 
-            $('#tlRed').addEventListener('click', () => {
-                terminalWindow.classList.add('closed');
-                $('#reopenBtn').classList.add('visible');
+            tlRed.addEventListener('click', () => {
+                setWindowState('closed');
             });
-            $('#tlYellow').addEventListener('click', () => {
-                terminalWindow.classList.toggle('minimized');
-                if (terminalWindow.classList.contains('minimized')) {
-                    $('#tlYellow').title = 'Restore';
-                } else {
-                    $('#tlYellow').title = 'Minimize';
-                }
+            tlYellow.addEventListener('click', () => {
+                setWindowState(windowState === 'minimized' ? 'normal' : 'minimized', { focusInput: windowState === 'minimized' });
             });
-            $('#tlGreen').addEventListener('click', () => {
-                terminalWindow.classList.toggle('maximized');
+            tlGreen.addEventListener('click', () => {
+                setWindowState(windowState === 'maximized' ? 'normal' : 'maximized');
             });
-            $('#reopenBtn').addEventListener('click', () => {
-                terminalWindow.classList.remove('closed', 'minimized');
-                $('#reopenBtn').classList.remove('visible');
-                input.focus();
+            reopenBtn.addEventListener('click', () => {
+                setWindowState('normal', { focusInput: true });
             });
 
-           $$('.dock-icon').forEach(btn => {
+            $$('.dock-icon').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const cmd = btn.getAttribute('data-command');
+                    if (windowState === 'minimized' || windowState === 'closed') {
+                        setWindowState('normal');
+                    }
+                    if (activeTab !== 'terminal') {
+                        setActiveTab('terminal', { restoreScroll: false });
+                    }
                     if (matrixActive) {
                         stopMatrix(false);
                     }
-                   if (cmd === 'themes') {
+                    if (cmd === 'themes') {
                         const currentIdx = themes.indexOf(currentTheme);
                         const nextIdx = (currentIdx + 1) % themes.length;
                         const nextTheme = themes[nextIdx];
                         currentTheme = nextTheme;
                         document.documentElement.setAttribute('data-theme', nextTheme);
                         addLine(t().themeSwitched + ' → ' + nextTheme, 'success');
-                   } else {
-                       runCommand(cmd);
-                   }
+                        logEvent('THEME', 'logTheme', { theme: nextTheme });
+                    } else {
+                        runCommand(cmd);
+                    }
                     input.focus();
                 });
             });
 
-            $$('.tab').forEach(tab => {
+            tabButtons.forEach((tab, idx) => {
                 tab.addEventListener('click', () => {
-                    $$('.tab').forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
                     const tabId = tab.getAttribute('data-tab');
-                    if (tabId === 'notes') {
-                        addLine('--- notes.md ---', 'accent');
-                        addLine(lang === 'en' ? '# Notes: Focus on shipping MVP first.' :
-                            '# یادداشت‌ها: اول روی MVP تمرکز کنید.', 'dim');
-                    } else if (tabId === 'log') {
-                        addLine('--- server.log ---', 'accent');
-                        addLine(lang === 'en' ? '[INFO] Server running on port 3000' :
-                            '[INFO] سرور روی پورت 3000 اجرا شد', 'dim');
+                    setActiveTab(tabId, { focusInput: tabId === 'terminal' });
+                });
+                tab.addEventListener('keydown', (e) => {
+                    let targetIdx = null;
+                    const step = lang === 'fa' ? -1 : 1;
+                    if (e.key === 'ArrowRight') {
+                        targetIdx = (idx + step + tabButtons.length) % tabButtons.length;
+                    } else if (e.key === 'ArrowLeft') {
+                        targetIdx = (idx - step + tabButtons.length) % tabButtons.length;
+                    } else if (e.key === 'Home') {
+                        targetIdx = 0;
+                    } else if (e.key === 'End') {
+                        targetIdx = tabButtons.length - 1;
+                    }
+                    if (targetIdx !== null) {
+                        e.preventDefault();
+                        const nextTab = tabButtons[targetIdx];
+                        nextTab.focus();
+                        setActiveTab(nextTab.getAttribute('data-tab'));
                     }
                 });
             });
 
             window.addEventListener('resize', () => {
-                if (matrixCanvas && matrixCtx) {
-                    matrixCanvas.width = terminalBody.clientWidth;
-                    matrixCanvas.height = terminalBody.clientHeight;
-                    matrixCtx.font = matrixFont;
-                    const newColumns = Math.ceil(matrixCanvas.width / MATRIX_FONT_SIZE);
-                    if (newColumns > matrixDrops.length) {
-                        for (let i = matrixDrops.length; i < newColumns; i++) {
-                            matrixDrops.push(0);
-                        }
-                    } else if (newColumns < matrixDrops.length) {
-                        matrixDrops.length = newColumns;
-                    }
-                    matrixColumns = newColumns;
+                resizeMatrixIfActive();
+            });
+            terminalWindow.addEventListener('transitionend', (e) => {
+                if (e.target === terminalWindow && (e.propertyName === 'width' || e.propertyName === 'height')) {
+                    resizeMatrixIfActive();
                 }
             });
+            if (typeof ResizeObserver !== 'undefined') {
+                const bodyResizeObserver = new ResizeObserver(() => {
+                    resizeMatrixIfActive();
+                });
+                bodyResizeObserver.observe(terminalBody);
+            }
 
             function init() {
                 updatePrompt();
                 updateDockTooltips();
+                setWindowState('normal', { silent: true });
+                logEvent('INFO', 'logBoot', { theme: currentTheme });
+                renderNotesPanel();
+                renderServerLog();
+                setActiveTab('terminal');
                 terminalWindow.classList.add('input-unfocused');
                 if (isMobile && !input.value) {
                     setTimeout(() => tapPill.classList.add('visible'), 1500);
