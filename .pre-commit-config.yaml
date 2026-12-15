@@ -1,0 +1,57 @@
+default_language_version:
+  node: '22.23.5'
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: 95bfc3e4fe1aaeb838617a6f0c949684b2b84e91 # v3.10.3
+    hooks:
+      - id: prettier
+        entry: prettier --check --ignore-unknown
+
+  - repo: https://github.com/pre-commit/mirrors-eslint
+    rev: 918ba831e73a40eaa71797a31018d05e1a04a772 # v10.17.0
+    hooks:
+      - id: eslint
+        types: [file]
+        types_or: [html, javascript]
+        additional_dependencies:
+          - '@eslint/js@10.0.1'
+          - 'eslint-plugin-html@8.2.1'
+          - 'globals@17.15.0'
+
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47 # v0.50.1
+    hooks:
+      - id: markdownlint
+        args: ['--config', '.markdownlint.json']
+
+  - repo: local
+    hooks:
+      - id: htmlhint
+        name: htmlhint
+        entry: htmlhint --config .htmlhintrc
+        language: node
+        types: [html]
+        additional_dependencies:
+          - 'htmlhint@1.9.2'
+
+      - id: forbid-backspace-control-bytes
+        name: forbid backspace control bytes (\x08)
+        entry: >-
+          python3 -c "import pathlib, sys;
+          bad = [(p, i) for p in sys.argv[1:] for i, l in enumerate(pathlib.Path(p).read_bytes().splitlines(), 1) if b'\x08' in l];
+          [print(f'{p}:{i}: forbidden \\x08 backspace control byte found', file=sys.stderr) for p, i in bad];
+          sys.exit(1 if bad else 0)"
+        language: python
+        types: [text]
