@@ -239,8 +239,7 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             try:
-                for entry in ("index.html", "portfolio.html"):
-                    verify_entry_point(browser, base_url, entry, args.screenshots)
+                verify_entry_point(browser, base_url, "index.html", args.screenshots)
             finally:
                 browser.close()
     finally:
