@@ -1546,7 +1546,6 @@
                 let matrixCtx = null;
                 let matrixRAF = null;
                 let matrixStartTime = 0;
-                let typingTimers = [];
 
                 const prefersReducedMotion = window.matchMedia(
                     "(prefers-reduced-motion: reduce)",
@@ -1751,7 +1750,7 @@
                         neofetchUptime: "Since 2019",
                         neofetchShell: "zsh 5.9",
                         neofetchDE: "Browser",
-                        neofetchTerminal: "portfolio.html",
+                        neofetchTerminal: "index.html",
                         neofetchCPU: "Human Brain @ 1.0",
                         neofetchMemory: "8192 MB / ∞ MB",
                         quotes: [
@@ -1963,7 +1962,7 @@
                         neofetchUptime: "از سال ۲۰۱۹",
                         neofetchShell: "zsh 5.9",
                         neofetchDE: "مرورگر",
-                        neofetchTerminal: "portfolio.html",
+                        neofetchTerminal: "index.html",
                         neofetchCPU: "مغز انسان @ 1.0",
                         neofetchMemory: "8192 MB / ∞ MB",
                         quotes: [
@@ -2198,7 +2197,7 @@
                                 scrollToBottom();
                             }
                         }
-                        typingTimers.push(setTimeout(typeNext, tickMs));
+                        setTimeout(typeNext, tickMs);
                     }
                     typeNext();
                 }
@@ -3128,9 +3127,6 @@
                         );
                     }
                     typeASCII();
-                    if (!prefersReducedMotion) {
-                        // Ensure blob animation runs
-                    }
                 }
 
                 init();

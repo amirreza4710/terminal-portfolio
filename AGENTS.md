@@ -75,6 +75,5 @@ This runs the following checks in parallel:
 ## Guardrails
 
 - Do not introduce `node_modules/` or Python virtual environments.
-- Do not disable Biome or `rumdl` rules, or ignore `index.html` /
-  `portfolio.html`.
-- Keep `index.html` and `portfolio.html` formatted with `biome format --write`.
+- Do not disable Biome or `rumdl` rules, or ignore `index.html`.
+- Keep `index.html` formatted with `biome format --write`.
