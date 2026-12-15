@@ -1,6 +1,6 @@
 # Agent & Contributor Guide
 
-This repository is a zero-runtime-dependency static site (`index.html`, `portfolio.html`, and `README.md`). Do not add `package.json`, `package-lock.json`, or `node_modules/` to the working tree.
+This repository is a zero-runtime-dependency static site (`index.html` and `README.md`). Do not add `package.json`, `package-lock.json`, or `node_modules/` to the working tree.
 
 ## Prerequisites
 
