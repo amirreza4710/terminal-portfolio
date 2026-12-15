@@ -1,9 +1,15 @@
 # Agent & Contributor Guidelines
 
-This repository is a static bilingual terminal portfolio with zero runtime
-dependencies (`node_modules/` and Python hook environments are not used).
-Quality checks run via pinned single-binary native tools orchestrated by
-Lefthook.
+Guidance for contributors and AI coding agents working in `terminal-portfolio`.
+
+## Architecture
+
+- Static bilingual (Persian/English) terminal-style portfolio deployed via
+  GitHub Pages from `main`.
+- **Zero external dependencies**: built purely with HTML5, CSS3, and Vanilla
+  JavaScript in `index.html`.
+- Do **not** add `package.json`, `node_modules/`, lockfiles, third-party npm
+  packages, or Python hook virtual environments.
 
 ## Required Native Binaries
 
@@ -51,18 +57,21 @@ Install the local pre-commit hook once per clone:
 lefthook install
 ```
 
-## Running All Checks Locally
+## Running All Checks Locally (CI Parity)
 
-Run the exact same suite executed by `.github/workflows/lint.yml`:
+Run both CI validation suites before committing or opening a pull request:
 
 ```bash
 lefthook run pre-commit --all-files
+node scripts/validate.mjs
 ```
 
-This runs the following checks in parallel:
+### Lefthook Pre-Commit Suite (`.github/workflows/lint.yml`)
+
+Runs the following checks in parallel:
 
 - **Biome** (`biome.json`): formats and lints HTML, embedded CSS, embedded
-  JavaScript (including `noUnusedVariables: error`), and JSON files.
+  JavaScript (including `noUnusedVariables: error`), JS/MJS, and JSON files.
 - **HTML validation** (`scripts/check-html.sh`): verifies `<!DOCTYPE html>`,
   `<html lang>`, `<meta charset>`, balanced `<script>`/`<style>` tags, and
   unique `id` attributes.
@@ -72,8 +81,23 @@ This runs the following checks in parallel:
   `\x08` and other disallowed control bytes as well as broken single-backtick
   code fences.
 
+### Node Validation Suite (`.github/workflows/ci.yml`)
+
+- **Runtime requirement**: Node.js 22+ (built-in Node modules only; works
+  identically on Linux, macOS, and Windows).
+- **What it validates**:
+  1. `index.html` structure: `<!DOCTYPE html>`, balanced `<style>` and
+     `<script>` tags, and required DOM IDs (`#terminalOutput`,
+     `#terminalInput`, `#langToggle`, `#dock`).
+  2. Inline CSS brace balance across `<style>` blocks (ignoring comments and
+     strings).
+  3. Inline JavaScript syntax across `<script>` blocks via `node --check`.
+  4. Repository text files free of stray non-printable control bytes.
+
 ## Guardrails
 
-- Do not introduce `node_modules/` or Python virtual environments.
+- Do not introduce `node_modules/`, lockfiles, or Python hook environments.
 - Do not disable Biome or `rumdl` rules, or ignore `index.html`.
-- Keep `index.html` formatted with `biome format --write`.
+- Do not ignore errors, swallow exceptions, or mask non-zero exit codes in
+  `scripts/validate.mjs` or `.github/workflows/`.
+- Keep `index.html` and JS/MJS files formatted with `biome format --write`.
