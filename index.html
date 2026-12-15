@@ -10,120 +10,149 @@
             --accent-glow: rgba(189, 147, 249, 0.35);
             --bg: #282a36;
             --fg: #f8f8f2;
-            --fg-dim: #a0a0b0;
+            --fg-dim: #b4b4c6;
             --user: #50fa7b;
-            --at: #888899;
+            --at: #b4b4c6;
             --dir: #8be9fd;
             --prompt-sym: #ff79c6;
-            --error: #ff5555;
+            --error: #ff6e6e;
             --success: #50fa7b;
+            --focus-ring: #bd93f9;
             --border-hairline: rgba(255, 255, 255, 0.12);
-            --chrome-bg: rgba(20, 22, 34, 0.72);
-            --chrome-fg: #c8c8d4;
-            --output-bg: rgba(20, 22, 34, 0.55);
+            --chrome-bg: rgba(20, 22, 34, 0.88);
+            --chrome-fg: #d2d2e0;
+            --output-bg: rgba(20, 22, 34, 0.86);
+            --output-bg-solid: #1a1c28;
             --scrollbar-thumb: rgba(189, 147, 249, 0.35);
             --scrollbar-track: transparent;
             --card-bg: rgba(255, 255, 255, 0.05);
-            --card-border: rgba(255, 255, 255, 0.1);
+            --card-border: rgba(255, 255, 255, 0.12);
             --tag-bg: rgba(189, 147, 249, 0.18);
             --tag-fg: #d4bfff;
             --matrix-green: #50fa7b;
-           --bar-gradient-from: #bd93f9;
-           --bar-gradient-to: #50fa7b;
-           --desktop-grad-1: #1b1f3a;
-           --desktop-grad-2: #3b2a6b;
-           --desktop-grad-3: #0f4c5c;
-           --desktop-grad-4: #08090f;
-           --blob-1: rgba(189, 147, 249, 0.28);
-           --blob-2: rgba(15, 76, 92, 0.35);
-           --dock-bg: rgba(15, 17, 26, 0.65);
-           --dock-border: rgba(255, 255, 255, 0.1);
-           --tab-active: rgba(255, 255, 255, 0.12);
-           --tab-inactive: rgba(255, 255, 255, 0.05);
-           --shadow-deep-1: 0 25px 60px rgba(0, 0, 0, 0.55);
-           --shadow-deep-2: 0 12px 30px rgba(0, 0, 0, 0.45);
-           --tap-pill-bg: rgba(189, 147, 249, 0.85);
-           --tap-pill-fg: #1a1c28;
-           --logo-color: #bd93f9;
-           --logo-glow: rgba(189, 147, 249, 0.5);
-           --card-hover-lift: -4px;
-           --transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
-           --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
-           --window-radius: 14px;
-           --window-max-w: 980px;
-           --window-max-h: 680px;
-           --dock-height: 68px;
-           --bar-border-radius: 6px;
-           --bar-height: 20px;
-           --status-active: #50fa7b;
-           --status-mvp: #f1fa8c;
-           --status-archived: #888;
-           --tier-expert: #50fa7b;
-           --tier-advanced: #8be9fd;
-           --tier-proficient: #f1fa8c;
+            --bar-gradient-from: #bd93f9;
+            --bar-gradient-to: #50fa7b;
+            --desktop-grad-1: #1b1f3a;
+            --desktop-grad-2: #3b2a6b;
+            --desktop-grad-3: #0f4c5c;
+            --desktop-grad-4: #08090f;
+            --blob-1: rgba(189, 147, 249, 0.28);
+            --blob-2: rgba(15, 76, 92, 0.35);
+            --dock-bg: rgba(15, 17, 26, 0.78);
+            --dock-border: rgba(255, 255, 255, 0.12);
+            --tab-active: rgba(255, 255, 255, 0.14);
+            --tab-inactive: rgba(255, 255, 255, 0.05);
+            --shadow-deep-1: 0 25px 60px rgba(0, 0, 0, 0.55);
+            --shadow-deep-2: 0 12px 30px rgba(0, 0, 0, 0.45);
+            --tap-pill-bg: rgba(189, 147, 249, 0.9);
+            --tap-pill-fg: #1a1c28;
+            --logo-color: #bd93f9;
+            --logo-glow: rgba(189, 147, 249, 0.5);
+            --card-hover-lift: -4px;
+            --transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
+            --window-radius: 14px;
+            --window-max-w: 980px;
+            --window-max-h: 680px;
+            --dock-height: 86px;
+            --bar-border-radius: 6px;
+            --bar-height: 20px;
+            --status-active: #50fa7b;
+            --status-active-bg: #183328;
+            --status-active-border: rgba(80, 250, 123, 0.35);
+            --status-mvp: #f1fa8c;
+            --status-mvp-bg: #34361d;
+            --status-mvp-border: rgba(241, 250, 140, 0.35);
+            --status-archived: #c2c2d6;
+            --status-archived-bg: #2c2e3e;
+            --status-archived-border: rgba(194, 194, 214, 0.3);
+            --copy-btn-bg: rgba(255, 255, 255, 0.08);
+            --copy-btn-hover: rgba(255, 255, 255, 0.16);
+            --copy-btn-fg: #f8f8f2;
+            --copy-btn-border: rgba(255, 255, 255, 0.18);
+            --tier-expert: #50fa7b;
+            --tier-advanced: #8be9fd;
+            --tier-proficient: #f1fa8c;
         }
 
         html[data-theme="solarized"] {
-            --accent: #b58900;
-            --accent-glow: rgba(181, 137, 0, 0.3);
+            --accent: #d4a617;
+            --accent-glow: rgba(212, 166, 23, 0.3);
             --bg: #002b36;
-            --fg: #839496;
-            --fg-dim: #586e75;
-            --user: #859900;
-            --at: #586e75;
-            --dir: #2aa198;
-            --prompt-sym: #d33682;
-            --error: #dc322f;
-            --success: #859900;
-            --border-hairline: rgba(255, 255, 255, 0.08);
-            --chrome-bg: rgba(0, 20, 25, 0.72);
-            --chrome-fg: #93a1a1;
-            --output-bg: rgba(0, 28, 33, 0.6);
-            --scrollbar-thumb: rgba(181, 137, 0, 0.35);
+            --fg: #a8b6b6;
+            --fg-dim: #889b9d;
+            --user: #9fb516;
+            --at: #889b9d;
+            --dir: #3ec4ba;
+            --prompt-sym: #ec5fa1;
+            --error: #ff6b66;
+            --success: #9fb516;
+            --focus-ring: #e6b822;
+            --border-hairline: rgba(255, 255, 255, 0.1);
+            --chrome-bg: rgba(0, 24, 30, 0.9);
+            --chrome-fg: #a8b6b6;
+            --output-bg: rgba(0, 43, 54, 0.9);
+            --output-bg-solid: #002b36;
+            --scrollbar-thumb: rgba(212, 166, 23, 0.4);
             --card-bg: rgba(255, 255, 255, 0.04);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --tag-bg: rgba(181, 137, 0, 0.2);
-            --tag-fg: #d4a800;
-            --matrix-green: #859900;
-            --bar-gradient-from: #b58900;
-            --bar-gradient-to: #2aa198;
+            --card-border: rgba(255, 255, 255, 0.1);
+            --tag-bg: rgba(212, 166, 23, 0.18);
+            --tag-fg: #e6c24a;
+            --matrix-green: #9fb516;
+            --bar-gradient-from: #d4a617;
+            --bar-gradient-to: #3ec4ba;
             --desktop-grad-1: #00141a;
             --desktop-grad-2: #002b36;
             --desktop-grad-3: #1a3d3a;
             --desktop-grad-4: #000a0d;
             --blob-1: rgba(181, 137, 0, 0.2);
             --blob-2: rgba(42, 161, 152, 0.25);
-            --dock-bg: rgba(0, 15, 18, 0.7);
-            --dock-border: rgba(255, 255, 255, 0.08);
-            --tab-active: rgba(255, 255, 255, 0.09);
+            --dock-bg: rgba(0, 15, 18, 0.82);
+            --dock-border: rgba(255, 255, 255, 0.1);
+            --tab-active: rgba(255, 255, 255, 0.12);
             --tab-inactive: rgba(255, 255, 255, 0.04);
-            --tap-pill-bg: rgba(181, 137, 0, 0.85);
+            --tap-pill-bg: rgba(212, 166, 23, 0.9);
             --tap-pill-fg: #002b36;
-            --logo-color: #b58900;
-            --logo-glow: rgba(181, 137, 0, 0.45);
+            --logo-color: #d4a617;
+            --logo-glow: rgba(212, 166, 23, 0.45);
+            --status-active: #a6c41a;
+            --status-active-bg: #11382a;
+            --status-active-border: rgba(166, 196, 26, 0.35);
+            --status-mvp: #e6b822;
+            --status-mvp-bg: #383012;
+            --status-mvp-border: rgba(230, 184, 34, 0.35);
+            --status-archived: #a0b2b5;
+            --status-archived-bg: #153d47;
+            --status-archived-border: rgba(160, 178, 181, 0.32);
+            --copy-btn-bg: rgba(255, 255, 255, 0.07);
+            --copy-btn-hover: rgba(255, 255, 255, 0.14);
+            --copy-btn-fg: #c2d0d0;
+            --copy-btn-border: rgba(255, 255, 255, 0.16);
         }
 
         html[data-theme="nord"] {
             --accent: #88c0d0;
             --accent-glow: rgba(136, 192, 208, 0.3);
             --bg: #2e3440;
-            --fg: #d8dee9;
-            --fg-dim: #7b88a1;
+            --fg: #e5e9f0;
+            --fg-dim: #a7b3c9;
             --user: #a3be8c;
-            --at: #7b88a1;
+            --at: #a7b3c9;
             --dir: #88c0d0;
-            --prompt-sym: #b48ead;
-            --error: #bf616a;
+            --prompt-sym: #c9a6c3;
+            --error: #eb838c;
             --success: #a3be8c;
-            --border-hairline: rgba(255, 255, 255, 0.1);
-            --chrome-bg: rgba(30, 34, 43, 0.72);
-            --chrome-fg: #d8dee9;
-            --output-bg: rgba(25, 28, 36, 0.55);
+            --focus-ring: #88c0d0;
+            --border-hairline: rgba(255, 255, 255, 0.12);
+            --chrome-bg: rgba(30, 34, 43, 0.9);
+            --chrome-fg: #e5e9f0;
+            --output-bg: rgba(36, 40, 51, 0.9);
+            --output-bg-solid: #242833;
             --scrollbar-thumb: rgba(136, 192, 208, 0.35);
-            --card-bg: rgba(255, 255, 255, 0.04);
-            --card-border: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
             --tag-bg: rgba(136, 192, 208, 0.18);
-            --tag-fg: #b0d8e4;
+            --tag-fg: #b8dfeb;
             --matrix-green: #a3be8c;
             --bar-gradient-from: #88c0d0;
             --bar-gradient-to: #a3be8c;
@@ -133,56 +162,84 @@
             --desktop-grad-4: #0d0e13;
             --blob-1: rgba(136, 192, 208, 0.2);
             --blob-2: rgba(163, 190, 140, 0.22);
-            --dock-bg: rgba(18, 20, 26, 0.7);
-            --dock-border: rgba(255, 255, 255, 0.08);
-            --tab-active: rgba(255, 255, 255, 0.09);
+            --dock-bg: rgba(18, 20, 26, 0.8);
+            --dock-border: rgba(255, 255, 255, 0.1);
+            --tab-active: rgba(255, 255, 255, 0.12);
             --tab-inactive: rgba(255, 255, 255, 0.04);
-            --tap-pill-bg: rgba(136, 192, 208, 0.85);
-            --tap-pill-fg: #2e3440;
+            --tap-pill-bg: rgba(136, 192, 208, 0.9);
+            --tap-pill-fg: #242833;
             --logo-color: #88c0d0;
             --logo-glow: rgba(136, 192, 208, 0.45);
+            --status-active: #b4d19b;
+            --status-active-bg: #29382e;
+            --status-active-border: rgba(180, 209, 155, 0.35);
+            --status-mvp: #ebcb8b;
+            --status-mvp-bg: #3d3728;
+            --status-mvp-border: rgba(235, 203, 139, 0.35);
+            --status-archived: #b8c3d6;
+            --status-archived-bg: #323847;
+            --status-archived-border: rgba(184, 195, 214, 0.32);
+            --copy-btn-bg: rgba(255, 255, 255, 0.08);
+            --copy-btn-hover: rgba(255, 255, 255, 0.16);
+            --copy-btn-fg: #e5e9f0;
+            --copy-btn-border: rgba(255, 255, 255, 0.16);
         }
 
         html[data-theme="paper"] {
-            --accent: #b3541e;
-            --accent-glow: rgba(179, 84, 30, 0.22);
-            --bg: #fbf8f1;
-            --fg: #4a3f35;
-            --fg-dim: #8a7d6f;
-            --user: #2e7d32;
-            --at: #8a7d6f;
-            --dir: #00695c;
-            --prompt-sym: #c2185b;
-            --error: #c62828;
-            --success: #2e7d32;
-            --border-hairline: rgba(0, 0, 0, 0.12);
-            --chrome-bg: rgba(245, 240, 230, 0.8);
-            --chrome-fg: #4a3f35;
-            --output-bg: rgba(250, 247, 240, 0.72);
-            --scrollbar-thumb: rgba(179, 84, 30, 0.3);
-            --card-bg: rgba(0, 0, 0, 0.04);
-            --card-border: rgba(0, 0, 0, 0.08);
-            --tag-bg: rgba(179, 84, 30, 0.15);
-            --tag-fg: #8a4a1e;
-            --matrix-green: #2e7d32;
-            --bar-gradient-from: #b3541e;
-            --bar-gradient-to: #2e7d32;
-            --desktop-grad-1: #e8e0d0;
-            --desktop-grad-2: #d4c4b0;
-            --desktop-grad-3: #b0a090;
-            --desktop-grad-4: #8a7d6f;
-            --blob-1: rgba(179, 84, 30, 0.15);
-            --blob-2: rgba(46, 125, 50, 0.12);
-            --dock-bg: rgba(240, 235, 225, 0.75);
-            --dock-border: rgba(0, 0, 0, 0.1);
-            --tab-active: rgba(0, 0, 0, 0.08);
-            --tab-inactive: rgba(0, 0, 0, 0.03);
-            --tap-pill-bg: rgba(179, 84, 30, 0.85);
-            --tap-pill-fg: #fbf8f1;
-            --logo-color: #b3541e;
-            --logo-glow: rgba(179, 84, 30, 0.35);
-            --shadow-deep-1: 0 25px 60px rgba(0, 0, 0, 0.25);
-            --shadow-deep-2: 0 12px 30px rgba(0, 0, 0, 0.2);
+            --accent: #b53b0b;
+            --accent-glow: rgba(181, 59, 11, 0.22);
+            --bg: #faf6ee;
+            --fg: #2c1e16;
+            --fg-dim: #5c493e;
+            --user: #1e5631;
+            --at: #5c493e;
+            --dir: #005c50;
+            --prompt-sym: #a3154d;
+            --error: #991b1b;
+            --success: #1e5631;
+            --focus-ring: #b53b0b;
+            --border-hairline: #d8cbb8;
+            --chrome-bg: rgba(241, 233, 218, 0.96);
+            --chrome-fg: #2c1e16;
+            --output-bg: rgba(250, 246, 238, 0.96);
+            --output-bg-solid: #faf6ee;
+            --scrollbar-thumb: rgba(181, 59, 11, 0.32);
+            --card-bg: #fffdf9;
+            --card-border: #d8cbb8;
+            --tag-bg: rgba(181, 59, 11, 0.12);
+            --tag-fg: #8c2d08;
+            --matrix-green: #1e5631;
+            --bar-gradient-from: #b53b0b;
+            --bar-gradient-to: #1e5631;
+            --desktop-grad-1: #fbf8f3;
+            --desktop-grad-2: #efe8dc;
+            --desktop-grad-3: #e6ddd0;
+            --desktop-grad-4: #dfd5c5;
+            --blob-1: rgba(181, 59, 11, 0.1);
+            --blob-2: rgba(30, 86, 49, 0.08);
+            --dock-bg: rgba(244, 237, 224, 0.95);
+            --dock-border: #d4c6b2;
+            --tab-active: #faf6ee;
+            --tab-inactive: rgba(44, 30, 22, 0.05);
+            --tap-pill-bg: #b53b0b;
+            --tap-pill-fg: #fffdf9;
+            --logo-color: #b53b0b;
+            --logo-glow: rgba(181, 59, 11, 0.25);
+            --shadow-deep-1: 0 24px 60px rgba(44, 30, 22, 0.18);
+            --shadow-deep-2: 0 12px 30px rgba(44, 30, 22, 0.12);
+            --status-active: #1e5631;
+            --status-active-bg: #e6f2ea;
+            --status-active-border: #b7d7c2;
+            --status-mvp: #7a4800;
+            --status-mvp-bg: #fbf2dc;
+            --status-mvp-border: #e6ce9a;
+            --status-archived: #475569;
+            --status-archived-bg: #eceae6;
+            --status-archived-border: #cbd5e1;
+            --copy-btn-bg: #f6f0e4;
+            --copy-btn-hover: #ece2d0;
+            --copy-btn-fg: #2c1e16;
+            --copy-btn-border: #d2c4ae;
         }
 
         *,
@@ -318,7 +375,7 @@
             width: 13px;
             height: 13px;
             border-radius: 50%;
-            border: none;
+            border: 1px solid rgba(0, 0, 0, 0.18);
             padding: 0;
             appearance: none;
             -webkit-appearance: none;
@@ -330,10 +387,6 @@
             transform: scale(1.2);
             opacity: 0.85;
         }
-        .traffic-lights button:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-        }
         .tl-red {
             background: #ff5f57;
         }
@@ -342,6 +395,22 @@
         }
         .tl-green {
             background: #28c840;
+        }
+
+        .traffic-lights button:focus-visible,
+        .tab:focus-visible,
+        .lang-option:focus-visible,
+        .dock-icon:focus-visible,
+        .reopen-btn:focus-visible,
+        .cta-btn:focus-visible,
+        .terminal-output a:focus-visible,
+        .contact-copy-btn:focus-visible,
+        .terminal-input:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+        .terminal-input:focus-visible {
+            border-radius: 4px;
         }
 
         .terminal-window.minimized {
@@ -422,19 +491,13 @@
         .cta-btn:focus-visible {
             transform: translateY(-3px) scale(1.03);
             box-shadow: 0 8px 22px var(--accent-glow);
-            outline: none;
         }
         .cta-btn:focus-visible,
         .dock-icon:focus-visible,
         .tab:focus-visible,
         .lang-option:focus-visible {
-            outline: 2px solid var(--accent);
+            outline: 2px solid var(--focus-ring);
             outline-offset: 2px;
-        }
-        .cta-btn:hover .dock-tooltip,
-        .cta-btn:focus-visible .dock-tooltip {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
         }
         .dock-divider {
             width: 1px;
@@ -712,7 +775,7 @@
         .terminal-input-line {
             display: flex;
             align-items: center;
-            padding: 8px 18px 14px;
+            padding: 8px 18px 24px;
             gap: 0;
             flex-shrink: 0;
             font-size: 13.5px;
@@ -749,19 +812,21 @@
             flex: 1;
             background: transparent;
             border: none;
-            outline: none;
             color: var(--fg);
             font-family: var(--font-mono);
             font-size: 13.5px;
             letter-spacing: 0.01em;
             caret-color: var(--accent);
             min-width: 0;
-            padding: 0;
+            padding: 0 2px;
             transition: color 0.4s ease;
+        }
+        .terminal-input:focus:not(:focus-visible) {
+            outline: none;
         }
         .terminal-input::placeholder {
             color: var(--fg-dim);
-            opacity: 0.5;
+            opacity: 0.85;
         }
 
         .tap-to-type {
@@ -853,10 +918,117 @@
             flex-shrink: 0;
         }
 
+        .terminal-input-line.session-ended {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+        .terminal-input-line.session-ended .prompt-sym {
+            animation: none !important;
+            text-shadow: none !important;
+        }
+        .terminal-input-line.session-ended .cursor-block {
+            display: none;
+        }
+        .terminal-input:disabled {
+            cursor: not-allowed;
+        }
+
+        .welcome-brief {
+            margin: 6px 0 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 780px;
+        }
+        .brief-card {
+            border: 1px solid var(--card-border);
+            border-color: color-mix(in srgb, var(--accent) 30%, var(--card-border));
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 11px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .brief-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.45;
+        }
+        .brief-meta {
+            font-size: 12px;
+            color: var(--fg);
+            line-height: 1.5;
+        }
+        .brief-meta-label {
+            color: var(--fg-dim);
+            font-weight: 600;
+        }
+        .brief-section-label {
+            font-size: 11.5px;
+            color: var(--fg-dim);
+            margin-bottom: 6px;
+        }
+        .quick-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+        }
+        .quick-action-chip {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+            color: var(--fg);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, color 0.18s ease;
+        }
+        .quick-action-chip:hover,
+        .quick-action-chip:focus-visible {
+            background: var(--tag-bg);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+            outline: none;
+        }
+        .brief-utilities-btn {
+            margin-top: 6px;
+            background: none;
+            border: none;
+            padding: 2px 0;
+            color: var(--fg-dim);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            cursor: pointer;
+            transition: color 0.18s ease;
+        }
+        .brief-utilities-btn:hover,
+        .brief-utilities-btn:focus-visible {
+            color: var(--accent);
+            outline: none;
+        }
+
+        .help-section-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin: 10px 0 4px;
+            padding-bottom: 2px;
+            border-bottom: 1px dashed var(--border-hairline);
+        }
         .help-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2px 24px;
+            gap: 4px 24px;
             margin: 6px 0;
         }
         .help-item {
@@ -865,9 +1037,24 @@
             align-items: baseline;
             font-size: 12.5px;
             line-height: 1.5;
+            padding: 2px 6px;
+            border-radius: 6px;
+            transition: background 0.16s ease;
+        }
+        .help-item.clickable {
+            cursor: pointer;
+        }
+        .help-item.clickable:hover,
+        .help-item.clickable:focus-visible {
+            background: var(--card-bg);
+            outline: none;
+        }
+        .help-item.clickable:hover .help-cmd,
+        .help-item.clickable:focus-visible .help-cmd {
+            text-decoration: underline;
         }
         .help-cmd {
-            color: var(--accent);
+            color: var(--success);
             font-weight: 600;
             white-space: nowrap;
             min-width: 72px;
@@ -875,6 +1062,79 @@
         }
         .help-desc {
             color: var(--fg-dim);
+        }
+
+        .ls-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            margin: 6px 0;
+        }
+        .ls-item {
+            background: none;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            color: var(--fg);
+            cursor: pointer;
+            transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+        .ls-item.is-dir {
+            color: var(--dir);
+            font-weight: 600;
+        }
+        .ls-item:hover,
+        .ls-item:focus-visible {
+            background: var(--tag-bg);
+            border-color: var(--accent);
+            color: var(--accent);
+            outline: none;
+        }
+
+        .reconnect-btn {
+            margin-top: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--tag-bg);
+            border: 1px solid var(--accent);
+            color: var(--fg);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.18s ease, transform 0.15s ease, color 0.18s ease;
+        }
+        .reconnect-btn:hover:not(:disabled),
+        .reconnect-btn:focus-visible:not(:disabled) {
+            background: var(--accent);
+            color: var(--bg);
+            transform: translateY(-1px);
+            outline: none;
+        }
+        .reconnect-btn:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        .file-preview-block {
+            margin: 6px 0;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.55;
+            color: var(--fg);
+            white-space: pre-wrap;
+            word-break: break-word;
+            direction: ltr;
+            text-align: left;
         }
 
         .about-table {
@@ -969,7 +1229,7 @@
             border-radius: 10px;
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            border-left: 3.5px solid var(--accent);
+            border-inline-start: 3.5px solid var(--accent);
             transition: transform 0.25s var(--transition-ease), box-shadow 0.25s var(--transition-ease),
                 background 0.3s ease, border-color 0.3s ease;
             cursor: default;
@@ -1003,7 +1263,7 @@
         .project-title {
             font-weight: 700;
             font-size: 13.5px;
-            color: var(--accent);
+            color: var(--fg);
             margin-bottom: 3px;
             letter-spacing: -0.01em;
         }
@@ -1063,9 +1323,9 @@
             position: relative;
             z-index: 10;
             display: flex;
-            gap: 10px;
-            padding: 10px 16px;
-            margin-top: 14px;
+            gap: 14px;
+            padding: 9px 18px 8px;
+            margin-top: 12px;
             max-width: calc(100vw - 24px);
             background: var(--dock-bg);
             backdrop-filter: blur(22px);
@@ -1075,75 +1335,94 @@
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
             transition: background 0.5s ease, border-color 0.5s ease;
             align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
         .dock-icon {
-            width: 46px;
-            height: 46px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            background: transparent;
+            border: none;
+            padding: 2px 4px;
+            color: var(--fg);
+            font-family: var(--font-mono);
+            transition: transform 0.24s var(--transition-ease);
+        }
+        .dock-icon-badge {
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
             background: linear-gradient(135deg, var(--accent), var(--bar-gradient-to));
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            transition: transform 0.28s var(--transition-ease), box-shadow 0.28s var(--transition-ease);
-            position: relative;
-            flex-shrink: 0;
             border: 1.5px solid rgba(255, 255, 255, 0.2);
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+            transition: transform 0.24s var(--transition-ease), box-shadow 0.24s var(--transition-ease);
         }
-        .dock-icon:hover {
-            transform: scale(1.28) translateY(-8px);
-            box-shadow: 0 10px 26px var(--accent-glow), 0 4px 12px rgba(0, 0, 0, 0.3);
-            z-index: 5;
+        .dock-icon:hover .dock-icon-badge,
+        .dock-icon:focus-visible .dock-icon-badge {
+            transform: scale(1.12) translateY(-3px);
+            box-shadow: 0 8px 20px var(--accent-glow), 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .dock-icon:focus-visible {
+            border-radius: 10px;
         }
         .dock-icon svg {
-            width: 22px;
-            height: 22px;
+            width: 21px;
+            height: 21px;
             fill: var(--bg);
             pointer-events: none;
         }
-        .dock-tooltip {
-            position: absolute;
-            bottom: calc(100% + 10px);
-            left: 50%;
-            transform: translateX(-50%) translateY(4px);
-            background: var(--chrome-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            color: var(--fg);
-            font-size: 11px;
+        .dock-label {
+            font-size: 10.5px;
             font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 7px;
+            color: var(--fg);
             white-space: nowrap;
-            opacity: 0;
+            line-height: 1.15;
+            letter-spacing: 0.01em;
             pointer-events: none;
-            transition: opacity 0.22s ease, transform 0.22s var(--transition-ease);
-            border: 1px solid var(--border-hairline);
-            font-family: var(--font-mono);
-            letter-spacing: 0.02em;
+            transition: color 0.2s ease;
         }
-        .dock-icon:hover .dock-tooltip {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
+        .dock-icon:hover .dock-label,
+        .dock-icon:focus-visible .dock-label {
+            color: var(--accent);
         }
 
         @media (max-width: 640px) {
+            body {
+                justify-content: flex-start;
+                padding: 8px 8px 12px;
+            }
             .dock {
-                gap: 5px;
-                padding: 6px 8px;
+                gap: 6px;
+                padding: 7px 10px 6px;
                 margin-top: 8px;
-                max-width: calc(100vw - 12px);
+                max-width: calc(100vw - 16px);
                 border-radius: 16px;
+                width: fit-content;
             }
             .dock-icon {
-                width: 38px;
-                height: 38px;
+                gap: 3px;
+                padding: 1px 3px;
+            }
+            .dock-icon-badge {
+                width: 34px;
+                height: 34px;
                 border-radius: 10px;
             }
             .dock-icon svg {
                 width: 17px;
                 height: 17px;
+            }
+            .dock-label {
+                font-size: 9.5px;
             }
             .dock-divider {
                 height: 22px;
@@ -1156,9 +1435,10 @@
                 scroll-behavior: smooth;
             }
             .terminal-window {
-                width: calc(100vw - 16px);
-                height: calc(100vh - var(--dock-height) - 28px);
-                height: calc(100dvh - var(--dock-height) - 28px);
+                width: 100%;
+                height: auto;
+                flex: 1;
+                min-height: 0;
                 border-radius: 10px;
             }
             .terminal-window.maximized {
@@ -1166,6 +1446,23 @@
                 height: calc(100vh - var(--dock-height) - 20px);
                 height: calc(100dvh - var(--dock-height) - 20px);
                 border-radius: 6px;
+            }
+            .welcome-brief {
+                gap: 9px;
+                margin: 4px 0 8px;
+            }
+            .brief-card {
+                padding: 9px 11px;
+            }
+            .brief-title {
+                font-size: 12px;
+            }
+            .brief-meta {
+                font-size: 11px;
+            }
+            .quick-action-chip {
+                font-size: 11px;
+                padding: 3.5px 10px;
             }
             .window-chrome {
                 padding: 7px 9px;
@@ -1228,7 +1525,7 @@
             }
             .project-card {
                 padding: 9px 11px;
-                border-left-width: 3px;
+                border-inline-start-width: 3px;
             }
             .project-title {
                 font-size: 12px;
@@ -1284,13 +1581,24 @@
                 margin: 2px 0 4px;
             }
         }
-        @media (max-width: 359px) {
+        @media (max-width: 520px) {
             .dock {
                 flex-wrap: wrap;
                 justify-content: center;
+                row-gap: 6px;
+                column-gap: 6px;
+                padding: 7px 10px;
+                max-width: calc(100vw - 16px);
+                width: auto;
             }
             .dock-divider {
                 display: none;
+            }
+            .cta-btn {
+                min-height: 38px;
+                height: 38px;
+                padding: 0 14px;
+                font-size: 11px;
             }
         }
 
@@ -1312,11 +1620,16 @@
                 opacity: 1;
                 transform: none;
             }
-            .dock-icon {
-                transition: transform 0.1s ease;
+            .dock-icon,
+            .dock-icon-badge,
+            .quick-action-chip,
+            .reconnect-btn,
+            .ls-item,
+            .completion-item {
+                transition: none !important;
             }
-            .dock-icon:hover {
-                transform: scale(1.08) translateY(-3px);
+            .dock-icon:hover .dock-icon-badge {
+                transform: none;
             }
             .ascii-logo {
                 text-shadow: none;
@@ -1398,36 +1711,124 @@
         .project-header {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 8px;
             flex-wrap: wrap;
         }
         .project-title a {
-            color: inherit;
-            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--accent);
+            text-decoration: underline;
+            text-decoration-thickness: 1.5px;
+            text-underline-offset: 3px;
         }
         .project-title a:hover {
-            text-decoration: underline;
-            color: var(--accent);
+            opacity: 0.88;
+        }
+        .external-link-icon {
+            font-size: 0.85em;
+            line-height: 1;
         }
         .status-badge {
-            font-size: 9.5px;
+            font-size: 10px;
             font-weight: 700;
-            padding: 2px 7px;
+            padding: 2px 8px;
             border-radius: 999px;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            border: 1px solid transparent;
         }
         .status-badge.active {
-            background: rgba(80, 250, 123, 0.15);
+            background: var(--status-active-bg);
             color: var(--status-active);
+            border-color: var(--status-active-border);
         }
         .status-badge.mvp {
-            background: rgba(241, 250, 140, 0.15);
+            background: var(--status-mvp-bg);
             color: var(--status-mvp);
+            border-color: var(--status-mvp-border);
         }
         .status-badge.archived {
-            background: rgba(136, 136, 136, 0.15);
+            background: var(--status-archived-bg);
             color: var(--status-archived);
+            border-color: var(--status-archived-border);
+        }
+
+        .contact-table {
+            margin: 8px 0;
+            border-radius: 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+        .contact-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--border-hairline);
+            font-size: 13px;
+        }
+        .contact-row:last-child {
+            border-bottom: none;
+        }
+        .contact-row-main {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            min-width: 0;
+            flex-wrap: wrap;
+        }
+        .contact-link {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            word-break: break-all;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        .contact-copy-btn {
+            flex-shrink: 0;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--copy-btn-border);
+            background: var(--copy-btn-bg);
+            color: var(--copy-btn-fg);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .contact-copy-btn:hover {
+            background: var(--copy-btn-hover);
+            border-color: var(--accent);
+        }
+        .contact-status {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            min-height: 1.4em;
+        }
+        .contact-status.success {
+            color: var(--success);
+        }
+        .contact-status.error {
+            color: var(--error);
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         .terminal-window:not(.input-unfocused) .prompt-sym {
@@ -1442,17 +1843,26 @@
             position: absolute;
             bottom: 6px;
             right: 14px;
-            font-size: 9.5px;
+            font-size: 10.5px;
+            font-weight: 500;
             color: var(--fg-dim);
-            opacity: 0.45;
+            opacity: 1;
             font-family: var(--font-mono);
             pointer-events: none;
         }
+        html[dir="rtl"] .last-updated {
+            right: auto;
+            left: 14px;
+        }
         @media (max-width: 640px) {
             .last-updated {
-                font-size: 8px;
+                font-size: 9px;
                 bottom: 4px;
                 right: 8px;
+            }
+            html[dir="rtl"] .last-updated {
+                right: auto;
+                left: 8px;
             }
         }
 
@@ -1480,12 +1890,30 @@
         .completion-dropdown {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px 8px;
+            gap: 6px 8px;
             margin: 4px 0;
             padding: 6px 10px;
             background: var(--output-bg);
             border-radius: 8px;
             border: 1px solid var(--border-hairline);
+        }
+        .completion-item {
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+        .completion-item:hover,
+        .completion-item:focus-visible {
+            background: var(--tag-bg);
+            border-color: var(--accent);
+            color: var(--fg);
+            outline: none;
         }
 
         .toast {
@@ -1527,7 +1955,11 @@
             color: var(--bg);
             border-color: var(--accent);
             transform: translateY(-1px);
-            outline: none;
+        }
+        .project-action-btn:focus-visible,
+        .project-action-link:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
         }
 
         .consult-backdrop {
@@ -1606,7 +2038,10 @@
         .consult-close:focus-visible {
             background: var(--tab-active);
             border-color: var(--accent);
-            outline: none;
+        }
+        .consult-close:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
         }
         .consult-section-label {
             display: block;
@@ -1644,7 +2079,10 @@
         .consult-chip:hover:not([aria-pressed="true"]),
         .consult-chip:focus-visible {
             border-color: var(--accent);
-            outline: none;
+        }
+        .consult-chip:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
         }
         .consult-field {
             margin-bottom: 14px;
@@ -1706,7 +2144,10 @@
         .consult-action-btn:focus-visible {
             transform: translateY(-1px);
             border-color: var(--accent);
-            outline: none;
+        }
+        .consult-action-btn:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
         }
         .consult-action-btn.full-width {
             grid-column: 1 / -1;
@@ -1755,17 +2196,18 @@
             </div>
             <div class="lang-toggle-container" id="langToggle" title="Switch Language">
                 <button type="button" class="lang-option active" data-lang="en" id="langEn">
-                    <span class="flag">🇬🇧</span> EN
+                    <span class="flag" aria-hidden="true">🇬🇧</span> EN
                 </button>
-               <button type="button" class="lang-option" data-lang="fa" id="langFa">
-                    <span class="flag">🇮🇷</span> IR
-               </button>
+                <button type="button" class="lang-option" data-lang="fa" id="langFa">
+                    <span class="flag" aria-hidden="true">🇮🇷</span> IR
+                </button>
             </div>
         </div>
 
         <div class="terminal-body" id="terminalBody">
             <div class="tab-panel tab-panel-terminal active" id="panelTerminal" role="tabpanel" aria-labelledby="tabTerminal">
                 <div class="terminal-output" id="terminalOutput"></div>
+                <div class="sr-only" id="srStatus" role="status" aria-live="polite" aria-atomic="true"></div>
                 <div class="tap-to-type" id="tapPill">Tap to type</div>
                 <div class="terminal-input-line" id="inputLine">
                     <span class="prompt-text" id="promptText">
@@ -1781,32 +2223,41 @@
        </div>
    </div>
 
-    <div class="dock" id="dock">
-        <button class="dock-icon" data-command="projects" title="Projects">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-            <span class="dock-tooltip">Projects</span>
+    <div class="dock" id="dock" role="navigation" aria-label="Quick Navigation Dock">
+        <button class="dock-icon" type="button" data-command="projects" title="Projects" aria-label="Projects">
+            <span class="dock-icon-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+            </span>
+            <span class="dock-label">Projects</span>
         </button>
-        <button class="dock-icon" data-command="skills" title="Skills">
-            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H6v-4h4v4zm0-6H6V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/></svg>
-            <span class="dock-tooltip">Skills</span>
+        <button class="dock-icon" type="button" data-command="skills" title="Skills" aria-label="Skills">
+            <span class="dock-icon-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H6v-4h4v4zm0-6H6V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/></svg>
+            </span>
+            <span class="dock-label">Skills</span>
         </button>
-        <button class="dock-icon" data-command="contact" title="Contact">
-            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            <span class="dock-tooltip">Contact</span>
+        <button class="dock-icon" type="button" data-command="contact" title="Contact" aria-label="Contact">
+            <span class="dock-icon-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </span>
+            <span class="dock-label">Contact</span>
         </button>
-        <button class="dock-icon" data-command="themes" title="Themes">
-            <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9 9 9 0 0 0 9 9 9 9 0 0 0 9-9 9 9 0 0 0-9-9zm0 2a7 7 0 0 1 7 7 7 7 0 0 1-7 7 7 7 0 0 1-7-7 7 7 0 0 1 7-7zm0 2a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5z"/></svg>
-            <span class="dock-tooltip">Themes</span>
+        <button class="dock-icon" type="button" data-command="themes" title="Themes" aria-label="Themes">
+            <span class="dock-icon-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9 9 9 0 0 0 9 9 9 9 0 0 0 9-9 9 9 0 0 0-9-9zm0 2a7 7 0 0 1 7 7 7 7 0 0 1-7 7 7 7 0 0 1-7-7 7 7 0 0 1 7-7zm0 2a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5z"/></svg>
+            </span>
+            <span class="dock-label">Themes</span>
         </button>
-        <button class="dock-icon" data-command="about" title="About">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08a6.98 6.98 0 0 1-6 3.22z"/></svg>
-            <span class="dock-tooltip">About</span>
+        <button class="dock-icon" type="button" data-command="about" title="About" aria-label="About">
+            <span class="dock-icon-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08a6.98 6.98 0 0 1-6 3.22z"/></svg>
+            </span>
+            <span class="dock-label">About</span>
         </button>
         <span class="dock-divider" aria-hidden="true"></span>
-        <button type="button" class="cta-btn" id="ctaBtn" title="Free Consultation" aria-label="Free Consultation" aria-haspopup="dialog" aria-controls="consultModal">
+        <button type="button" class="cta-btn" id="ctaBtn" title="Book a free consultation" aria-label="Free Consultation" aria-haspopup="dialog" aria-controls="consultModal">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10H6v-2h12v2zm0-3H6V7h12v2z"/></svg>
             <span class="cta-label" id="ctaLabel">Free Consultation</span>
-            <span class="dock-tooltip" id="ctaTooltip">Free Consultation</span>
         </button>
     </div>
 
@@ -1862,6 +2313,7 @@
             const langEn = $('#langEn');
             const langFa = $('#langFa');
             const terminalBody = $('#terminalBody');
+            const srStatus = $('#srStatus');
             const trafficLights = $('#trafficLights');
             const windowTabs = $('#windowTabs');
             const tlRed = $('#tlRed');
@@ -1875,7 +2327,6 @@
             const tabButtons = Array.from($$('.tab'));
             const ctaBtn = $('#ctaBtn');
             const ctaLabel = $('#ctaLabel');
-            const ctaTooltip = $('#ctaTooltip');
             const consultBackdrop = $('#consultBackdrop');
             const consultModal = $('#consultModal');
             const consultModalTitle = $('#consultModalTitle');
@@ -1913,6 +2364,7 @@
             let history = [];
             let historyIndex = -1;
             let booted = false;
+            let sessionEnded = false;
             let matrixActive = false;
             let matrixCanvas = null;
             let matrixCtx = null;
@@ -1927,9 +2379,11 @@
             const isMobile = window.innerWidth <= 640;
 
            const themes = ['dracula', 'solarized', 'nord', 'paper'];
+           const portfolioCommands = ['about', 'projects', 'skills', 'contact', 'social'];
+           const quickActionCommands = ['about', 'projects', 'skills', 'contact', 'social', 'help'];
            const commands = [
-               'help', 'about', 'skills', 'projects', 'contact', 'theme',
-                'matrix', 'clear', 'history', 'whoami', 'date', 'echo', 'ls', 'sudo', 'neofetch', 'quote', 'cls', 'exit', 'banner', 'social'
+               'help', 'about', 'skills', 'projects', 'contact', 'social', 'theme',
+                'matrix', 'clear', 'history', 'whoami', 'date', 'echo', 'ls', 'cat', 'open', 'sudo', 'neofetch', 'quote', 'cls', 'exit', 'banner'
            ];
 
             const T = {
@@ -1938,6 +2392,16 @@
                     welcome: 'Welcome to Vibe Coder — the portfolio terminal of Amirreza Ahmadynezhad.',
                     hint: 'Type "help" for available commands.',
                     helpTitle: 'Available Commands:',
+                    helpPortfolioTitle: 'Portfolio Commands',
+                    helpUtilitiesTitle: 'Utility Commands',
+                    briefFocusLabel: 'Focus:',
+                    briefFeaturedLabel: 'Featured:',
+                    briefQuickActionsLabel: 'Quick Actions (click or type):',
+                    briefShowUtilities: 'Show utility commands',
+                    reconnectBtn: 'Reconnect session',
+                    reconnectedMsg: 'Session reconnected. Ready for commands.',
+                    fileUsage: 'Usage: cat <file> or open <file> — click a file below:',
+                    fileNotFound: 'No such file or directory',
                     helpCmd: 'Command',
                     helpDesc: 'Description',
                     helpItems: {
@@ -1946,6 +2410,7 @@
                         skills: 'Show skill proficiency bars',
                         projects: 'Show project cards',
                         contact: 'Contact information',
+                        social: 'Show social links',
                         'theme': 'Switch theme (dracula/solarized/nord/paper)',
                         matrix: 'Easter egg — Matrix rain',
                         clear: 'Clear the terminal screen',
@@ -1953,14 +2418,15 @@
                         whoami: 'Display current user',
                         date: 'Show current date and time',
                        echo: 'Echo text back',
-                       ls: 'List some files',
+                       ls: 'List virtual portfolio files',
+                       cat: 'Read a virtual file (e.g. cat README.md)',
+                       open: 'Open a virtual file (e.g. open projects.md)',
                         sudo: 'Try your luck...',
                         neofetch: 'System info display',
                         quote: 'Show a random programming quote',
                         cls: 'Clear the screen (alias for clear)',
-                        exit: 'Print goodbye message',
-                        banner: 'Re-print the ASCII logo',
-                        social: 'Show social links'
+                        exit: 'End the terminal session',
+                        banner: 'Re-print the ASCII logo'
                    },
                     aboutTitle: 'Profile — Amirreza Ahmadynezhad',
                     aboutRows: {
@@ -2050,9 +2516,18 @@
                    matrixStop: '[Press any key or tap to exit Matrix]',
                    focusHint: 'Type a command...',
                     socialTitle: 'Social Links:',
-                    exitMsg: 'Goodbye! Session ended. Refresh the page to reconnect.',
+                    exitMsg: 'Goodbye! Session ended. Click "Reconnect session" below to resume.',
                     bannerTitle: 'Vibe Coder Terminal',
                     copyToast: 'Copied! ✓',
+                    copyBtn: 'Copy',
+                    copyError: 'Clipboard access denied — select text to copy manually.',
+                    windowControls: {
+                        close: 'Close terminal',
+                        minimize: 'Minimize terminal',
+                        restore: 'Restore terminal',
+                        maximize: 'Maximize terminal',
+                        reopen: 'Reopen terminal'
+                    },
                     neofetchOS: 'VibeOS 24.04 LTS',
                     neofetchHost: 'Vibe Coder Terminal',
                     neofetchKernel: 'JavaScript ES2024',
@@ -2117,6 +2592,16 @@
                     welcome: 'به Vibe Coder خوش آمدید — ترمینال پورتفولیو امیررضا احمدی‌نژاد.',
                     hint: 'برای دیدن دستورات، "help" را تایپ کنید.',
                     helpTitle: 'دستورات موجود:',
+                    helpPortfolioTitle: 'دستورات پورتفولیو',
+                    helpUtilitiesTitle: 'ابزارها و دستورات کمکی',
+                    briefFocusLabel: 'تمرکز:',
+                    briefFeaturedLabel: 'پروژه‌های شاخص:',
+                    briefQuickActionsLabel: 'دسترسی سریع (کلیک یا تایپ کنید):',
+                    briefShowUtilities: 'نمایش دستورات کمکی',
+                    reconnectBtn: 'اتصال مجدد نشست',
+                    reconnectedMsg: 'نشست دوباره متصل شد. آماده دریافت دستور.',
+                    fileUsage: 'استفاده: cat <file> یا open <file> — روی یک فایل کلیک کنید:',
+                    fileNotFound: 'فایل یا پوشه یافت نشد',
                     helpCmd: 'دستور',
                     helpDesc: 'توضیح',
                     helpItems: {
@@ -2125,6 +2610,7 @@
                         skills: 'نمایش نوارهای مهارت',
                         projects: 'نمایش کارت‌های پروژه',
                         contact: 'اطلاعات تماس',
+                        social: 'نمایش لینک‌های اجتماعی',
                         'theme': 'تغییر تم (dracula/solarized/nord/paper)',
                         matrix: 'ایستر اگ — باران ماتریکس',
                         clear: 'پاک کردن صفحه ترمینال',
@@ -2132,14 +2618,15 @@
                         whoami: 'نمایش کاربر فعلی',
                         date: 'نمایش تاریخ و زمان',
                        echo: 'بازگرداندن متن',
-                       ls: 'نمایش چند فایل',
+                       ls: 'نمایش فایل‌های مجازی پورتفولیو',
+                       cat: 'خواندن فایل مجازی (مثلاً cat README.md)',
+                       open: 'باز کردن فایل مجازی (مثلاً open projects.md)',
                         sudo: 'شانس خود را امتحان کنید...',
                         neofetch: 'نمایش اطلاعات سیستم',
                         quote: 'نمایش یک نقل قول تصادفی برنامه‌نویسی',
                         cls: 'پاک کردن صفحه (معادل clear)',
-                        exit: 'نمایش پیام خروج',
-                        banner: 'چاپ مجدد لوگوی ASCII',
-                        social: 'نمایش لینک‌های اجتماعی'
+                        exit: 'پایان نشست ترمینال',
+                        banner: 'چاپ مجدد لوگوی ASCII'
                    },
                     aboutTitle: 'پروفایل — امیررضا احمدی‌نژاد',
                     aboutRows: {
@@ -2236,9 +2723,18 @@
                    echoResult: '',
                    dirLabel: '~',
                     socialTitle: 'لینک‌های اجتماعی:',
-                    exitMsg: 'خدانگهدار! نشست پایان یافت. برای اتصال مجدد صفحه را تازه کنید.',
+                    exitMsg: 'خدانگهدار! نشست پایان یافت. برای ادامه روی «اتصال مجدد نشست» کلیک کنید.',
                     bannerTitle: 'ترمینال Vibe Coder',
                     copyToast: 'کپی شد! ✓',
+                    copyBtn: 'کپی',
+                    copyError: 'دسترسی به کلیپ‌بورد رد شد — متن را به‌صورت دستی انتخاب و کپی کنید.',
+                    windowControls: {
+                        close: 'بستن ترمینال',
+                        minimize: 'کوچک کردن ترمینال',
+                        restore: 'بازگرداندن ترمینال',
+                        maximize: 'بزرگ‌نمایی ترمینال',
+                        reopen: 'باز کردن مجدد ترمینال'
+                    },
                     neofetchOS: 'VibeOS 24.04 LTS',
                     neofetchHost: 'Vibe Coder Terminal',
                     neofetchKernel: 'JavaScript ES2024',
@@ -2315,22 +2811,57 @@
                 return now.toLocaleTimeString(lang === 'fa' ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             }
 
-           function getPromptHTML() {
-               const dirLabel = t().dirLabel || '~';
+            function createEl(tag, options = {}, ...children) {
+                const node = document.createElement(tag);
+                if (options.className) node.className = options.className;
+                if (options.text !== undefined) node.textContent = options.text;
+                if (options.attrs) {
+                    for (const [attrKey, attrVal] of Object.entries(options.attrs)) {
+                        if (attrVal !== undefined && attrVal !== null) {
+                            node.setAttribute(attrKey, String(attrVal));
+                        }
+                    }
+                }
+                if (options.style) {
+                    Object.assign(node.style, options.style);
+                }
+                for (const child of children) {
+                    if (child === null || child === undefined || child === false) continue;
+                    if (typeof child === 'string' || typeof child === 'number') {
+                        node.appendChild(document.createTextNode(String(child)));
+                    } else {
+                        node.appendChild(child);
+                    }
+                }
+                return node;
+            }
+
+            function announceStatus(message) {
+                if (!srStatus) return;
+                srStatus.textContent = '';
+                requestAnimationFrame(() => {
+                    srStatus.textContent = message;
+                });
+            }
+
+            function createPromptFragment() {
+                const frag = document.createDocumentFragment();
+                const dirLabel = t().dirLabel || '~';
                 const user = lang === 'fa' ? 'امیررضا' : 'amirreza';
                 const host = lang === 'fa' ? 'وایب‌کدر' : 'vibe-coder';
-                return '<span class="prompt-user">' + user + '</span>' +
-                   '<span class="prompt-at">@</span>' +
-                    '<span class="prompt-dir">' + host + '</span>' +
-                   '<span class="prompt-dir"> ' + dirLabel + ' </span>' +
-                   '<span class="prompt-sym">❯</span>';
-           }
+                frag.appendChild(createEl('span', { className: 'prompt-user', text: user }));
+                frag.appendChild(createEl('span', { className: 'prompt-at', text: '@' }));
+                frag.appendChild(createEl('span', { className: 'prompt-dir', text: host + ' ' + dirLabel + ' ' }));
+                frag.appendChild(createEl('span', { className: 'prompt-sym', text: '❯' }));
+                return frag;
+            }
 
-           function updatePrompt() {
-               promptText.innerHTML = getPromptHTML();
-               input.placeholder = t().focusHint;
-               tapPill.textContent = t().tapToType;
-           }
+            function updatePrompt() {
+                promptText.textContent = '';
+                promptText.appendChild(createPromptFragment());
+                input.placeholder = t().focusHint;
+                tapPill.textContent = t().tapToType;
+            }
 
             function formatLogTime(date) {
                 return date.toLocaleTimeString(lang === 'fa' ? 'fa-IR' : 'en-US', {
@@ -2423,7 +2954,7 @@
                 article.appendChild(secShortcuts);
 
                 doc.appendChild(article);
-                panelNotes.innerHTML = '';
+                panelNotes.textContent = '';
                 panelNotes.appendChild(doc);
             }
 
@@ -2475,7 +3006,7 @@
                 }
 
                 doc.appendChild(list);
-                panelLog.innerHTML = '';
+                panelLog.textContent = '';
                 panelLog.appendChild(doc);
                 doc.scrollTop = doc.scrollHeight;
             }
@@ -2660,14 +3191,17 @@
 
             function renderConsultChips() {
                 const topics = t().modal.topics;
-                consultChips.innerHTML = '';
+                consultChips.replaceChildren();
                 topics.forEach((topic) => {
-                    const chip = document.createElement('button');
-                    chip.type = 'button';
-                    chip.className = 'consult-chip';
-                    chip.dataset.topic = topic.key;
-                    chip.setAttribute('aria-pressed', topic.key === selectedTopicKey ? 'true' : 'false');
-                    chip.textContent = topic.label;
+                    const chip = createEl('button', {
+                        className: 'consult-chip',
+                        text: topic.label,
+                        attrs: {
+                            type: 'button',
+                            'data-topic': topic.key,
+                            'aria-pressed': topic.key === selectedTopicKey ? 'true' : 'false'
+                        }
+                    });
                     chip.addEventListener('click', () => {
                         selectedTopicKey = topic.key;
                         consultChips.querySelectorAll('.consult-chip').forEach(btn => {
@@ -2683,7 +3217,6 @@
                 const d = t();
                 const m = d.modal;
                 ctaLabel.textContent = d.ctaLabel;
-                ctaTooltip.textContent = d.ctaTooltip;
                 ctaBtn.title = d.ctaTooltip;
                 ctaBtn.setAttribute('aria-label', d.ctaLabel);
 
@@ -2755,16 +3288,16 @@
                 if (options.topicKey) {
                     selectedTopicKey = options.topicKey;
                 }
-                if (typeof options.note === 'string') {
-                    consultNote.value = options.note;
-                }
+                consultNote.value = typeof options.note === 'string' ? options.note : '';
                 consultStatus.textContent = '';
                 updateCTAAndModalCopy();
                 consultBackdrop.hidden = false;
-                requestAnimationFrame(() => {
-                    consultBackdrop.classList.add('open');
-                });
                 modalOpen = true;
+                requestAnimationFrame(() => {
+                    if (modalOpen) {
+                        consultBackdrop.classList.add('open');
+                    }
+                });
                 consultCloseBtn.focus();
             }
 
@@ -2790,8 +3323,12 @@
                 };
                 $$('.dock-icon').forEach(btn => {
                     const cmd = btn.getAttribute('data-command');
-                    const tooltip = btn.querySelector('.dock-tooltip');
-                    if (tooltip && map[cmd]) tooltip.textContent = map[cmd];
+                    const labelEl = btn.querySelector('.dock-label');
+                    if (map[cmd]) {
+                        if (labelEl) labelEl.textContent = map[cmd];
+                        btn.title = map[cmd];
+                        btn.setAttribute('aria-label', map[cmd]);
+                    }
                 });
             }
 
@@ -2817,14 +3354,9 @@
                 div.className = 'cmd-history-line';
                 div.style.direction = 'ltr';
                 div.style.textAlign = 'left';
-                const promptSpan = document.createElement('span');
-                promptSpan.className = 'prompt-part';
-                promptSpan.innerHTML = getPromptHTML();
-                promptSpan.style.marginRight = '6px';
-                const cmdSpan = document.createElement('span');
-                cmdSpan.className = 'prompt-part';
-                cmdSpan.style.color = 'var(--fg)';
-                cmdSpan.textContent = cmdText;
+                const promptSpan = createEl('span', { className: 'prompt-part', style: { marginRight: '6px' } });
+                promptSpan.appendChild(createPromptFragment());
+                const cmdSpan = createEl('span', { className: 'prompt-part', text: cmdText, style: { color: 'var(--fg)' } });
                 div.appendChild(promptSpan);
                 div.appendChild(cmdSpan);
                 output.appendChild(div);
@@ -2897,28 +3429,155 @@
                 typeNext();
             }
 
-           function afterBoot() {
-               if (booted) return;
-               booted = true;
-               const loginLine = addLine(t().lastLogin, 'dim');
-               loginLine.dataset.bootRole = 'login';
-               const welcomeLine = addLine(t().welcome, 'success');
-               welcomeLine.dataset.bootRole = 'welcome';
-               const hintLine = addLine(t().hint, 'dim');
-               hintLine.dataset.bootRole = 'hint';
-               addLine('', '');
-               scrollToBottom();
-               input.focus();
-           }
+            function createClickableHelpItem(cmdName, desc) {
+                const item = document.createElement('div');
+                item.className = 'help-item clickable';
+                item.setAttribute('role', 'button');
+                item.setAttribute('tabindex', '0');
+                item.setAttribute('data-cmd', cmdName);
+                item.appendChild(createEl('span', { className: 'help-cmd', text: cmdName }));
+                item.appendChild(createEl('span', { className: 'help-desc', text: desc }));
+                const execute = () => {
+                    if (sessionEnded) return;
+                    runCommand(cmdName);
+                    input.focus();
+                };
+                item.addEventListener('click', execute);
+                item.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        execute();
+                    }
+                });
+                return item;
+            }
+
+            function buildFirstRunBriefElement() {
+                const tr = t();
+                const rows = tr.aboutRows;
+                const nameVal = lang === 'fa' ? rows['نام'] : rows['Name'];
+                const roleVal = lang === 'fa' ? rows['نقش'] : rows['Role'];
+                const focusVal = lang === 'fa' ? rows['تمرکز'] : rows['Focus'];
+                const locVal = lang === 'fa' ? rows['موقعیت'] : rows['Location'];
+                const featuredText = tr.projects
+                    .slice(0, 3)
+                    .map(p => p.title + (p.status ? ' (' + p.status + ')' : ''))
+                    .join(' · ');
+
+                const brief = document.createElement('div');
+                brief.className = 'welcome-brief';
+                brief.setAttribute('data-welcome-brief', 'true');
+                brief.dir = lang === 'fa' ? 'rtl' : 'ltr';
+                brief.style.direction = lang === 'fa' ? 'rtl' : 'ltr';
+                brief.style.textAlign = lang === 'fa' ? 'right' : 'left';
+
+                const card = document.createElement('div');
+                card.className = 'brief-card';
+
+                const title = document.createElement('div');
+                title.className = 'brief-title';
+                title.textContent = nameVal + ' — ' + roleVal;
+                card.appendChild(title);
+
+                const focusLine = createEl(
+                    'div',
+                    { className: 'brief-meta' },
+                    createEl('span', { className: 'brief-meta-label', text: tr.briefFocusLabel }),
+                    ' ' + focusVal + ' · ' + locVal
+                );
+                card.appendChild(focusLine);
+
+                const featuredLine = createEl(
+                    'div',
+                    { className: 'brief-meta' },
+                    createEl('span', { className: 'brief-meta-label', text: tr.briefFeaturedLabel }),
+                    ' ' + featuredText
+                );
+                card.appendChild(featuredLine);
+
+                brief.appendChild(card);
+
+                const qaWrap = document.createElement('div');
+                const qaLabel = document.createElement('div');
+                qaLabel.className = 'brief-section-label';
+                qaLabel.textContent = tr.briefQuickActionsLabel;
+                qaWrap.appendChild(qaLabel);
+
+                const qaRow = document.createElement('div');
+                qaRow.className = 'quick-actions-row';
+                quickActionCommands.forEach(cmdName => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'quick-action-chip';
+                    btn.setAttribute('data-cmd', cmdName);
+                    btn.textContent = cmdName;
+                    btn.addEventListener('click', () => {
+                        if (sessionEnded) return;
+                        runCommand(cmdName);
+                        input.focus();
+                    });
+                    qaRow.appendChild(btn);
+                });
+                qaWrap.appendChild(qaRow);
+                brief.appendChild(qaWrap);
+
+                const cmdPreviewWrap = document.createElement('div');
+                const cmdPreviewLabel = document.createElement('div');
+                cmdPreviewLabel.className = 'brief-section-label';
+                cmdPreviewLabel.textContent = tr.helpPortfolioTitle;
+                cmdPreviewWrap.appendChild(cmdPreviewLabel);
+
+                const previewGrid = document.createElement('div');
+                previewGrid.className = 'help-grid';
+                previewGrid.style.direction = lang === 'fa' ? 'rtl' : 'ltr';
+                ['projects', 'skills', 'about', 'contact'].forEach(cmdName => {
+                    if (tr.helpItems[cmdName]) {
+                        previewGrid.appendChild(createClickableHelpItem(cmdName, tr.helpItems[cmdName]));
+                    }
+                });
+                cmdPreviewWrap.appendChild(previewGrid);
+
+                const utilBtn = document.createElement('button');
+                utilBtn.type = 'button';
+                utilBtn.className = 'brief-utilities-btn';
+                const utilCount = Object.keys(tr.helpItems).filter(k => !portfolioCommands.includes(k)).length;
+                utilBtn.textContent = lang === 'en'
+                    ? 'Show ' + utilCount + ' utility commands'
+                    : tr.briefShowUtilities + ' (' + utilCount + ')';
+                utilBtn.addEventListener('click', () => {
+                    if (sessionEnded) return;
+                    runCommand('help');
+                    input.focus();
+                });
+                cmdPreviewWrap.appendChild(utilBtn);
+                brief.appendChild(cmdPreviewWrap);
+
+                return brief;
+            }
+
+            function afterBoot() {
+                if (booted) return;
+                booted = true;
+                const loginLine = addLine(t().lastLogin, 'dim');
+                loginLine.dataset.bootRole = 'login';
+                const welcomeLine = addLine(t().welcome, 'success');
+                welcomeLine.dataset.bootRole = 'welcome';
+                const hintLine = addLine(t().hint, 'dim');
+                hintLine.dataset.bootRole = 'hint';
+                output.appendChild(buildFirstRunBriefElement());
+                scrollToBottom();
+                input.focus();
+            }
 
             function clearOutput() {
-                output.innerHTML = '';
+                output.textContent = '';
                 if (booted) {
                     afterBoot();
                 }
             }
 
             function runCommand(cmdText) {
+                if (sessionEnded) return;
                 const trimmed = cmdText.trim();
                 if (!trimmed) return;
                 addCommandLine(trimmed);
@@ -2969,6 +3628,10 @@
                     case 'ls':
                         cmdLs();
                         break;
+                    case 'cat':
+                    case 'open':
+                        cmdOpenFile(args, cmd);
+                        break;
                    case 'sudo':
                        cmdSudo();
                        break;
@@ -2999,210 +3662,337 @@
 
             function cmdHelp() {
                 const items = t().helpItems;
-                const grid = document.createElement('div');
-                grid.className = 'help-grid';
-                grid.style.direction = lang === 'fa' ? 'rtl' : 'ltr';
-                for (const [cmdName, desc] of Object.entries(items)) {
-                    const item = document.createElement('div');
-                    item.className = 'help-item';
-                    item.innerHTML = '<span class="help-cmd">' + cmdName + '</span><span class="help-desc">' + desc +
-                        '</span>';
-                    grid.appendChild(item);
-                }
+                const dir = lang === 'fa' ? 'rtl' : 'ltr';
                 addLine(t().helpTitle, 'accent');
-                output.appendChild(grid);
+
+                const portfolioHeading = document.createElement('div');
+                portfolioHeading.className = 'help-section-title';
+                portfolioHeading.style.direction = dir;
+                portfolioHeading.style.textAlign = lang === 'fa' ? 'right' : 'left';
+                portfolioHeading.textContent = t().helpPortfolioTitle;
+                output.appendChild(portfolioHeading);
+
+                const portfolioGrid = document.createElement('div');
+                portfolioGrid.className = 'help-grid';
+                portfolioGrid.style.direction = dir;
+                portfolioCommands.forEach(cmdName => {
+                    if (items[cmdName]) {
+                        portfolioGrid.appendChild(createClickableHelpItem(cmdName, items[cmdName]));
+                    }
+                });
+                output.appendChild(portfolioGrid);
+
+                const utilHeading = document.createElement('div');
+                utilHeading.className = 'help-section-title';
+                utilHeading.style.direction = dir;
+                utilHeading.style.textAlign = lang === 'fa' ? 'right' : 'left';
+                utilHeading.textContent = t().helpUtilitiesTitle;
+                output.appendChild(utilHeading);
+
+                const utilGrid = document.createElement('div');
+                utilGrid.className = 'help-grid';
+                utilGrid.style.direction = dir;
+                for (const [cmdName, desc] of Object.entries(items)) {
+                    if (!portfolioCommands.includes(cmdName)) {
+                        utilGrid.appendChild(createClickableHelpItem(cmdName, desc));
+                    }
+                }
+                output.appendChild(utilGrid);
                 scrollToBottom();
             }
 
-           function cmdAbout() {
-               const rows = t().aboutRows;
-               const table = document.createElement('div');
-               table.className = 'about-table';
-               table.style.direction = lang === 'fa' ? 'rtl' : 'ltr';
-               for (const [k, v] of Object.entries(rows)) {
-                   const row = document.createElement('div');
-                   row.className = 'about-row';
-                    let badgeHTML = '';
-                    const badgeKeywords = ['Architect', 'Product', 'AI', 'Agentic', 'معمار', 'محصول', 'مدیر'];
+            function cmdAbout() {
+                const rows = t().aboutRows;
+                const table = createEl('div', {
+                    className: 'about-table',
+                    style: { direction: lang === 'fa' ? 'rtl' : 'ltr' }
+                });
+                const badgeKeywords = ['Architect', 'Product', 'AI', 'Agentic', 'معمار', 'محصول', 'مدیر'];
+                for (const [k, v] of Object.entries(rows)) {
+                    const keySpan = createEl('span', { className: 'about-key' });
                     if (badgeKeywords.some(kw => v.includes(kw) || k.includes(kw))) {
-                        badgeHTML = ' <span class="status-badge active" style="font-size:8px;padding:1px 5px;">★</span>';
+                        keySpan.appendChild(createEl('span', {
+                            className: 'status-badge active',
+                            text: '★',
+                            attrs: { 'aria-hidden': 'true' },
+                            style: { fontSize: '8px', padding: '1px 5px', marginInlineEnd: '4px' }
+                        }));
                     }
-                    row.innerHTML = '<span class="about-key">' + badgeHTML + k + '</span><span class="about-val">' + v + '</span>';
-                   table.appendChild(row);
-               }
-               addLine(t().aboutTitle, 'accent');
-               output.appendChild(table);
-               scrollToBottom();
-           }
+                    keySpan.appendChild(document.createTextNode(k));
+                    const row = createEl(
+                        'div',
+                        { className: 'about-row' },
+                        keySpan,
+                        createEl('span', { className: 'about-val', text: v })
+                    );
+                    table.appendChild(row);
+                }
+                addLine(t().aboutTitle, 'accent');
+                output.appendChild(table);
+                scrollToBottom();
+            }
 
-           function cmdSkills() {
-               const skillsData = t().skills;
-               addLine(t().skillsTitle, 'accent');
-               const container = document.createElement('div');
-               container.className = 'skills-grid';
-               container.style.direction = lang === 'fa' ? 'rtl' : 'ltr';
-               const grouped = {};
-               skillsData.forEach(s => {
-                   const cat = s.category || 'Other';
-                   if (!grouped[cat]) grouped[cat] = [];
-                   grouped[cat].push(s);
-               });
-               const entries = [];
-               Object.keys(grouped).forEach(cat => {
-                   const catHeader = document.createElement('div');
-                   catHeader.className = 'skill-category';
-                   catHeader.textContent = cat;
-                   container.appendChild(catHeader);
-                   grouped[cat].forEach((skill, i) => {
-                       const row = document.createElement('div');
-                       row.className = 'skill-bar-row';
-                       let tierClass = '';
-                       if (skill.pct >= 90) tierClass = 'tier-expert';
-                       else if (skill.pct >= 80) tierClass = 'tier-advanced';
-                       else tierClass = 'tier-proficient';
-                       const tierLabel = skill.pct >= 90 ? 'Expert' : skill.pct >= 80 ? 'Advanced' : 'Proficient';
-                      row.innerHTML = '<span class="skill-label">' + skill.label + '</span>' +
-                          '<span class="skill-bar-track" data-tooltip="' + skill.label + ' — ' + skill.pct + '% ' + tierLabel + '"><span class="skill-bar-fill ' + tierClass + '" style="--target-width:' +
-                           skill.pct + '%;"></span><span class="skill-pct">0%</span></span>';
-                      container.appendChild(row);
-                       const fillEl = row.querySelector('.skill-bar-fill');
-                       const pctEl = row.querySelector('.skill-pct');
-                       if (prefersReducedMotion) {
-                           fillEl.classList.add('animated');
-                           pctEl.textContent = skill.pct + '%';
-                       } else {
-                           entries.push({
-                               fillEl,
-                               pctEl,
-                               target: skill.pct,
-                               delay: 40 + i * 50,
-                               started: false,
-                               lastText: '0%'
-                           });
-                       }
-                   });
-               });
-               output.appendChild(container);
-               scrollToBottom();
-               if (!prefersReducedMotion && entries.length > 0) {
-                   const duration = 600;
-                   const startTime = performance.now();
-                   const tick = (now) => {
-                       if (!container.isConnected) return;
-                       let allDone = true;
-                       for (let j = 0; j < entries.length; j++) {
-                           const entry = entries[j];
-                           const elapsed = now - startTime - entry.delay;
-                           if (elapsed < 0) {
-                               allDone = false;
-                               continue;
-                           }
-                           if (!entry.started) {
-                               entry.started = true;
-                               entry.fillEl.classList.add('animated');
-                           }
-                           const progress = Math.min(elapsed / duration, 1);
-                           const eased = 1 - Math.pow(1 - progress, 3);
-                           const text = Math.round(entry.target * eased) + '%';
-                           if (text !== entry.lastText) {
-                               entry.lastText = text;
-                               entry.pctEl.textContent = text;
-                           }
-                           if (progress < 1) allDone = false;
-                       }
-                       if (!allDone) requestAnimationFrame(tick);
-                   };
-                   requestAnimationFrame(tick);
-               }
-           }
-
-           function cmdProjects() {
-               const projects = t().projects;
-               addLine(t().projectsTitle, 'accent');
-               const container = document.createElement('div');
-               container.className = 'projects-container';
-               container.style.direction = lang === 'fa' ? 'rtl' : 'ltr';
-               projects.forEach((proj) => {
-                   const card = document.createElement('div');
-                   card.className = 'project-card';
-                   let tagsHTML = '';
-                   proj.tags.forEach(tag => {
-                       tagsHTML += '<span class="tag-pill">' + tag + '</span>';
-                   });
-                   let statusHTML = '';
-                   if (proj.status) {
-                       const statusLower = proj.status.toLowerCase();
-                       statusHTML = ' <span class="status-badge ' + statusLower + '">' + proj.status + '</span>';
-                   }
-                   const hasSpecificUrl = Boolean(proj.url && proj.url !== 'https://github.com/amirreza4710');
-                   const titleHTML = hasSpecificUrl
-                       ? '<a href="' + proj.url + '" target="_blank" rel="noopener noreferrer">' + proj.title + '</a>'
-                       : proj.title;
-                   card.innerHTML = '<div class="project-header"><div class="project-title">' + titleHTML + '</div>' + statusHTML + '</div>' +
-                       '<div class="project-desc">' + proj.desc + '</div>' +
-                       '<div class="project-footer"><div class="project-tags">' + tagsHTML + '</div></div>';
-                   const footer = card.querySelector('.project-footer');
-                   if (hasSpecificUrl) {
-                       const link = document.createElement('a');
-                       link.className = 'project-action-link';
-                       link.href = proj.url;
-                       link.target = '_blank';
-                       link.rel = 'noopener noreferrer';
-                       link.textContent = proj.actionLabel || (lang === 'fa' ? 'مشاهده پروژه ↗' : 'View Project ↗');
-                       footer.appendChild(link);
-                   } else {
-                       const btn = document.createElement('button');
-                       btn.type = 'button';
-                       btn.className = 'project-action-btn';
-                       btn.dataset.project = proj.title;
-                       btn.textContent = proj.actionLabel || (lang === 'fa' ? 'درخواست اطلاعات ←' : 'Inquire →');
-                       btn.addEventListener('click', () => {
-                           openConsultModal({
-                               triggerEl: btn,
-                               topicKey: proj.topicKey || 'ai_agents',
-                               note: proj.inquiryNote || '',
-                           });
-                       });
-                       footer.appendChild(btn);
-                   }
-                   container.appendChild(card);
-               });
-               output.appendChild(container);
-               scrollToBottom();
-           }
-
-           function cmdContact() {
-               const rows = t().contactRows;
-               const table = document.createElement('div');
-               table.className = 'about-table';
-               table.style.direction = lang === 'fa' ? 'rtl' : 'ltr';
-               for (const [k, v] of Object.entries(rows)) {
-                   const row = document.createElement('div');
-                   row.className = 'about-row';
-                    let valHTML;
-                    if (v.startsWith('http')) {
-                        valHTML = '<span class="about-val"><a href="' + v + '" target="_blank" rel="noopener" style="color:var(--dir);">' + v + '</a></span>';
-                    } else if (v.includes('@')) {
-                        valHTML = '<span class="about-val"><a href="mailto:' + v + '" style="color:var(--dir);">' + v + '</a></span>';
-                    } else if (v.includes('+')) {
-                        valHTML = '<span class="about-val"><a href="tel:' + v.replace(/\s/g, '') + '" style="color:var(--dir);">' + v + '</a></span>';
-                    } else {
-                        valHTML = '<span class="about-val">' + v + '</span>';
-                    }
-                   row.innerHTML = '<span class="about-key">' + k + '</span>' + valHTML;
-                    row.style.cursor = 'pointer';
-                    row.title = lang === 'en' ? 'Click to copy' : 'کلیک برای کپی';
-                    row.addEventListener('click', () => {
-                        navigator.clipboard.writeText(v).then(() => {
-                            addLine('✅ ' + t().copyToast + ' ' + k + ': ' + v, 'toast');
-                        }).catch(() => {});
+            function cmdSkills() {
+                const skillsData = t().skills;
+                addLine(t().skillsTitle, 'accent');
+                const container = createEl('div', {
+                    className: 'skills-grid',
+                    style: { direction: lang === 'fa' ? 'rtl' : 'ltr' }
+                });
+                const grouped = {};
+                skillsData.forEach(s => {
+                    const cat = s.category || 'Other';
+                    if (!grouped[cat]) grouped[cat] = [];
+                    grouped[cat].push(s);
+                });
+                const entries = [];
+                Object.keys(grouped).forEach(cat => {
+                    container.appendChild(createEl('div', { className: 'skill-category', text: cat }));
+                    grouped[cat].forEach((skill, i) => {
+                        let tierClass = '';
+                        if (skill.pct >= 90) tierClass = 'tier-expert';
+                        else if (skill.pct >= 80) tierClass = 'tier-advanced';
+                        else tierClass = 'tier-proficient';
+                        const tierLabel = skill.pct >= 90 ? 'Expert' : skill.pct >= 80 ? 'Advanced' : 'Proficient';
+                        const fillEl = createEl('span', { className: 'skill-bar-fill ' + tierClass });
+                        fillEl.style.setProperty('--target-width', skill.pct + '%');
+                        const pctEl = createEl('span', { className: 'skill-pct', text: '0%' });
+                        const trackEl = createEl(
+                            'span',
+                            {
+                                className: 'skill-bar-track',
+                                attrs: { 'data-tooltip': skill.label + ' — ' + skill.pct + '% ' + tierLabel }
+                            },
+                            fillEl,
+                            pctEl
+                        );
+                        const row = createEl(
+                            'div',
+                            { className: 'skill-bar-row' },
+                            createEl('span', { className: 'skill-label', text: skill.label }),
+                            trackEl
+                        );
+                        container.appendChild(row);
+                        if (prefersReducedMotion) {
+                            fillEl.classList.add('animated');
+                            pctEl.textContent = skill.pct + '%';
+                        } else {
+                            entries.push({
+                                fillEl,
+                                pctEl,
+                                target: skill.pct,
+                                delay: 40 + i * 50,
+                                started: false,
+                                lastText: '0%'
+                            });
+                        }
                     });
-                   table.appendChild(row);
-               }
-               addLine(t().contactTitle, 'accent');
-               output.appendChild(table);
-               scrollToBottom();
-           }
+                });
+                output.appendChild(container);
+                scrollToBottom();
+                if (!prefersReducedMotion && entries.length > 0) {
+                    const duration = 600;
+                    const startTime = performance.now();
+                    const tick = (now) => {
+                        if (!container.isConnected) return;
+                        let allDone = true;
+                        for (let j = 0; j < entries.length; j++) {
+                            const entry = entries[j];
+                            const elapsed = now - startTime - entry.delay;
+                            if (elapsed < 0) {
+                                allDone = false;
+                                continue;
+                            }
+                            if (!entry.started) {
+                                entry.started = true;
+                                entry.fillEl.classList.add('animated');
+                            }
+                            const progress = Math.min(elapsed / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            const text = Math.round(entry.target * eased) + '%';
+                            if (text !== entry.lastText) {
+                                entry.lastText = text;
+                                entry.pctEl.textContent = text;
+                            }
+                            if (progress < 1) allDone = false;
+                        }
+                        if (!allDone) requestAnimationFrame(tick);
+                    };
+                    requestAnimationFrame(tick);
+                }
+            }
+
+            function cmdProjects() {
+                const projects = t().projects;
+                addLine(t().projectsTitle, 'accent');
+                const container = createEl('div', {
+                    className: 'projects-container',
+                    style: { direction: lang === 'fa' ? 'rtl' : 'ltr' }
+                });
+                projects.forEach((proj) => {
+                    const hasSpecificUrl = Boolean(proj.url && proj.url !== 'https://github.com/amirreza4710');
+                    const titleEl = createEl('div', { className: 'project-title' });
+                    if (hasSpecificUrl) {
+                        const labelSuffix = proj.urlLabel ? ' (' + proj.urlLabel + ')' : '';
+                        const link = createEl(
+                            'a',
+                            {
+                                attrs: {
+                                    href: proj.url,
+                                    target: '_blank',
+                                    rel: 'noopener noreferrer',
+                                    title: proj.title + labelSuffix,
+                                    'aria-label': proj.title + labelSuffix
+                                }
+                            },
+                            createEl('span', { text: proj.title }),
+                            createEl('span', {
+                                className: 'external-link-icon',
+                                text: '↗',
+                                attrs: { 'aria-hidden': 'true' }
+                            })
+                        );
+                        titleEl.appendChild(link);
+                    } else {
+                        titleEl.textContent = proj.title;
+                    }
+
+                    const headerEl = createEl('div', { className: 'project-header' }, titleEl);
+                    if (proj.status) {
+                        headerEl.appendChild(createEl('span', {
+                            className: 'status-badge ' + proj.status.toLowerCase(),
+                            text: proj.status
+                        }));
+                    }
+
+                    const tagsEl = createEl('div', { className: 'project-tags' });
+                    proj.tags.forEach(tag => {
+                        tagsEl.appendChild(createEl('span', { className: 'tag-pill', text: tag }));
+                    });
+
+                    let actionEl;
+                    if (hasSpecificUrl) {
+                        actionEl = createEl('a', {
+                            className: 'project-action-link',
+                            text: proj.actionLabel || (lang === 'fa' ? 'مشاهده پروژه ↗' : 'View Project ↗'),
+                            attrs: {
+                                href: proj.url,
+                                target: '_blank',
+                                rel: 'noopener noreferrer'
+                            }
+                        });
+                    } else {
+                        actionEl = createEl('button', {
+                            className: 'project-action-btn',
+                            text: proj.actionLabel || (lang === 'fa' ? 'درخواست اطلاعات ←' : 'Inquire →'),
+                            attrs: {
+                                type: 'button',
+                                'data-project': proj.title
+                            }
+                        });
+                        actionEl.addEventListener('click', () => {
+                            openConsultModal({
+                                triggerEl: actionEl,
+                                topicKey: proj.topicKey || 'ai_agents',
+                                note: proj.inquiryNote || '',
+                            });
+                        });
+                    }
+
+                    const footerEl = createEl('div', { className: 'project-footer' }, tagsEl, actionEl);
+                    const card = createEl(
+                        'div',
+                        { className: 'project-card' },
+                        headerEl,
+                        createEl('div', { className: 'project-desc', text: proj.desc }),
+                        footerEl
+                    );
+                    container.appendChild(card);
+                });
+                output.appendChild(container);
+                scrollToBottom();
+            }
+
+            function cmdContact() {
+                const rows = t().contactRows;
+                const dir = lang === 'fa' ? 'rtl' : 'ltr';
+                const table = createEl('div', {
+                    className: 'contact-table',
+                    style: { direction: dir }
+                });
+                const statusEl = createEl('div', {
+                    className: 'contact-status',
+                    attrs: { role: 'status', 'aria-live': 'polite' },
+                    style: { direction: dir, textAlign: lang === 'fa' ? 'right' : 'left' }
+                });
+
+                for (const [k, v] of Object.entries(rows)) {
+                    const valEl = createEl('span', { className: 'about-val' });
+                    if (v.startsWith('http')) {
+                        valEl.appendChild(createEl('a', {
+                            className: 'contact-link',
+                            text: v,
+                            attrs: { href: v, target: '_blank', rel: 'noopener noreferrer' }
+                        }));
+                    } else if (v.includes('@')) {
+                        valEl.appendChild(createEl('a', {
+                            className: 'contact-link',
+                            text: v,
+                            attrs: { href: 'mailto:' + v }
+                        }));
+                    } else if (v.includes('+')) {
+                        valEl.appendChild(createEl('a', {
+                            className: 'contact-link',
+                            text: v,
+                            attrs: { href: 'tel:' + v.replace(/\s/g, '') }
+                        }));
+                    } else {
+                        valEl.textContent = v;
+                    }
+
+                    const copyBtn = createEl('button', {
+                        className: 'contact-copy-btn',
+                        text: t().copyBtn,
+                        attrs: {
+                            type: 'button',
+                            'aria-label': t().copyBtn + ' ' + k
+                        }
+                    });
+                    copyBtn.addEventListener('click', () => {
+                        const showError = () => {
+                            const errMsg = '! ' + t().copyError;
+                            statusEl.className = 'contact-status error';
+                            statusEl.textContent = errMsg;
+                            announceStatus(t().copyError);
+                            scrollToBottom();
+                        };
+                        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+                            showError();
+                            return;
+                        }
+                        navigator.clipboard.writeText(v).then(() => {
+                            const okMsg = '✓ ' + t().copyToast + ' ' + k + ': ' + v;
+                            statusEl.className = 'contact-status success';
+                            statusEl.textContent = okMsg;
+                            announceStatus(t().copyToast + ' ' + k);
+                            scrollToBottom();
+                        }).catch(showError);
+                    });
+
+                    const mainEl = createEl(
+                        'div',
+                        { className: 'contact-row-main' },
+                        createEl('span', { className: 'about-key', text: k }),
+                        valEl
+                    );
+                    const row = createEl('div', { className: 'contact-row' }, mainEl, copyBtn);
+                    table.appendChild(row);
+                }
+                addLine(t().contactTitle, 'accent');
+                output.appendChild(table);
+                output.appendChild(statusEl);
+                scrollToBottom();
+            }
 
             function cmdTheme(args) {
                 if (!args.length || args[0] === 'list' || args[0] === 'ls') {
@@ -3304,13 +4094,18 @@
                     return;
                 }
                 addLine(t().historyTitle, 'accent');
-                const list = document.createElement('div');
-                list.className = 'history-list';
-                list.style.direction = 'ltr';
-                list.style.textAlign = 'left';
+                const list = createEl('div', {
+                    className: 'history-list',
+                    style: { direction: 'ltr', textAlign: 'left' }
+                });
                 history.forEach((h, i) => {
-                    const item = document.createElement('div');
-                    item.innerHTML = '<span class="history-num">' + (i + 1) + '.</span> ' + h;
+                    const item = createEl(
+                        'div',
+                        {},
+                        createEl('span', { className: 'history-num', text: (i + 1) + '.' }),
+                        ' ',
+                        h
+                    );
                     list.appendChild(item);
                 });
                 output.appendChild(list);
@@ -3333,9 +4128,110 @@
 
             function cmdLs() {
                 const files = t().lsFiles;
+                const grid = document.createElement('div');
+                grid.className = 'ls-grid';
+                grid.style.direction = 'ltr';
                 files.forEach(f => {
-                    addLine(f, f.includes('.') ? '' : 'accent');
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.className = 'ls-item' + (f.endsWith('/') ? ' is-dir' : '');
+                    item.setAttribute('data-file', f);
+                    item.textContent = f;
+                    item.addEventListener('click', () => {
+                        if (sessionEnded) return;
+                        runCommand('open ' + f);
+                        input.focus();
+                    });
+                    grid.appendChild(item);
                 });
+                output.appendChild(grid);
+                scrollToBottom();
+            }
+
+            function cmdOpenFile(args, cmdName) {
+                if (!args.length) {
+                    addLine(t().fileUsage, 'dim');
+                    cmdLs();
+                    return;
+                }
+                const rawTarget = args[0];
+                const normalized = rawTarget.replace(/^\.\//, '').toLowerCase();
+                const files = t().lsFiles;
+                const matched = files.find(f => f.toLowerCase() === normalized || f.replace(/\/$/, '').toLowerCase() === normalized);
+                if (!matched) {
+                    addLine(cmdName + ': ' + rawTarget + ': ' + t().fileNotFound, 'error');
+                    return;
+                }
+
+                const key = matched.toLowerCase();
+                if (key === 'readme.md') {
+                    addLine('--- README.md ---', 'accent');
+                    cmdAbout();
+                    return;
+                }
+                if (key === 'projects.md') {
+                    addLine('--- projects.md ---', 'accent');
+                    cmdProjects();
+                    return;
+                }
+                if (key === 'skills.json') {
+                    addLine('--- skills.json ---', 'accent');
+                    cmdSkills();
+                    return;
+                }
+                if (key === 'contact.txt') {
+                    addLine('--- contact.txt ---', 'accent');
+                    cmdContact();
+                    return;
+                }
+
+                const pre = document.createElement('pre');
+                pre.className = 'file-preview-block';
+                if (key === 'portfolio.js') {
+                    addLine('--- portfolio.js ---', 'accent');
+                    pre.textContent = [
+                        '// Vibe Coder — Single-file Zero-Dependency Portfolio Terminal',
+                        'export const portfolio = {',
+                        '  owner: "Amirreza Ahmadynezhad",',
+                        '  role: "AI Agentic System Architect",',
+                        '  languages: ["en", "fa"],',
+                        '  themes: ["dracula", "solarized", "nord", "paper"],',
+                        '  featured: ["Tidewater", "Lantern", "Fieldnotes"]',
+                        '};'
+                    ].join('\n');
+                } else if (key === 'vibe-coder.yaml') {
+                    addLine('--- vibe-coder.yaml ---', 'accent');
+                    pre.textContent = [
+                        'name: Amirreza Ahmadynezhad',
+                        'role: AI Agentic System Architect',
+                        'location: Mashhad, Iran',
+                        'focus:',
+                        '  - Agentic AI',
+                        '  - Multi-Agent Systems',
+                        '  - Workflow Automation',
+                        'themes: [dracula, solarized, nord, paper]',
+                        'languages: [en, fa]'
+                    ].join('\n');
+                } else if (key === '.env') {
+                    addLine('--- .env ---', 'accent');
+                    pre.textContent = [
+                        'APP_ENV=production',
+                        'AI_AGENTS=enabled',
+                        'MULTI_AGENT_ORCHESTRATION=true',
+                        'COFFEE_LEVEL=99%',
+                        'SECRET_KEY=nice-try-nothing-to-leak-here'
+                    ].join('\n');
+                } else if (key === 'src/') {
+                    addLine('--- src/ ---', 'accent');
+                    pre.textContent = [
+                        'src/',
+                        '├── index.html       (single-file terminal portfolio)',
+                        '├── styles/          (dracula, solarized, nord, paper)',
+                        '└── commands/        (about, projects, skills, contact, social)'
+                    ].join('\n');
+                }
+                output.appendChild(pre);
+                scrollToBottom();
             }
 
            function cmdSudo() {
@@ -3385,8 +4281,13 @@
                    ['Memory', t().neofetchMemory],
                ];
                infoRows.forEach(([label, val]) => {
-                   const line = document.createElement('div');
-                   line.innerHTML = '<span style="color:var(--accent);font-weight:600;">' + label + '</span>: <span style="color:var(--fg-dim);">' + val + '</span>';
+                   const line = createEl(
+                       'div',
+                       {},
+                       createEl('span', { text: label, style: { color: 'var(--accent)', fontWeight: '600' } }),
+                       ': ',
+                       createEl('span', { text: val, style: { color: 'var(--fg-dim)' } })
+                   );
                    info.appendChild(line);
                });
                const colors = ['var(--user)', 'var(--dir)', 'var(--prompt-sym)', 'var(--accent)', 'var(--matrix-green)', 'var(--error)', 'var(--success)', 'var(--accent)'];
@@ -3416,7 +4317,37 @@
             }
 
             function cmdExit() {
-               addLine('👋 ' + t().exitMsg, 'dim');
+                sessionEnded = true;
+                input.disabled = true;
+                input.value = '';
+                input.blur();
+                inputLine.classList.add('session-ended');
+                tapPill.classList.remove('visible');
+                addLine('👋 ' + t().exitMsg, 'dim');
+
+                const wrap = document.createElement('div');
+                wrap.className = 'output-line';
+                if (lang === 'fa') {
+                    wrap.style.direction = 'rtl';
+                    wrap.style.textAlign = 'right';
+                }
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'reconnect-btn';
+                btn.textContent = '↻ ' + t().reconnectBtn;
+                btn.addEventListener('click', () => {
+                    if (!sessionEnded) return;
+                    sessionEnded = false;
+                    input.disabled = false;
+                    inputLine.classList.remove('session-ended');
+                    btn.disabled = true;
+                    addLine('✓ ' + t().reconnectedMsg, 'success');
+                    scrollToBottom();
+                    input.focus();
+                });
+                wrap.appendChild(btn);
+                output.appendChild(wrap);
+                scrollToBottom();
             }
 
             function cmdBanner() {
@@ -3433,22 +4364,30 @@
 
             function cmdSocial() {
                const rows = t().contactRows;
-               addLine(t().socialTitle, 'accent');
-               const grid = document.createElement('div');
-               grid.className = 'help-grid';
-               const isRtl = lang === 'fa';
-               grid.style.direction = isRtl ? 'rtl' : 'ltr';
-               grid.style.textAlign = isRtl ? 'right' : 'left';
-               for (const [k, v] of Object.entries(rows)) {
-                   if (v.startsWith('http') || v.includes('@')) {
-                       const item = document.createElement('div');
-                       item.className = 'help-item';
-                       let href = v;
-                       if (v.includes('@')) href = 'mailto:' + v;
-                       item.innerHTML = '<span class="help-cmd">' + k + '</span><span class="help-desc"><a href="' + href + '" target="_blank" rel="noopener" dir="ltr" style="color:var(--dir);">' + v + '</a></span>';
-                       grid.appendChild(item);
-                   }
-               }
+                addLine(t().socialTitle, 'accent');
+                const isRtl = lang === 'fa';
+                const grid = createEl('div', {
+                    className: 'help-grid',
+                    style: { direction: isRtl ? 'rtl' : 'ltr', textAlign: isRtl ? 'right' : 'left' }
+                });
+                for (const [k, v] of Object.entries(rows)) {
+                    if (v.startsWith('http') || v.includes('@')) {
+                        let href = v;
+                        if (v.includes('@') && !v.startsWith('http')) href = 'mailto:' + v;
+                        const link = createEl('a', {
+                            className: 'contact-link',
+                            text: v,
+                            attrs: { href: href, target: '_blank', rel: 'noopener noreferrer', dir: 'ltr' }
+                        });
+                        const item = createEl(
+                            'div',
+                            { className: 'help-item' },
+                            createEl('span', { className: 'help-cmd', text: k }),
+                            createEl('span', { className: 'help-desc' }, link)
+                        );
+                        grid.appendChild(item);
+                    }
+                }
                output.appendChild(grid);
                scrollToBottom();
             }
@@ -3475,52 +4414,89 @@
                         el.style.textAlign = align;
                     }
                 });
+                const existingBrief = output.querySelector('[data-welcome-brief="true"]');
+                if (existingBrief) {
+                    const freshBrief = buildFirstRunBriefElement();
+                    existingBrief.replaceWith(freshBrief);
+                }
                 updateDockTooltips();
             }
 
-           function handleTabCompletion() {
-               const val = input.value;
-               const parts = val.split(/\s+/);
-               const first = parts[0].toLowerCase();
-               if (!val.includes(' ')) {
-                   const matches = commands.filter(c => c.startsWith(first));
-                   if (matches.length === 1) {
-                       input.value = matches[0] + ' ';
-                   } else if (matches.length > 1) {
-                        const dropdown = document.createElement('div');
-                        dropdown.className = 'completion-dropdown';
-                        matches.forEach(m => {
-                            const chip = document.createElement('span');
-                            chip.className = 'completion-item';
-                            chip.textContent = m;
-                            dropdown.appendChild(chip);
-                        });
-                        output.appendChild(dropdown);
-                        scrollToBottom();
-                   }
-                   return;
-               }
-               if (first === 'theme' && parts.length === 2) {
-                   const partial = parts[1].toLowerCase();
-                   const matches = themes.filter(th => th.startsWith(partial));
-                   if (matches.length === 1) {
-                       input.value = 'theme ' + matches[0] + ' ';
-                   } else if (matches.length > 1) {
-                        const dropdown = document.createElement('div');
-                        dropdown.className = 'completion-dropdown';
-                        matches.forEach(m => {
-                            const chip = document.createElement('span');
-                            chip.className = 'completion-item';
-                            chip.textContent = m;
-                            dropdown.appendChild(chip);
-                        });
-                        output.appendChild(dropdown);
-                        scrollToBottom();
-                   }
-               }
-           }
+            function renderCompletionChips(matches, prefix) {
+                const dropdown = createEl('div', { className: 'completion-dropdown' });
+                matches.forEach(m => {
+                    const chip = createEl('button', {
+                        className: 'completion-item',
+                        text: m,
+                        attrs: { type: 'button' }
+                    });
+                    chip.addEventListener('click', () => {
+                        if (sessionEnded) return;
+                        const fullCmd = prefix ? (prefix + ' ' + m) : m;
+                        if (!prefix && (m === 'echo')) {
+                            input.value = m + ' ';
+                            input.focus();
+                        } else {
+                            input.value = '';
+                            runCommand(fullCmd);
+                            input.focus();
+                        }
+                    });
+                    dropdown.appendChild(chip);
+                });
+                output.appendChild(dropdown);
+                scrollToBottom();
+            }
+
+            function handleTabCompletion() {
+                if (sessionEnded) return false;
+                const val = input.value;
+                if (!val.trim()) return false;
+                const parts = val.split(/\s+/);
+                const first = parts[0].toLowerCase();
+                if (!val.includes(' ')) {
+                    const matches = commands.filter(c => c.startsWith(first));
+                    if (matches.length === 1) {
+                        input.value = matches[0] + ' ';
+                        return true;
+                    } else if (matches.length > 1) {
+                        renderCompletionChips(matches, '');
+                        return true;
+                    }
+                    return false;
+                }
+                if (first === 'theme' && parts.length === 2) {
+                    const partial = parts[1].toLowerCase();
+                    const matches = themes.filter(th => th.startsWith(partial));
+                    if (matches.length === 1) {
+                        input.value = 'theme ' + matches[0] + ' ';
+                        return true;
+                    } else if (matches.length > 1) {
+                        renderCompletionChips(matches, 'theme');
+                        return true;
+                    }
+                    return false;
+                }
+                if ((first === 'cat' || first === 'open') && parts.length === 2) {
+                    const partial = parts[1].toLowerCase();
+                    const matches = t().lsFiles.filter(f => f.toLowerCase().startsWith(partial));
+                    if (matches.length === 1) {
+                        input.value = first + ' ' + matches[0];
+                        return true;
+                    } else if (matches.length > 1) {
+                        renderCompletionChips(matches, first);
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
 
             input.addEventListener('keydown', (e) => {
+                if (sessionEnded) {
+                    e.preventDefault();
+                    return;
+                }
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     const val = input.value;
@@ -3548,12 +4524,28 @@
                         input.value = historyIndex < history.length ? history[historyIndex] : '';
                     }
                 } else if (e.key === 'Tab') {
-                    e.preventDefault();
                     if (matrixActive) {
+                        e.preventDefault();
                         stopMatrix(true);
                         return;
                     }
-                    handleTabCompletion();
+                    if (!e.shiftKey && input.value.trim().length > 0) {
+                        if (handleTabCompletion()) {
+                            e.preventDefault();
+                        }
+                    }
+                } else if (e.key === 'Escape') {
+                    if (matrixActive) {
+                        e.preventDefault();
+                        stopMatrix(true);
+                        return;
+                    }
+                    const nextControl = $('#dock .dock-icon');
+                    if (nextControl) {
+                        nextControl.focus();
+                    } else {
+                        input.blur();
+                    }
                } else if (e.key === 'l' && e.ctrlKey) {
                    e.preventDefault();
                    clearOutput();
@@ -3588,9 +4580,9 @@
 
             input.addEventListener('blur', () => {
                 terminalWindow.classList.add('input-unfocused');
-                if (isMobile && !input.value) {
+                if (isMobile && !input.value && !sessionEnded) {
                     setTimeout(() => {
-                        if (document.activeElement !== input) {
+                        if (document.activeElement !== input && !sessionEnded) {
                             tapPill.classList.add('visible');
                         }
                     }, 400);
@@ -3615,7 +4607,10 @@
                         if (focusables.length) {
                             const first = focusables[0];
                             const last = focusables[focusables.length - 1];
-                            if (e.shiftKey && document.activeElement === first) {
+                            if (!consultModal.contains(document.activeElement)) {
+                                e.preventDefault();
+                                (e.shiftKey ? last : first).focus();
+                            } else if (e.shiftKey && document.activeElement === first) {
                                 e.preventDefault();
                                 last.focus();
                             } else if (!e.shiftKey && document.activeElement === last) {
@@ -3666,6 +4661,7 @@
 
             $$('.dock-icon').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    if (sessionEnded) return;
                     const cmd = btn.getAttribute('data-command');
                     if (windowState === 'minimized' || windowState === 'closed') {
                         setWindowState('normal');
