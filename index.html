@@ -308,32 +308,72 @@
             -webkit-user-select: none;
         }
 
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         .traffic-lights {
             display: flex;
-            gap: 7px;
+            gap: 0;
             flex-shrink: 0;
         }
-        .traffic-lights span {
+        .traffic-lights button {
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            flex-shrink: 0;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .traffic-lights button::after {
+            content: '';
             width: 13px;
             height: 13px;
             border-radius: 50%;
-            flex-shrink: 0;
-            cursor: pointer;
+            display: block;
             transition: transform 0.15s ease, opacity 0.2s ease;
         }
-        .traffic-lights span:hover {
+        .traffic-lights button:hover::after {
             transform: scale(1.2);
             opacity: 0.85;
         }
-        .tl-red {
+        .traffic-lights button:focus-visible,
+        .reopen-btn:focus-visible,
+        .dock-icon:focus-visible,
+        .contact-copy-btn:focus-visible,
+        .skill-bar-track:focus-visible,
+        .tab:focus-visible,
+        .lang-option:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .traffic-lights button:focus-visible {
+            outline-offset: -2px;
+        }
+        .tl-red::after {
             background: #ff5f57;
         }
-        .tl-yellow {
+        .tl-yellow::after {
             background: #febc2e;
         }
-       .tl-green {
-           background: #28c840;
-       }
+        .tl-green::after {
+            background: #28c840;
+        }
 
         .terminal-window.minimized {
             transform: translateY(calc(100vh - 120px)) scale(0.6);
@@ -706,6 +746,46 @@
         }
         .about-val {
             color: var(--fg);
+            min-width: 0;
+            word-break: break-word;
+        }
+        .contact-row {
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 10px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            gap: 12px;
+        }
+        .contact-row-main {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+        .contact-copy-btn {
+            flex-shrink: 0;
+            padding: 3px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-hairline);
+            background: transparent;
+            color: var(--fg);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+        }
+        .contact-copy-btn:hover {
+            border-color: var(--accent);
+            background: var(--tab-active);
+        }
+        .contact-copy-btn.copied {
+            border-color: var(--success);
+            color: var(--success);
         }
 
         .skills-grid {
@@ -731,14 +811,23 @@
         }
        .skill-bar-track {
            flex: 1;
-            height: var(--bar-height);
+           height: var(--bar-height);
            background: var(--card-bg);
            border-radius: var(--bar-border-radius);
-           overflow: hidden;
+           overflow: visible;
            position: relative;
            border: 1px solid var(--card-border);
+           cursor: default;
+       }
+       .skill-bar-clip {
+           position: absolute;
+           inset: 0;
+           overflow: hidden;
+           border-radius: inherit;
+           pointer-events: none;
        }
        .skill-bar-fill {
+           display: block;
            height: 100%;
            border-radius: var(--bar-border-radius);
             background: linear-gradient(135deg, var(--bar-gradient-from), var(--bar-gradient-to));
@@ -877,6 +966,13 @@
             transition: background 0.5s ease, border-color 0.5s ease;
             align-items: flex-end;
         }
+        .dock-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
         .dock-icon {
             width: 46px;
             height: 46px;
@@ -897,15 +993,21 @@
             box-shadow: 0 10px 26px var(--accent-glow), 0 4px 12px rgba(0, 0, 0, 0.3);
             z-index: 5;
         }
+        .dock-icon:focus-visible {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 26px var(--accent-glow), 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 5;
+        }
         .dock-icon svg {
             width: 22px;
             height: 22px;
             fill: var(--bg);
             pointer-events: none;
         }
-        .dock-tooltip {
+        .dock-tooltip,
+        .skill-tooltip {
             position: absolute;
-            bottom: calc(100% + 10px);
+            bottom: calc(100% + 12px);
             left: 50%;
             transform: translateX(-50%) translateY(4px);
             background: var(--chrome-bg);
@@ -918,14 +1020,41 @@
             border-radius: 7px;
             white-space: nowrap;
             opacity: 0;
+            visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.22s ease, transform 0.22s var(--transition-ease);
+            transition: opacity 0.2s ease, transform 0.2s var(--transition-ease), visibility 0.2s ease;
             border: 1px solid var(--border-hairline);
             font-family: var(--font-mono);
             letter-spacing: 0.02em;
+            z-index: 30;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
         }
-        .dock-icon:hover .dock-tooltip {
+        .skill-tooltip {
+            bottom: calc(100% + 8px);
+        }
+        .skill-tooltip.tooltip-below {
+            bottom: auto;
+            top: calc(100% + 8px);
+            transform: translateX(-50%) translateY(-4px);
+        }
+        .dock-tooltip::before,
+        .skill-tooltip::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -14px;
+            height: 14px;
+        }
+        .skill-tooltip.tooltip-below::before {
+            bottom: auto;
+            top: -14px;
+        }
+        .dock-tooltip.is-visible,
+        .skill-tooltip.is-visible {
             opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
             transform: translateX(-50%) translateY(0);
         }
 
@@ -956,12 +1085,12 @@
                 gap: 7px;
                 min-height: 40px;
             }
-            .traffic-lights span {
+            .traffic-lights button::after {
                 width: 10px;
                 height: 10px;
             }
             .traffic-lights {
-                gap: 5px;
+                gap: 0;
             }
             .tab {
                 font-size: 10px;
@@ -1069,10 +1198,18 @@
                 transform: none;
             }
             .dock-icon {
-                transition: transform 0.1s ease;
+                transition: none !important;
             }
-            .dock-icon:hover {
-                transform: scale(1.08) translateY(-3px);
+            .dock-icon:hover,
+            .dock-icon:focus-visible {
+                transform: none;
+            }
+            .dock-tooltip,
+            .skill-tooltip,
+            .traffic-lights button::after,
+            .contact-copy-btn,
+            .reopen-btn {
+                transition: none !important;
             }
             .ascii-logo {
                 text-shadow: none;
@@ -1094,32 +1231,6 @@
 
         .skill-bar-track {
             height: var(--bar-height);
-        }
-        .skill-bar-track::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: calc(100% + 8px);
-            left: 50%;
-            transform: translateX(-50%) translateY(4px);
-            background: var(--chrome-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            color: var(--fg);
-            font-size: 11px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 7px;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s var(--transition-ease);
-            border: 1px solid var(--border-hairline);
-            font-family: var(--font-mono);
-            z-index: 10;
-        }
-        .skill-bar-track:hover::after {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
         }
 
         .skill-category {
@@ -1199,11 +1310,11 @@
             transform: translateY(20px);
             animation: dockSlideUp 0.5s var(--transition-ease) forwards;
         }
-        .dock-icon:nth-child(1) { animation-delay: 0.05s; }
-        .dock-icon:nth-child(2) { animation-delay: 0.12s; }
-        .dock-icon:nth-child(3) { animation-delay: 0.19s; }
-        .dock-icon:nth-child(4) { animation-delay: 0.26s; }
-        .dock-icon:nth-child(5) { animation-delay: 0.33s; }
+        .dock-item:nth-child(1) .dock-icon { animation-delay: 0.05s; }
+        .dock-item:nth-child(2) .dock-icon { animation-delay: 0.12s; }
+        .dock-item:nth-child(3) .dock-icon { animation-delay: 0.19s; }
+        .dock-item:nth-child(4) .dock-icon { animation-delay: 0.26s; }
+        .dock-item:nth-child(5) .dock-icon { animation-delay: 0.33s; }
         @keyframes dockSlideUp {
             to { opacity: 1; transform: translateY(0); }
         }
@@ -1242,21 +1353,21 @@
     <div class="terminal-window" id="terminalWindow">
         <div class="window-chrome" id="windowChrome">
             <div class="traffic-lights">
-                <span class="tl-red" id="tlRed" title="Close"></span>
-                <span class="tl-yellow" id="tlYellow" title="Minimize"></span>
-                <span class="tl-green" id="tlGreen" title="Maximize"></span>
+                <button type="button" class="tl-red" id="tlRed" aria-label="Close terminal"></button>
+                <button type="button" class="tl-yellow" id="tlYellow" aria-label="Minimize terminal"></button>
+                <button type="button" class="tl-green" id="tlGreen" aria-label="Maximize terminal" aria-pressed="false"></button>
             </div>
             <div class="window-tabs" id="windowTabs">
-                <button class="tab active" data-tab="terminal" id="tabTerminal" title="Terminal">vibe@coder — zsh</button>
-                <button class="tab" data-tab="notes" id="tabNotes" title="Notes">notes.md</button>
-                <button class="tab" data-tab="log" id="tabLog" title="Server Log">server.log</button>
+                <button type="button" class="tab active" data-tab="terminal" id="tabTerminal" title="Terminal">vibe@coder — zsh</button>
+                <button type="button" class="tab" data-tab="notes" id="tabNotes" title="Notes">notes.md</button>
+                <button type="button" class="tab" data-tab="log" id="tabLog" title="Server Log">server.log</button>
             </div>
             <div class="lang-toggle-container" id="langToggle" title="Switch Language">
-                <button class="lang-option active" data-lang="en" id="langEn">
-                    <span class="flag">🇬🇧</span> EN
+                <button type="button" class="lang-option active" data-lang="en" id="langEn">
+                    <span class="flag" aria-hidden="true">🇬🇧</span> EN
                 </button>
-               <button class="lang-option" data-lang="fa" id="langFa">
-                    <span class="flag">🇮🇷</span> IR
+               <button type="button" class="lang-option" data-lang="fa" id="langFa">
+                    <span class="flag" aria-hidden="true">🇮🇷</span> IR
                </button>
             </div>
         </div>
@@ -1276,30 +1387,41 @@
    </div>
 
     <div class="dock" id="dock">
-        <button class="dock-icon" data-command="projects" title="Projects">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-            <span class="dock-tooltip">Projects</span>
-        </button>
-        <button class="dock-icon" data-command="skills" title="Skills">
-            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H6v-4h4v4zm0-6H6V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/></svg>
-            <span class="dock-tooltip">Skills</span>
-        </button>
-        <button class="dock-icon" data-command="contact" title="Contact">
-            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            <span class="dock-tooltip">Contact</span>
-        </button>
-        <button class="dock-icon" data-command="themes" title="Themes">
-            <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9 9 9 0 0 0 9 9 9 9 0 0 0 9-9 9 9 0 0 0-9-9zm0 2a7 7 0 0 1 7 7 7 7 0 0 1-7 7 7 7 0 0 1-7-7 7 7 0 0 1 7-7zm0 2a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5z"/></svg>
-            <span class="dock-tooltip">Themes</span>
-        </button>
-        <button class="dock-icon" data-command="about" title="About">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08a6.98 6.98 0 0 1-6 3.22z"/></svg>
-            <span class="dock-tooltip">About</span>
-       </button>
-   </div>
+        <div class="dock-item">
+            <button type="button" class="dock-icon" data-command="projects" aria-label="Projects" aria-describedby="dockTooltip-projects">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </button>
+            <span class="dock-tooltip" id="dockTooltip-projects" role="tooltip">Projects</span>
+        </div>
+        <div class="dock-item">
+            <button type="button" class="dock-icon" data-command="skills" aria-label="Skills" aria-describedby="dockTooltip-skills">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H6v-4h4v4zm0-6H6V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z"/></svg>
+            </button>
+            <span class="dock-tooltip" id="dockTooltip-skills" role="tooltip">Skills</span>
+        </div>
+        <div class="dock-item">
+            <button type="button" class="dock-icon" data-command="contact" aria-label="Contact" aria-describedby="dockTooltip-contact">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </button>
+            <span class="dock-tooltip" id="dockTooltip-contact" role="tooltip">Contact</span>
+        </div>
+        <div class="dock-item">
+            <button type="button" class="dock-icon" data-command="themes" aria-label="Themes" aria-describedby="dockTooltip-themes">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-9 9 9 9 0 0 0 9 9 9 9 0 0 0 9-9 9 9 0 0 0-9-9zm0 2a7 7 0 0 1 7 7 7 7 0 0 1-7 7 7 7 0 0 1-7-7 7 7 0 0 1 7-7zm0 2a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5z"/></svg>
+            </button>
+            <span class="dock-tooltip" id="dockTooltip-themes" role="tooltip">Themes</span>
+        </div>
+        <div class="dock-item">
+            <button type="button" class="dock-icon" data-command="about" aria-label="About" aria-describedby="dockTooltip-about">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08a6.98 6.98 0 0 1-6 3.22z"/></svg>
+            </button>
+            <span class="dock-tooltip" id="dockTooltip-about" role="tooltip">About</span>
+        </div>
+    </div>
 
-    <button class="reopen-btn" id="reopenBtn" title="Reopen Terminal">▶</button>
+    <button type="button" class="reopen-btn" id="reopenBtn" aria-label="Reopen terminal"><span aria-hidden="true">▶</span></button>
     <a class="cta-btn" id="ctaBtn" href="tel:+989157077994" title="Free Consultation">📞 مشاوره رایگان</a>
+    <div id="srStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
    <script>
         (function() {
@@ -1314,6 +1436,11 @@
             const langEn = $('#langEn');
             const langFa = $('#langFa');
             const terminalBody = $('#terminalBody');
+            const tlRed = $('#tlRed');
+            const tlYellow = $('#tlYellow');
+            const tlGreen = $('#tlGreen');
+            const reopenBtn = $('#reopenBtn');
+            const srStatus = $('#srStatus');
 
             let lang = 'en';
             let currentTheme = 'dracula';
@@ -1426,6 +1553,16 @@
                     exitMsg: 'Goodbye! Session ended. Refresh the page to reconnect.',
                     bannerTitle: 'Vibe Coder Terminal',
                     copyToast: 'Copied! ✓',
+                    copyBtn: 'Copy',
+                    copiedBtn: 'Copied!',
+                    copyAriaPrefix: 'Copy',
+                    copyAnnounce: (label, val) => `Copied ${label}: ${val}`,
+                    closeLabel: 'Close terminal',
+                    minimizeLabel: 'Minimize terminal',
+                    maximizeLabel: 'Maximize terminal',
+                    restoreLabel: 'Restore terminal',
+                    reopenLabel: 'Reopen terminal',
+                    tierLabels: { expert: 'Expert', advanced: 'Advanced', proficient: 'Proficient' },
                     neofetchOS: 'VibeOS 24.04 LTS',
                     neofetchHost: 'Vibe Coder Terminal',
                     neofetchKernel: 'JavaScript ES2024',
@@ -1552,6 +1689,16 @@
                     exitMsg: 'خدانگهدار! نشست پایان یافت. برای اتصال مجدد صفحه را تازه کنید.',
                     bannerTitle: 'ترمینال Vibe Coder',
                     copyToast: 'کپی شد! ✓',
+                    copyBtn: 'کپی',
+                    copiedBtn: 'کپی شد!',
+                    copyAriaPrefix: 'کپی',
+                    copyAnnounce: (label, val) => `${label} کپی شد: ${val}`,
+                    closeLabel: 'بستن ترمینال',
+                    minimizeLabel: 'کوچک کردن ترمینال',
+                    maximizeLabel: 'بزرگ کردن ترمینال',
+                    restoreLabel: 'بازگرداندن ترمینال',
+                    reopenLabel: 'بازگشایی ترمینال',
+                    tierLabels: { expert: 'متخصص', advanced: 'پیشرفته', proficient: 'مسلط' },
                     neofetchOS: 'VibeOS 24.04 LTS',
                     neofetchHost: 'Vibe Coder Terminal',
                     neofetchKernel: 'JavaScript ES2024',
@@ -1615,6 +1762,162 @@
                tapPill.textContent = t().tapToType;
            }
 
+            function announceStatus(message) {
+                if (!srStatus) return;
+                srStatus.textContent = '';
+                requestAnimationFrame(() => {
+                    srStatus.textContent = message;
+                });
+            }
+
+            function copyToClipboard(text) {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+                }
+                return fallbackCopyText(text);
+            }
+
+            function fallbackCopyText(text) {
+                return new Promise((resolve, reject) => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    ta.style.pointerEvents = 'none';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try {
+                        const ok = document.execCommand('copy');
+                        document.body.removeChild(ta);
+                        if (ok) resolve();
+                        else reject(new Error('copy failed'));
+                    } catch (err) {
+                        document.body.removeChild(ta);
+                        reject(err);
+                    }
+                });
+            }
+
+            function createTooltipController() {
+                let activeEntry = null;
+                let hideTimer = null;
+                let idCounter = 0;
+
+                function clearHideTimer() {
+                    if (hideTimer) {
+                        clearTimeout(hideTimer);
+                        hideTimer = null;
+                    }
+                }
+
+                function hide(entry) {
+                    if (!entry) return;
+                    clearHideTimer();
+                    entry.tooltip.classList.remove('is-visible', 'tooltip-below');
+                    if (activeEntry === entry) {
+                        activeEntry = null;
+                    }
+                }
+
+                function hideAll() {
+                    if (activeEntry) {
+                        hide(activeEntry);
+                    }
+                }
+
+                function show(entry) {
+                    clearHideTimer();
+                    if (activeEntry && activeEntry !== entry) {
+                        hide(activeEntry);
+                    }
+                    entry.tooltip.classList.remove('tooltip-below');
+                    if (entry.tooltip.classList.contains('skill-tooltip')) {
+                        const outputRect = output.getBoundingClientRect();
+                        const triggerRect = entry.trigger.getBoundingClientRect();
+                        if (triggerRect.top - outputRect.top < 40) {
+                            entry.tooltip.classList.add('tooltip-below');
+                        }
+                    }
+                    entry.tooltip.classList.add('is-visible');
+                    activeEntry = entry;
+                }
+
+                function scheduleHide(entry) {
+                    clearHideTimer();
+                    hideTimer = setTimeout(() => {
+                        if (!entry.triggerHovered && !entry.tooltipHovered && document.activeElement !== entry.trigger) {
+                            hide(entry);
+                        }
+                    }, 150);
+                }
+
+                function register(trigger, tooltip) {
+                    if (!trigger || !tooltip) return;
+                    if (!tooltip.id) {
+                        idCounter += 1;
+                        tooltip.id = 'shared-tooltip-' + idCounter;
+                    }
+                    tooltip.setAttribute('role', 'tooltip');
+                    trigger.setAttribute('aria-describedby', tooltip.id);
+
+                    const entry = {
+                        trigger,
+                        tooltip,
+                        triggerHovered: false,
+                        tooltipHovered: false,
+                    };
+
+                    trigger.addEventListener('mouseenter', () => {
+                        entry.triggerHovered = true;
+                        show(entry);
+                    });
+                    trigger.addEventListener('mouseleave', () => {
+                        entry.triggerHovered = false;
+                        scheduleHide(entry);
+                    });
+                    trigger.addEventListener('focus', () => {
+                        show(entry);
+                    });
+                    trigger.addEventListener('blur', () => {
+                        if (!entry.triggerHovered && !entry.tooltipHovered) {
+                            hide(entry);
+                        }
+                    });
+                    tooltip.addEventListener('mouseenter', () => {
+                        entry.tooltipHovered = true;
+                        clearHideTimer();
+                    });
+                    tooltip.addEventListener('mouseleave', () => {
+                        entry.tooltipHovered = false;
+                        scheduleHide(entry);
+                    });
+                }
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && activeEntry) {
+                        hide(activeEntry);
+                    }
+                });
+
+                return { register, hideAll };
+            }
+
+            const tooltipController = createTooltipController();
+
+            function updateChromeLabels() {
+                const tr = t();
+                tlRed.setAttribute('aria-label', tr.closeLabel);
+                tlYellow.setAttribute('aria-label', tr.minimizeLabel);
+                tlGreen.setAttribute('aria-label', tr.maximizeLabel);
+                tlGreen.setAttribute('aria-pressed', terminalWindow.classList.contains('maximized') ? 'true' : 'false');
+                if (terminalWindow.classList.contains('minimized')) {
+                    reopenBtn.setAttribute('aria-label', tr.restoreLabel);
+                } else {
+                    reopenBtn.setAttribute('aria-label', tr.reopenLabel);
+                }
+            }
+
             function setLanguage(newLang) {
                 if (newLang === lang) return;
                 lang = newLang;
@@ -1627,6 +1930,7 @@
                     refreshLastOutput();
                 }
                 updateDockTooltips();
+                updateChromeLabels();
             }
 
             function updateDockTooltips() {
@@ -1639,8 +1943,12 @@
                 };
                 $$('.dock-icon').forEach(btn => {
                     const cmd = btn.getAttribute('data-command');
-                    const tooltip = btn.querySelector('.dock-tooltip');
-                    if (tooltip && map[cmd]) tooltip.textContent = map[cmd];
+                    const tooltipId = btn.getAttribute('aria-describedby');
+                    const tooltip = tooltipId ? document.getElementById(tooltipId) : null;
+                    if (map[cmd]) {
+                        btn.setAttribute('aria-label', map[cmd]);
+                        if (tooltip) tooltip.textContent = map[cmd];
+                    }
                 });
             }
 
@@ -1906,13 +2214,47 @@
                        if (skill.pct >= 90) tierClass = 'tier-expert';
                        else if (skill.pct >= 80) tierClass = 'tier-advanced';
                        else tierClass = 'tier-proficient';
-                       const tierLabel = skill.pct >= 90 ? 'Expert' : skill.pct >= 80 ? 'Advanced' : 'Proficient';
-                      row.innerHTML = '<span class="skill-label">' + skill.label + '</span>' +
-                          '<span class="skill-bar-track" data-tooltip="' + skill.label + ' — ' + skill.pct + '% ' + tierLabel + '"><span class="skill-bar-fill ' + tierClass + '" style="--target-width:' +
-                           skill.pct + '%;"></span><span class="skill-pct">0%</span></span>';
-                      container.appendChild(row);
-                       const fillEl = row.querySelector('.skill-bar-fill');
-                       const pctEl = row.querySelector('.skill-pct');
+                       const tiers = t().tierLabels;
+                       const tierLabel = skill.pct >= 90 ? tiers.expert : skill.pct >= 80 ? tiers.advanced : tiers.proficient;
+                       const tooltipText = skill.label + ' — ' + skill.pct + '% ' + tierLabel;
+
+                       const labelEl = document.createElement('span');
+                       labelEl.className = 'skill-label';
+                       labelEl.textContent = skill.label;
+
+                       const trackEl = document.createElement('span');
+                       trackEl.className = 'skill-bar-track';
+                       trackEl.tabIndex = 0;
+                       trackEl.setAttribute('role', 'progressbar');
+                       trackEl.setAttribute('aria-label', skill.label);
+                       trackEl.setAttribute('aria-valuemin', '0');
+                       trackEl.setAttribute('aria-valuemax', '100');
+                       trackEl.setAttribute('aria-valuenow', String(skill.pct));
+
+                       const clipEl = document.createElement('span');
+                       clipEl.className = 'skill-bar-clip';
+                       const fillEl = document.createElement('span');
+                       fillEl.className = 'skill-bar-fill ' + tierClass;
+                       fillEl.style.setProperty('--target-width', skill.pct + '%');
+                       clipEl.appendChild(fillEl);
+
+                       const pctEl = document.createElement('span');
+                       pctEl.className = 'skill-pct';
+                       pctEl.setAttribute('aria-hidden', 'true');
+                       pctEl.textContent = '0%';
+
+                       const tooltipEl = document.createElement('span');
+                       tooltipEl.className = 'skill-tooltip';
+                       tooltipEl.setAttribute('role', 'tooltip');
+                       tooltipEl.textContent = tooltipText;
+
+                       trackEl.appendChild(clipEl);
+                       trackEl.appendChild(pctEl);
+                       trackEl.appendChild(tooltipEl);
+                       row.appendChild(labelEl);
+                       row.appendChild(trackEl);
+                       container.appendChild(row);
+                       tooltipController.register(trackEl, tooltipEl);
                        const animateCounter = (start, end, el) => {
                            const duration = 600;
                            const startTime = performance.now();
@@ -1972,30 +2314,71 @@
 
            function cmdContact() {
                const rows = t().contactRows;
+               const tr = t();
                const table = document.createElement('div');
                table.className = 'about-table';
                table.style.direction = lang === 'fa' ? 'rtl' : 'ltr';
                for (const [k, v] of Object.entries(rows)) {
                    const row = document.createElement('div');
-                   row.className = 'about-row';
-                    let valHTML;
-                    if (v.startsWith('http')) {
-                        valHTML = '<span class="about-val"><a href="' + v + '" target="_blank" rel="noopener" style="color:var(--dir);">' + v + '</a></span>';
-                    } else if (v.includes('@')) {
-                        valHTML = '<span class="about-val"><a href="mailto:' + v + '" style="color:var(--dir);">' + v + '</a></span>';
-                    } else if (v.includes('+')) {
-                        valHTML = '<span class="about-val"><a href="tel:' + v.replace(/\s/g, '') + '" style="color:var(--dir);">' + v + '</a></span>';
-                    } else {
-                        valHTML = '<span class="about-val">' + v + '</span>';
-                    }
-                   row.innerHTML = '<span class="about-key">' + k + '</span>' + valHTML;
-                    row.style.cursor = 'pointer';
-                    row.title = lang === 'en' ? 'Click to copy' : 'کلیک برای کپی';
-                    row.addEventListener('click', () => {
-                        navigator.clipboard.writeText(v).then(() => {
-                            addLine('✅ ' + t().copyToast + ' ' + k + ': ' + v, 'toast');
-                        }).catch(() => {});
-                    });
+                   row.className = 'about-row contact-row';
+
+                   const mainWrap = document.createElement('div');
+                   mainWrap.className = 'contact-row-main';
+
+                   const keyEl = document.createElement('span');
+                   keyEl.className = 'about-key';
+                   keyEl.textContent = k;
+
+                   const valEl = document.createElement('span');
+                   valEl.className = 'about-val';
+                   if (v.startsWith('http')) {
+                       const link = document.createElement('a');
+                       link.href = v;
+                       link.target = '_blank';
+                       link.rel = 'noopener noreferrer';
+                       link.style.color = 'var(--dir)';
+                       link.textContent = v;
+                       valEl.appendChild(link);
+                   } else if (v.includes('@')) {
+                       const link = document.createElement('a');
+                       link.href = 'mailto:' + v;
+                       link.style.color = 'var(--dir)';
+                       link.textContent = v;
+                       valEl.appendChild(link);
+                   } else if (v.includes('+')) {
+                       const link = document.createElement('a');
+                       link.href = 'tel:' + v.replace(/\s/g, '');
+                       link.style.color = 'var(--dir)';
+                       link.textContent = v;
+                       valEl.appendChild(link);
+                   } else {
+                       valEl.textContent = v;
+                   }
+
+                   mainWrap.appendChild(keyEl);
+                   mainWrap.appendChild(valEl);
+
+                   const copyBtn = document.createElement('button');
+                   copyBtn.type = 'button';
+                   copyBtn.className = 'contact-copy-btn';
+                   copyBtn.textContent = tr.copyBtn;
+                   copyBtn.setAttribute('aria-label', tr.copyAriaPrefix + ' ' + k);
+                   copyBtn.addEventListener('click', () => {
+                       const currentTr = t();
+                       copyToClipboard(v).then(() => {
+                           addLine('✅ ' + currentTr.copyToast + ' ' + k + ': ' + v, 'toast');
+                           announceStatus(currentTr.copyAnnounce(k, v));
+                           copyBtn.textContent = currentTr.copiedBtn;
+                           copyBtn.classList.add('copied');
+                           setTimeout(() => {
+                               copyBtn.textContent = t().copyBtn;
+                               copyBtn.classList.remove('copied');
+                           }, 1500);
+                       }).catch(() => {});
+                   });
+
+                   row.appendChild(mainWrap);
+                   row.appendChild(copyBtn);
                    table.appendChild(row);
                }
                addLine(t().contactTitle, 'accent');
@@ -2404,29 +2787,45 @@
             langEn.addEventListener('click', () => setLanguage('en'));
            langFa.addEventListener('click', () => setLanguage('fa'));
 
-            $('#tlRed').addEventListener('click', () => {
+            tlRed.addEventListener('click', () => {
+                tooltipController.hideAll();
                 terminalWindow.classList.add('closed');
-                $('#reopenBtn').classList.add('visible');
+                terminalWindow.inert = true;
+                terminalWindow.setAttribute('aria-hidden', 'true');
+                reopenBtn.classList.add('visible');
+                updateChromeLabels();
+                reopenBtn.focus();
             });
-            $('#tlYellow').addEventListener('click', () => {
-                terminalWindow.classList.toggle('minimized');
-                if (terminalWindow.classList.contains('minimized')) {
-                    $('#tlYellow').title = 'Restore';
-                } else {
-                    $('#tlYellow').title = 'Minimize';
-                }
+            tlYellow.addEventListener('click', () => {
+                tooltipController.hideAll();
+                terminalWindow.classList.add('minimized');
+                terminalWindow.inert = true;
+                terminalWindow.setAttribute('aria-hidden', 'true');
+                reopenBtn.classList.add('visible');
+                updateChromeLabels();
+                reopenBtn.focus();
             });
-            $('#tlGreen').addEventListener('click', () => {
-                terminalWindow.classList.toggle('maximized');
+            tlGreen.addEventListener('click', () => {
+                const isMaximized = terminalWindow.classList.toggle('maximized');
+                tlGreen.setAttribute('aria-pressed', isMaximized ? 'true' : 'false');
             });
-            $('#reopenBtn').addEventListener('click', () => {
+            reopenBtn.addEventListener('click', () => {
                 terminalWindow.classList.remove('closed', 'minimized');
-                $('#reopenBtn').classList.remove('visible');
+                terminalWindow.inert = false;
+                terminalWindow.removeAttribute('aria-hidden');
+                reopenBtn.classList.remove('visible');
+                updateChromeLabels();
                 input.focus();
             });
 
-           $$('.dock-icon').forEach(btn => {
+            $$('.dock-icon').forEach(btn => {
+                const tooltipId = btn.getAttribute('aria-describedby');
+                const tooltip = tooltipId ? document.getElementById(tooltipId) : null;
+                if (tooltip) {
+                    tooltipController.register(btn, tooltip);
+                }
                 btn.addEventListener('click', () => {
+                    tooltipController.hideAll();
                     const cmd = btn.getAttribute('data-command');
                     if (matrixActive) {
                         stopMatrix(false);
@@ -2472,6 +2871,7 @@
             function init() {
                 updatePrompt();
                 updateDockTooltips();
+                updateChromeLabels();
                 terminalWindow.classList.add('input-unfocused');
                 if (isMobile && !input.value) {
                     setTimeout(() => tapPill.classList.add('visible'), 1500);
