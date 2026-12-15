@@ -1578,11 +1578,9 @@
             const promptText = $('#promptText');
             const terminalWindow = $('#terminalWindow');
             const tapPill = $('#tapPill');
-            const langToggle = $('#langToggle');
             const langEn = $('#langEn');
             const langFa = $('#langFa');
             const terminalBody = $('#terminalBody');
-            const dock = $('#dock');
 
             let lang = 'en';
             let currentTheme = 'dracula';
@@ -1595,7 +1593,6 @@
             let matrixCtx = null;
             let matrixRAF = null;
             let matrixStartTime = 0;
-            let typingTimers = [];
 
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const isMobile = window.innerWidth <= 640;
@@ -1717,7 +1714,7 @@
                     neofetchUptime: 'Since 2019',
                     neofetchShell: 'zsh 5.9',
                     neofetchDE: 'Browser',
-                    neofetchTerminal: 'portfolio.html',
+                    neofetchTerminal: 'index.html',
                     neofetchCPU: 'Human Brain @ 1.0',
                     neofetchMemory: '8192 MB / ∞ MB',
                     quotes: [
@@ -1855,7 +1852,7 @@
                     neofetchUptime: 'از سال ۲۰۱۹',
                     neofetchShell: 'zsh 5.9',
                     neofetchDE: 'مرورگر',
-                    neofetchTerminal: 'portfolio.html',
+                    neofetchTerminal: 'index.html',
                     neofetchCPU: 'مغز انسان @ 1.0',
                     neofetchMemory: '8192 MB / ∞ MB',
                     quotes: [
@@ -1962,19 +1959,6 @@
                 return div;
             }
 
-            function addHTML(html, className = '') {
-                const div = document.createElement('div');
-                div.className = 'output-line ' + className;
-                if (lang === 'fa') {
-                    div.style.direction = 'rtl';
-                    div.style.textAlign = 'right';
-                }
-                div.innerHTML = html;
-                output.appendChild(div);
-                scrollToBottom();
-                return div;
-            }
-
             function addCommandLine(cmdText) {
                 const div = document.createElement('div');
                 div.className = 'cmd-history-line';
@@ -2055,7 +2039,7 @@
                             scrollToBottom();
                         }
                     }
-                    typingTimers.push(setTimeout(typeNext, tickMs));
+                    setTimeout(typeNext, tickMs);
                 }
                 typeNext();
             }
@@ -2713,7 +2697,6 @@
                     pre.textContent = [
                         'src/',
                         '├── index.html       (single-file terminal portfolio)',
-                        '├── portfolio.html   (synchronized entry point)',
                         '├── styles/          (dracula, solarized, nord, paper)',
                         '└── commands/        (about, projects, skills, contact, social)'
                     ].join('\n');
@@ -3127,9 +3110,6 @@
                     setTimeout(() => tapPill.classList.add('visible'), 1500);
                 }
                 typeASCII();
-                if (!prefersReducedMotion) {
-                    // Ensure blob animation runs
-                }
             }
 
             init();
